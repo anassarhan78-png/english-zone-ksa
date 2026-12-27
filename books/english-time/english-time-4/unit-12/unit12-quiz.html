@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 12 Quiz</title>
+    <style>
+        body { background: linear-gradient(135deg, #1e5f8e, #0d3b55); margin: 0; padding: 20px; font-family: 'Segoe UI', sans-serif; }
+        .container { max-width: 800px; margin: auto; background: white; border-radius: 40px; padding: 30px; }
+        h1 { color: #ff8c42; text-align: center; }
+        .question { background: #fef7e0; padding: 15px; border-radius: 25px; margin: 15px 0; }
+        button { background: #ff8c42; border: none; color: white; padding: 10px 20px; border-radius: 40px; cursor: pointer; }
+        .result { background: #e9f0f5; padding: 15px; border-radius: 20px; margin-top: 20px; }
+        input, select { margin: 5px; padding: 5px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📝 Unit 12 Quiz - At School</h1>
+    <p style="text-align:center;">20 questions: 12 vocabulary + 8 grammar (Why…? Because… (occupations)). Answers appear only after you submit.</p>
+    <div id="quizQuestions">
+        <div class="question" id="box1">1. What is «معلّم» in English?<br>
+            <input type="radio" name="q1" value="teacher"> teacher<br>
+            <input type="radio" name="q1" value="driver"> driver<br>
+            <input type="radio" name="q1" value="cook"> cook
+        </div>
+        <div class="question" id="box2">2. What is «طبيب» in English?<br>
+            <input type="radio" name="q2" value="artist"> artist<br>
+            <input type="radio" name="q2" value="doctor"> doctor<br>
+            <input type="radio" name="q2" value="pilot"> pilot
+        </div>
+        <div class="question" id="box3">3. What is «ممرّضة» in English?<br>
+            <input type="radio" name="q3" value="singer"> singer<br>
+            <input type="radio" name="q3" value="dentist"> dentist<br>
+            <input type="radio" name="q3" value="nurse"> nurse
+        </div>
+        <div class="question" id="box4">4. What is «مزارع» in English?<br>
+            <input type="radio" name="q4" value="farmer"> farmer<br>
+            <input type="radio" name="q4" value="cook"> cook<br>
+            <input type="radio" name="q4" value="firefighter"> firefighter
+        </div>
+        <div class="question" id="box5">5. What is «خبّاز» in English?<br>
+            <input type="radio" name="q5" value="pilot"> pilot<br>
+            <input type="radio" name="q5" value="baker"> baker<br>
+            <input type="radio" name="q5" value="teacher"> teacher
+        </div>
+        <div class="question" id="box6">6. What is «سائق» in English?<br>
+            <input type="radio" name="q6" value="dentist"> dentist<br>
+            <input type="radio" name="q6" value="doctor"> doctor<br>
+            <input type="radio" name="q6" value="driver"> driver
+        </div>
+        <div class="question" id="box7">7. What is «فنّان» in English?<br>
+            <input type="radio" name="q7" value="artist"> artist<br>
+            <input type="radio" name="q7" value="firefighter"> firefighter<br>
+            <input type="radio" name="q7" value="nurse"> nurse
+        </div>
+        <div class="question" id="box8">8. What is «مغنٍّ» in English?<br>
+            <input type="radio" name="q8" value="teacher"> teacher<br>
+            <input type="radio" name="q8" value="singer"> singer<br>
+            <input type="radio" name="q8" value="farmer"> farmer
+        </div>
+        <div class="question" id="box9">9. What is «طبّاخ» in English?<br>
+            <input type="radio" name="q9" value="doctor"> doctor<br>
+            <input type="radio" name="q9" value="baker"> baker<br>
+            <input type="radio" name="q9" value="cook"> cook
+        </div>
+        <div class="question" id="box10">10. What is «طيّار» in English?<br>
+            <input type="radio" name="q10" value="pilot"> pilot<br>
+            <input type="radio" name="q10" value="nurse"> nurse<br>
+            <input type="radio" name="q10" value="driver"> driver
+        </div>
+        <div class="question" id="box11">11. What is «طبيب أسنان» in English?<br>
+            <input type="radio" name="q11" value="farmer"> farmer<br>
+            <input type="radio" name="q11" value="dentist"> dentist<br>
+            <input type="radio" name="q11" value="artist"> artist
+        </div>
+        <div class="question" id="box12">12. What is «رجل إطفاء» in English?<br>
+            <input type="radio" name="q12" value="baker"> baker<br>
+            <input type="radio" name="q12" value="singer"> singer<br>
+            <input type="radio" name="q12" value="firefighter"> firefighter
+        </div>
+        <div class="question" id="box13">13. Complete: Why do you want to be a teacher? ______ I like helping children. (reason)<br>
+            <input type="radio" name="q13" value="why"> why<br>
+            <input type="radio" name="q13" value="because"> because<br>
+            <input type="radio" name="q13" value="when"> when
+        </div>
+        <div class="question" id="box14">14. Complete: ______ do you like the baker? Because he makes bread. (question)<br>
+            <input type="radio" name="q14" value="when"> when<br>
+            <input type="radio" name="q14" value="because"> because<br>
+            <input type="radio" name="q14" value="why"> why
+        </div>
+        <div class="question" id="box15">15. Complete: Why do you want to be a doctor? ______ I want to help sick people. (reason)<br>
+            <input type="radio" name="q15" value="because"> because<br>
+            <input type="radio" name="q15" value="why"> why<br>
+            <input type="radio" name="q15" value="when"> when
+        </div>
+        <div class="question" id="box16">16. Complete: ______ do you want to be a pilot? Because I like flying. (question)<br>
+            <input type="radio" name="q16" value="when"> when<br>
+            <input type="radio" name="q16" value="why"> why<br>
+            <input type="radio" name="q16" value="because"> because
+        </div>
+        <div class="question" id="box17">17. Complete: Why does she want to be an artist? ______ she likes drawing. (reason)<br>
+            <input type="radio" name="q17" value="why"> why<br>
+            <input type="radio" name="q17" value="when"> when<br>
+            <input type="radio" name="q17" value="because"> because
+        </div>
+        <div class="question" id="box18">18. Complete: ______ does he want to be a farmer? Because he likes animals. (question)<br>
+            <input type="radio" name="q18" value="why"> why<br>
+            <input type="radio" name="q18" value="when"> when<br>
+            <input type="radio" name="q18" value="because"> because
+        </div>
+        <div class="question" id="box19">19. Complete: Why do you like the firefighter? ______ he is brave. (reason)<br>
+            <input type="radio" name="q19" value="why"> why<br>
+            <input type="radio" name="q19" value="because"> because<br>
+            <input type="radio" name="q19" value="when"> when
+        </div>
+        <div class="question" id="box20">20. Complete: ______ do you want to be a singer? Because I love music. (question)<br>
+            <input type="radio" name="q20" value="when"> when<br>
+            <input type="radio" name="q20" value="because"> because<br>
+            <input type="radio" name="q20" value="why"> why
+        </div>
+    </div>
+    <button id="submitQuiz">Submit Quiz</button>
+    <div id="quizResult" class="result"></div>
+</div>
+<script>
+    const answers = ["teacher", "doctor", "nurse", "farmer", "baker", "driver", "artist", "singer", "cook", "pilot", "dentist", "firefighter", "because", "why", "because", "why", "because", "why", "because", "why"];
+    document.getElementById('submitQuiz').onclick = () => {
+        let score = 0; let details = "";
+        answers.forEach((correct, idx) => {
+            let i = idx + 1;
+            let picked = document.querySelector('input[name="q' + i + '"]:checked');
+            let ok = picked && picked.value.toLowerCase() === correct.toLowerCase();
+            if (ok) score++;
+            document.getElementById('box' + i).style.background = ok ? "#c8e6d9" : "#ffe0e0";
+            details += i + ". " + (ok ? "✅" : "❌ Correct answer: " + correct) + "<br>";
+        });
+        let percent = Math.round((score/20)*100);
+        let message = `You got ${score}/20 (${percent}%). `;
+        if (percent >= 80) message += "Excellent!";
+        else if (percent >= 60) message += "Good! Review your mistakes.";
+        else message += "Try again after studying the unit.";
+        document.getElementById('quizResult').innerHTML = message + "<hr>" + details;
+    };
+</script>
+</body>
+</html>

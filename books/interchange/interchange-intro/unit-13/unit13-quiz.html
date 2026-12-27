@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Interchange Intro - Unit 13 Quiz</title>
+    <style>
+        body { background: linear-gradient(135deg, #2c3e50, #1a2632); margin: 0; padding: 20px; font-family: 'Segoe UI', 'OpenDyslexic', Arial, sans-serif; }
+        .container { max-width: 1000px; margin: auto; background: #fef9e8; border-radius: 40px; padding: 30px; }
+        h1 { color: #d35400; text-align: center; }
+        button { background: #d35400; border: none; color: white; padding: 10px 20px; border-radius: 40px; cursor: pointer; font-weight: bold; margin: 5px; }
+        button:hover { background: #a04000; }
+        button:disabled { opacity: .45; cursor: default; }
+        input, select, textarea { padding: 10px; border-radius: 20px; border: 1px solid #ccc; font-size: 1rem; font-family: inherit; }
+        .correct { background: #c8e6d9; border-left: 6px solid #2e7d64; padding: 8px; border-radius: 20px; margin-top: 10px; }
+        .wrong { background: #ffe0e0; border-left: 6px solid #d9534f; padding: 8px; border-radius: 20px; margin-top: 10px; }
+
+        .question { background: #fff5e6; padding: 15px; border-radius: 25px; margin: 15px 0; }
+        .result { background: #e9ecef; padding: 20px; border-radius: 25px; margin-top: 20px; font-size: 1.1rem; }
+        input { margin: 5px; padding: 8px; }
+        .review { font-size: 0.95rem; margin-top: 10px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📝 Unit 13 Quiz - How do I get there? (50 questions)</h1>
+    <p style="text-align:center;">Places, directions, imperatives and prepositions of place. Answers appear only after you submit.</p>
+    <div id="quizContainer"></div>
+    <button id="submitQuiz">Submit Quiz</button>
+    <div id="quizResult" class="result"></div>
+</div>
+<script>
+
+    const questions = [{"type": "short", "text": "You keep and take out money here. What is it?", "answer": "bank"}, {"type": "short", "text": "You borrow and read books here. What is it?", "answer": "library"}, {"type": "short", "text": "You buy medicine here. What is it?", "answer": "pharmacy"}, {"type": "short", "text": "Doctors and nurses work here. What is it?", "answer": "hospital"}, {"type": "short", "text": "Travelers sleep here. What is it?", "answer": "hotel"}, {"type": "short", "text": "You eat meals here. What is it?", "answer": "restaurant"}, {"type": "short", "text": "You drink coffee here. What is it?", "answer": "cafe"}, {"type": "short", "text": "Students learn here. What is it?", "answer": "school"}, {"type": "short", "text": "Children play on the grass here. What is it?", "answer": "park"}, {"type": "short", "text": "You look at old and famous things here. What is it?", "answer": "museum"}, {"type": "short", "text": "Excuse me, how do I ___ to the bank?", "answer": "get"}, {"type": "short", "text": "Go ___ on this street. (not left or right)", "answer": "straight"}, {"type": "short", "text": "Turn ___ at the corner. (the opposite of right)", "answer": "left"}, {"type": "short", "text": "The bank is ___ the hotel. (across the street)", "answer": "opposite"}, {"type": "short", "text": "The cafe is ___ the bank and the park.", "answer": "between"}, {"type": "short", "text": "The school is ___ to the library.", "answer": "next"}, {"type": "short", "text": "Is there a pharmacy ___ here? (close)", "answer": "near"}, {"type": "short", "text": "Walk ___ the bridge.", "answer": "over"}, {"type": "short", "text": "The museum is ___ King Street.", "answer": "on"}, {"type": "short", "text": "The park is in ___ of the school.", "answer": "front"}, {"type": "short", "text": "___ left at the traffic light.", "answer": "Turn"}, {"type": "short", "text": "Don't ___ right here. Go straight.", "answer": "turn"}, {"type": "short", "text": "The station is ___ the end of the street.", "answer": "at"}, {"type": "short", "text": "Excuse me, ___ is the post office?", "answer": "where"}, {"type": "short", "text": "Take the second street on the ___.", "answer": "right"}, {"type": "mc", "text": "How do I get to the library?", "options": ["Go straight and turn left.", "I am fine, thanks.", "It is five o'clock."], "answer": "Go straight and turn left."}, {"type": "mc", "text": "Where is the bank?", "options": ["It is next to the hotel.", "Turn left, please.", "Yes, there is."], "answer": "It is next to the hotel."}, {"type": "mc", "text": "Excuse me. Is there a pharmacy near here?", "options": ["Yes, on the corner.", "I have a headache.", "At seven."], "answer": "Yes, on the corner."}, {"type": "mc", "text": "Which sentence gives a direction?", "options": ["Turn right at the corner.", "The corner is nice.", "I like corners."], "answer": "Turn right at the corner."}, {"type": "mc", "text": "The hotel is ___ the station.", "options": ["opposite", "between", "straight"], "answer": "opposite"}, {"type": "mc", "text": "Go ___ the bridge and turn left.", "options": ["over", "between", "near"], "answer": "over"}, {"type": "mc", "text": "Which is a place to borrow books?", "options": ["library", "bakery", "airport"], "answer": "library"}, {"type": "mc", "text": "Which is a place to buy medicine?", "options": ["pharmacy", "museum", "park"], "answer": "pharmacy"}, {"type": "mc", "text": "Turn left ___ the second street.", "options": ["at", "in", "between"], "answer": "at"}, {"type": "mc", "text": "The cafe is on the ___.", "options": ["corner", "straight", "near"], "answer": "corner"}, {"type": "mc", "text": "Trains and buses stop here. What is it?", "options": ["station", "corner", "near"], "answer": "station"}, {"type": "mc", "text": "Planes take off and land here. What is it?", "options": ["airport", "bridge", "opposite"], "answer": "airport"}, {"type": "mc", "text": "You buy food and other things here. What is it?", "options": ["market", "map", "between"], "answer": "market"}, {"type": "mc", "text": "You buy bread and cakes here. What is it?", "options": ["bakery", "left", "bank"], "answer": "bakery"}, {"type": "mc", "text": "Cars drive on it in a city. What is it?", "options": ["street", "right", "library"], "answer": "street"}, {"type": "tf", "text": "A bakery sells bread.", "answer": "true"}, {"type": "tf", "text": "You borrow books at a bank.", "answer": "false"}, {"type": "tf", "text": "Turn left means go to the right.", "answer": "false"}, {"type": "tf", "text": "A map shows streets and places.", "answer": "true"}, {"type": "tf", "text": "Planes land at a station for trains only.", "answer": "false"}, {"type": "short", "text": "What do you say before you ask for directions? (Excuse ___)", "answer": "me"}, {"type": "short", "text": "Name a place where you can sleep when you travel.", "answer": "hotel"}, {"type": "short", "text": "What is the opposite of 'near'?", "answer": "far"}, {"type": "short", "text": "What do you look at to find streets in a city?", "answer": "map"}, {"type": "short", "text": "Complete: Go straight ___ two blocks.", "answer": "for"}];
+    function shuffled(a) { a=[...a]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+    function buildQuiz() {
+        let html='';
+        questions.forEach((q,idx)=>{
+            html+='<div class="question"><strong>'+(idx+1)+'. '+q.text+'</strong><br>';
+            if(q.type==='mc'){ shuffled(q.options).forEach(opt=>{ html+='<label><input type="radio" name="q'+idx+'" value="'+opt.replace(/"/g,'&quot;')+'"> '+opt+'</label> '; }); }
+            else if(q.type==='tf'){ html+='<label><input type="radio" name="q'+idx+'" value="true"> True</label> <label><input type="radio" name="q'+idx+'" value="false"> False</label>'; }
+            else { html+='<input type="text" name="q'+idx+'" placeholder="Type answer">'; }
+            html+='</div>';
+        });
+        document.getElementById('quizContainer').innerHTML=html;
+    }
+    function submitQuiz(){
+        let score=0; let review='';
+        questions.forEach((q,i)=>{
+            let ans=null;
+            if(q.type==='mc'||q.type==='tf'){ document.querySelectorAll('input[name="q'+i+'"]').forEach(r=>{ if(r.checked) ans=r.value; }); }
+            else { let inp=document.querySelector('input[name="q'+i+'"]'); if(inp) ans=inp.value.trim(); }
+            let ok = ans!==null && ans.trim().toLowerCase().replace(/\s+/g," ")===q.answer.toLowerCase();
+            if(ok) score++;
+            else review+='<div class="review">❌ '+(i+1)+'. '+q.text+'<br>Correct answer: <strong>'+q.answer+'</strong></div>';
+        });
+        let percent=Math.round((score/questions.length)*100);
+        let msg='You got '+score+'/'+questions.length+' ('+percent+'%). ';
+        if(percent>=90) msg+="Excellent!"; else if(percent>=75) msg+="Very good!";
+        else if(percent>=60) msg+="Good. Review some points."; else msg+="Need more practice.";
+        document.getElementById('quizResult').innerHTML=msg+(review?'<div style="margin-top:12px;"><strong>Review your mistakes:</strong>'+review+'</div>':'');
+        document.getElementById('quizResult').scrollIntoView({behavior:'smooth'});
+    }
+    buildQuiz();
+    document.getElementById('submitQuiz').onclick=submitQuiz;
+
+</script>
+</body>
+</html>

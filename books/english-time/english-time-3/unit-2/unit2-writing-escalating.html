@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Time 3 - Unit 2 Writing</title>
+    <style>
+        body { background: linear-gradient(135deg, #1e5f8e, #0d3b55); margin: 0; padding: 20px; font-family: 'Segoe UI', sans-serif; }
+        .container { max-width: 900px; margin: auto; background: white; border-radius: 40px; padding: 30px; box-shadow: 0 20px 35px rgba(0,0,0,0.2); }
+        h1 { color: #ff8c42; text-align: center; }
+        .task { background: #fef7e0; padding: 20px; border-radius: 30px; margin: 20px 0; }
+        textarea { width: 100%; padding: 15px; border-radius: 20px; border: 1px solid #ccc; font-size: 1rem; }
+        .checklist { background: #e9f0f5; padding: 15px; border-radius: 20px; margin: 20px 0; }
+        .stars { font-size: 2rem; cursor: pointer; color: #ddd; }
+        .star-active { color: #ff8c42; }
+        button { background: #ff8c42; border: none; color: white; padding: 10px 20px; border-radius: 40px; cursor: pointer; font-weight: bold; margin: 5px; }
+        .feedback { margin-top: 20px; padding: 15px; border-radius: 20px; }
+        .correct-feedback { background: #c8e6d9; border-left: 6px solid #2e7d64; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>✍️ English Time 3 - Unit 2: At the Supermarket - Writing Tasks</h1>
+    
+    <div class="task">
+        <h2>📝 Task 1: My shopping list</h2>
+        <p><strong>Instructions:</strong> Write 4-6 sentences about food you want from the supermarket. Use: I want some ...</p>
+        <p><strong>Example:</strong> "I want some bread and cheese. I want some juice. I don&#x27;t want fish today."</p>
+        <textarea id="writingArea" rows="8" placeholder="Write your sentences here..."></textarea>
+        <button id="speakWriting">🔊 Read my text</button>
+    </div>
+    <div class="task">
+        <h2>📝 Task 2: Shopping with my family</h2>
+        <p><strong>Instructions:</strong> Write 6-8 sentences. Ask and answer: Do you want ...? Does she want ...?</p>
+        <p><strong>Example:</strong> "Do you want some apples? Yes, I do. Does she want honey? No, she doesn&#x27;t."</p>
+        <textarea id="writingArea2" rows="8" placeholder="Write your sentences here..."></textarea>
+        <button id="speakWriting2">🔊 Read my text</button>
+    </div>
+    <div class="checklist">
+        <h3>✅ Self-Checklist</h3>
+        <label><input type="checkbox" id="check1"> I used at least 6 words from the unit.</label><br>
+        <label><input type="checkbox" id="check2"> I used the grammar: Do you want / Does she want.</label><br>
+        <label><input type="checkbox" id="check3"> I started each sentence with a capital letter.</label><br>
+        <label><input type="checkbox" id="check4"> I ended each sentence with a period or question mark.</label><br>
+    </div>
+    <div>
+        <h3>⭐ Rate your writing</h3>
+        <div class="stars" id="starRating">
+            <span data-value="1">★</span><span data-value="2">★</span><span data-value="3">★</span><span data-value="4">★</span><span data-value="5">★</span>
+        </div>
+        <p id="ratingText"></p>
+    </div>
+    <button id="submitWriting">📬 Submit &amp; Get Feedback</button>
+    <div id="writingFeedback"></div>
+</div>
+<script>
+    let rating = 0;
+    document.querySelectorAll('#starRating span').forEach(star => {
+        star.addEventListener('click', function() {
+            rating = parseInt(this.getAttribute('data-value'));
+            document.querySelectorAll('#starRating span').forEach((s, i) => {
+                if (i < rating) s.classList.add('star-active'); else s.classList.remove('star-active');
+            });
+            document.getElementById('ratingText').innerText = `You gave ${rating} stars.`;
+        });
+    });
+    ["", "2"].forEach(suf => {
+        document.getElementById('speakWriting' + suf).onclick = () => {
+            let text = document.getElementById('writingArea' + suf).value;
+            if (text) speak(text); else alert("Write something first!");
+        };
+    });
+    document.getElementById('submitWriting').onclick = () => {
+        let words1 = document.getElementById('writingArea').value.trim().split(/\s+/).filter(Boolean).length;
+        let words2 = document.getElementById('writingArea2').value.trim().split(/\s+/).filter(Boolean).length;
+        let checks = ['check1','check2','check3','check4'].filter(id => document.getElementById(id).checked).length;
+        let score = checks + (rating > 0 ? 1 : 0) + (words1 >= 20 ? 1 : 0) + (words2 >= 30 ? 1 : 0);
+        let feedback = `<div class="feedback correct-feedback">📊 Your score: ${score}/7. `;
+        if (score >= 6) feedback += "Excellent writing! Keep it up!";
+        else if (score >= 4) feedback += "Good start! Review the checklist and try again.";
+        else feedback += "Try to complete the checklist and write more sentences.";
+        feedback += "</div>";
+        document.getElementById('writingFeedback').innerHTML = feedback;
+    };
+    function speak(t) { let u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; speechSynthesis.cancel(); speechSynthesis.speak(u); }
+</script>
+</body>
+</html>

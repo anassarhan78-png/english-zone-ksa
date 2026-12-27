@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Interchange Intro - Unit 15 Extra Activities</title>
+    <style>
+        body { background: linear-gradient(135deg, #2c3e50, #1a2632); margin: 0; padding: 20px; font-family: 'Segoe UI', 'OpenDyslexic', Arial, sans-serif; }
+        .container { max-width: 1000px; margin: auto; background: #fef9e8; border-radius: 40px; padding: 30px; }
+        h1 { color: #d35400; text-align: center; }
+        button { background: #d35400; border: none; color: white; padding: 10px 20px; border-radius: 40px; cursor: pointer; font-weight: bold; margin: 5px; }
+        button:hover { background: #a04000; }
+        button:disabled { opacity: .45; cursor: default; }
+        input, select, textarea { padding: 10px; border-radius: 20px; border: 1px solid #ccc; font-size: 1rem; font-family: inherit; }
+        .correct { background: #c8e6d9; border-left: 6px solid #2e7d64; padding: 8px; border-radius: 20px; margin-top: 10px; }
+        .wrong { background: #ffe0e0; border-left: 6px solid #d9534f; padding: 8px; border-radius: 20px; margin-top: 10px; }
+
+        .container { max-width: 1300px; }
+        .activity-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 25px; }
+        .card { background: #fff5e6; border-radius: 35px; padding: 20px; border: 1px solid #f0c0a0; }
+        .card h2 { background: #d35400; display: inline-block; padding: 5px 20px; border-radius: 40px; color: white; font-size: 1.3rem; margin-top: 0; }
+        .drag-word { background: #2c7da0; }
+        .drag-word.selected { background: #d35400; outline: 3px solid #2c3e50; }
+        .drop-zone { border: 2px dashed #d35400; border-radius: 20px; padding: 12px; min-width: 150px; text-align: center; background: #fff0e0; display: inline-block; margin: 6px; vertical-align: top; cursor: pointer; }
+        .drop-zone .placed { display: block; background: white; border-radius: 20px; padding: 4px 10px; margin: 4px 0; font-weight: bold; }
+        @media (max-width: 700px) { .activity-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📖 Interchange Intro - Unit 15 Where were you born? 🎲 Extra Activities</h1>
+    <div class="activity-grid">
+        <div class="card"><h2>🗂️ Sort It Out</h2><div id="sortArea"></div><button id="checkSort">Check All</button><button id="resetSort">Reset</button><div id="sortResult"></div></div>
+        <div class="card"><h2>🔀 Unscramble</h2><div id="scrambleWord" style="font-size:1.8rem; background:#fff0d6; padding:12px; border-radius:30px;"></div><input type="text" id="scrambleInput" aria-label="Unscrambled word"><button id="checkScramble">Check</button><button id="newScramble">New</button><div id="scrambleResult"></div></div>
+        <div class="card"><h2>🧱 Sentence Builder</h2><p>Write the full sentence. Use the words in order and add small words if you need them.</p><div id="builderPrompt" style="font-size:1.15rem; font-weight:bold;"></div><input type="text" id="builderInput" style="width:90%;" aria-label="Your sentence"><button id="checkBuilder">Check</button><button id="newBuilder">Next</button><div id="builderResult"></div></div>
+        <div class="card"><h2>🎯 Choose the Correct Answer</h2><div id="chooseArea"></div><button id="checkChoose">Check All</button><div id="chooseResult"></div></div>
+    </div>
+</div>
+<script>
+
+    const categories = [{"name": "Use was", "items": ["I", "he", "she", "Sara"]}, {"name": "Use were", "items": ["we", "they", "you", "my parents"]}, {"name": "Months", "items": ["January", "March", "June", "December"]}];
+    const scrambleWords = ["born", "birthday", "childhood", "hometown", "village", "country", "married", "single", "famous", "singer", "actor", "writer", "scientist", "January", "March", "June", "September", "December", "first", "second", "third", "young", "old", "life"];
+    const builderPrompts = [{"prompt": "I / was / born / in / Al-Ahsa", "correct": "I was born in Al-Ahsa."}, {"prompt": "where / were / you / born", "correct": "Where were you born?"}, {"prompt": "her birthday / is / on / June 5th", "correct": "Her birthday is on June 5th."}, {"prompt": "they / were / students / in 2015", "correct": "They were students in 2015."}];
+    const chooseQuestions = [{"text": "She ___ born in 1995.", "options": ["was", "were", "are"], "answer": "was"}, {"text": "They ___ at school yesterday.", "options": ["were", "was", "is"], "answer": "were"}, {"text": "He was born ___ March 3rd.", "options": ["on", "in", "at"], "answer": "on"}, {"text": "My birthday is ___ June.", "options": ["in", "on", "at"], "answer": "in"}, {"text": "Where ___ you born?", "options": ["were", "was", "is"], "answer": "were"}];
+    function norm(s) { return s.trim().toLowerCase().replace(/\s+/g," ").replace(/[.!?]$/,""); }
+    function shuffled(a) { a=[...a]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+    // SORT: click an item, then click its category. Nothing is revealed until Check.
+    let selectedItem = null; const placed = {};
+    function initSort() {
+        selectedItem = null; Object.keys(placed).forEach(k=>delete placed[k]);
+        const area = document.getElementById('sortArea');
+        area.innerHTML = '<p><strong>Click an item, then click its group.</strong></p>';
+        const itemsDiv = document.createElement('div');
+        shuffled(categories.flatMap(c=>c.items)).forEach(item => {
+            const btn = document.createElement('button');
+            btn.innerText = item; btn.className = 'drag-word'; btn.dataset.item = item;
+            btn.onclick = () => { selectedItem = item;
+                itemsDiv.querySelectorAll('button').forEach(b=>b.classList.toggle('selected', b.dataset.item===item)); };
+            itemsDiv.appendChild(btn);
+        });
+        area.appendChild(itemsDiv);
+        const zonesDiv = document.createElement('div');
+        categories.forEach(cat => {
+            const zone = document.createElement('div');
+            zone.className = 'drop-zone'; zone.dataset.cat = cat.name;
+            zone.innerHTML = '<strong>'+cat.name+'</strong><div class="placed-list"></div>';
+            zone.onclick = () => {
+                if (!selectedItem) return;
+                placed[selectedItem] = cat.name;
+                const btn = itemsDiv.querySelector('button[data-item="'+CSS.escape(selectedItem)+'"]');
+                if (btn) { btn.disabled = true; btn.classList.remove('selected'); }
+                const tag = document.createElement('span'); tag.className='placed'; tag.innerText = selectedItem;
+                zone.querySelector('.placed-list').appendChild(tag);
+                selectedItem = null;
+            };
+            zonesDiv.appendChild(zone);
+        });
+        area.appendChild(zonesDiv);
+        document.getElementById('sortResult').innerHTML = '';
+    }
+    document.getElementById('checkSort').onclick = () => {
+        let total = 0, right = 0;
+        categories.forEach(cat => cat.items.forEach(item => { total++; if (placed[item]===cat.name) right++; }));
+        document.getElementById('sortResult').innerHTML = right===total
+            ? "<div class='correct'>🎉 Perfect! All "+total+" items are in the right group.</div>"
+            : "<div class='wrong'>⚠️ "+right+" of "+total+" are correct. Reset and try the others again.</div>";
+    };
+    document.getElementById('resetSort').onclick = initSort;
+    initSort();
+    // UNSCRAMBLE (no speak button: it would give the answer away)
+    let currentScramble = "";
+    function scrambled(w) { let s=w; for(let t=0;t<10 && s===w;t++) s=shuffled(w.split('')).join(''); return s; }
+    function updateScramble() { currentScramble = scrambleWords[Math.floor(Math.random()*scrambleWords.length)];
+        document.getElementById("scrambleWord").innerText = scrambled(currentScramble);
+        document.getElementById("scrambleInput").value=""; document.getElementById("scrambleResult").innerHTML=""; }
+    document.getElementById("checkScramble").onclick = () => {
+        let ans = norm(document.getElementById("scrambleInput").value);
+        document.getElementById("scrambleResult").innerHTML = ans===norm(currentScramble)
+            ? "<div class='correct'>✅ Correct!</div>" : "<div class='wrong'>❌ Wrong! Correct: "+currentScramble+"</div>"; };
+    document.getElementById("newScramble").onclick = updateScramble;
+    updateScramble();
+    // SENTENCE BUILDER
+    let currentBuilder = 0;
+    function updateBuilder() { currentBuilder = Math.floor(Math.random()*builderPrompts.length);
+        document.getElementById("builderPrompt").innerText = builderPrompts[currentBuilder].prompt;
+        document.getElementById("builderInput").value=""; document.getElementById("builderResult").innerHTML=""; }
+    document.getElementById("checkBuilder").onclick = () => {
+        let ans = norm(document.getElementById("builderInput").value);
+        document.getElementById("builderResult").innerHTML = ans===norm(builderPrompts[currentBuilder].correct)
+            ? "<div class='correct'>✅ Correct!</div>" : "<div class='wrong'>❌ Wrong. Correct: "+builderPrompts[currentBuilder].correct+"</div>"; };
+    document.getElementById("newBuilder").onclick = updateBuilder;
+    updateBuilder();
+    // CHOOSE
+    function initChoose() {
+        let html='';
+        chooseQuestions.forEach((q,idx)=>{
+            html += '<div style="margin:14px 0;"><strong>'+(idx+1)+'. '+q.text+'</strong><br>';
+            shuffled(q.options).forEach(opt=>{ html += '<label><input type="radio" name="c'+idx+'" value="'+opt.replace(/"/g,'&quot;')+'"> '+opt+'</label> '; });
+            html += '</div>';
+        });
+        document.getElementById('chooseArea').innerHTML = html;
+    }
+    document.getElementById('checkChoose').onclick = () => {
+        let score=0, review='';
+        chooseQuestions.forEach((q,i)=>{
+            let ans=null;
+            document.querySelectorAll('input[name="c'+i+'"]').forEach(r=>{ if(r.checked) ans=r.value; });
+            if (ans===q.answer) score++;
+            else review += '<div>❌ '+(i+1)+'. Correct answer: <strong>'+q.answer+'</strong></div>';
+        });
+        document.getElementById('chooseResult').innerHTML =
+            "<div class='"+(score===chooseQuestions.length?'correct':'wrong')+"'>You got "+score+"/"+chooseQuestions.length+"."+review+"</div>";
+    };
+    initChoose();
+
+</script>
+</body>
+</html>

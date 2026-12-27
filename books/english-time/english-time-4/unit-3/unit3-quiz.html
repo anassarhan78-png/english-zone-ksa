@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 3 Quiz</title>
+    <style>
+        body { background: linear-gradient(135deg, #1e5f8e, #0d3b55); margin: 0; padding: 20px; font-family: 'Segoe UI', sans-serif; }
+        .container { max-width: 800px; margin: auto; background: white; border-radius: 40px; padding: 30px; }
+        h1 { color: #ff8c42; text-align: center; }
+        .question { background: #fef7e0; padding: 15px; border-radius: 25px; margin: 15px 0; }
+        button { background: #ff8c42; border: none; color: white; padding: 10px 20px; border-radius: 40px; cursor: pointer; }
+        .result { background: #e9f0f5; padding: 15px; border-radius: 20px; margin-top: 20px; }
+        input, select { margin: 5px; padding: 5px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📝 Unit 3 Quiz - Around the House</h1>
+    <p style="text-align:center;">20 questions: 12 vocabulary + 8 grammar (What did she do?). Answers appear only after you submit.</p>
+    <div id="quizQuestions">
+        <div class="question" id="box1">1. What is «مطبخ» in English?<br>
+            <input type="radio" name="q1" value="kitchen"> kitchen<br>
+            <input type="radio" name="q1" value="sofa"> sofa<br>
+            <input type="radio" name="q1" value="window"> window
+        </div>
+        <div class="question" id="box2">2. What is «غرفة نوم» in English?<br>
+            <input type="radio" name="q2" value="lamp"> lamp<br>
+            <input type="radio" name="q2" value="bedroom"> bedroom<br>
+            <input type="radio" name="q2" value="door"> door
+        </div>
+        <div class="question" id="box3">3. What is «حمّام» in English?<br>
+            <input type="radio" name="q3" value="mirror"> mirror<br>
+            <input type="radio" name="q3" value="laundry"> laundry<br>
+            <input type="radio" name="q3" value="bathroom"> bathroom
+        </div>
+        <div class="question" id="box4">4. What is «حديقة» in English?<br>
+            <input type="radio" name="q4" value="garden"> garden<br>
+            <input type="radio" name="q4" value="window"> window<br>
+            <input type="radio" name="q4" value="dishes"> dishes
+        </div>
+        <div class="question" id="box5">5. What is «سلالم» in English?<br>
+            <input type="radio" name="q5" value="door"> door<br>
+            <input type="radio" name="q5" value="stairs"> stairs<br>
+            <input type="radio" name="q5" value="kitchen"> kitchen
+        </div>
+        <div class="question" id="box6">6. What is «أريكة» in English?<br>
+            <input type="radio" name="q6" value="laundry"> laundry<br>
+            <input type="radio" name="q6" value="bedroom"> bedroom<br>
+            <input type="radio" name="q6" value="sofa"> sofa
+        </div>
+        <div class="question" id="box7">7. What is «مصباح» in English?<br>
+            <input type="radio" name="q7" value="lamp"> lamp<br>
+            <input type="radio" name="q7" value="dishes"> dishes<br>
+            <input type="radio" name="q7" value="bathroom"> bathroom
+        </div>
+        <div class="question" id="box8">8. What is «مرآة» in English?<br>
+            <input type="radio" name="q8" value="kitchen"> kitchen<br>
+            <input type="radio" name="q8" value="mirror"> mirror<br>
+            <input type="radio" name="q8" value="garden"> garden
+        </div>
+        <div class="question" id="box9">9. What is «نافذة» in English?<br>
+            <input type="radio" name="q9" value="bedroom"> bedroom<br>
+            <input type="radio" name="q9" value="stairs"> stairs<br>
+            <input type="radio" name="q9" value="window"> window
+        </div>
+        <div class="question" id="box10">10. What is «باب» in English?<br>
+            <input type="radio" name="q10" value="door"> door<br>
+            <input type="radio" name="q10" value="bathroom"> bathroom<br>
+            <input type="radio" name="q10" value="sofa"> sofa
+        </div>
+        <div class="question" id="box11">11. What is «غسيل» in English?<br>
+            <input type="radio" name="q11" value="garden"> garden<br>
+            <input type="radio" name="q11" value="laundry"> laundry<br>
+            <input type="radio" name="q11" value="lamp"> lamp
+        </div>
+        <div class="question" id="box12">12. What is «أطباق» in English?<br>
+            <input type="radio" name="q12" value="stairs"> stairs<br>
+            <input type="radio" name="q12" value="mirror"> mirror<br>
+            <input type="radio" name="q12" value="dishes"> dishes
+        </div>
+        <div class="question" id="box13">13. Complete: What did she do in the kitchen? She ______ dinner. (cook)<br>
+            <input type="radio" name="q13" value="watered"> watered<br>
+            <input type="radio" name="q13" value="cooked"> cooked<br>
+            <input type="radio" name="q13" value="brushed"> brushed
+        </div>
+        <div class="question" id="box14">14. Complete: What did she do in the garden? She ______ the flowers. (water)<br>
+            <input type="radio" name="q14" value="made"> made<br>
+            <input type="radio" name="q14" value="walked"> walked<br>
+            <input type="radio" name="q14" value="watered"> watered
+        </div>
+        <div class="question" id="box15">15. Complete: What did she do in the bedroom? She ______ her bed. (make)<br>
+            <input type="radio" name="q15" value="made"> made<br>
+            <input type="radio" name="q15" value="washed"> washed<br>
+            <input type="radio" name="q15" value="sat"> sat
+        </div>
+        <div class="question" id="box16">16. Complete: What did she do with the dishes? She ______ them. (wash)<br>
+            <input type="radio" name="q16" value="brushed"> brushed<br>
+            <input type="radio" name="q16" value="washed"> washed<br>
+            <input type="radio" name="q16" value="folded"> folded
+        </div>
+        <div class="question" id="box17">17. Complete: What did she do in the bathroom? She ______ her teeth. (brush)<br>
+            <input type="radio" name="q17" value="walked"> walked<br>
+            <input type="radio" name="q17" value="wills"> wills<br>
+            <input type="radio" name="q17" value="brushed"> brushed
+        </div>
+        <div class="question" id="box18">18. Complete: What did she do on the stairs? She ______ down carefully. (walk)<br>
+            <input type="radio" name="q18" value="walked"> walked<br>
+            <input type="radio" name="q18" value="sat"> sat<br>
+            <input type="radio" name="q18" value="will be"> will be
+        </div>
+        <div class="question" id="box19">19. Complete: What did she do in the living room? She ______ on the sofa and read. (sit)<br>
+            <input type="radio" name="q19" value="folded"> folded<br>
+            <input type="radio" name="q19" value="sat"> sat<br>
+            <input type="radio" name="q19" value="won&#x27;t be"> won&#x27;t be
+        </div>
+        <div class="question" id="box20">20. Complete: What did she do with the laundry? She ______ the clothes. (fold)<br>
+            <input type="radio" name="q20" value="wills"> wills<br>
+            <input type="radio" name="q20" value="cooked"> cooked<br>
+            <input type="radio" name="q20" value="folded"> folded
+        </div>
+    </div>
+    <button id="submitQuiz">Submit Quiz</button>
+    <div id="quizResult" class="result"></div>
+</div>
+<script>
+    const answers = ["kitchen", "bedroom", "bathroom", "garden", "stairs", "sofa", "lamp", "mirror", "window", "door", "laundry", "dishes", "cooked", "watered", "made", "washed", "brushed", "walked", "sat", "folded"];
+    document.getElementById('submitQuiz').onclick = () => {
+        let score = 0; let details = "";
+        answers.forEach((correct, idx) => {
+            let i = idx + 1;
+            let picked = document.querySelector('input[name="q' + i + '"]:checked');
+            let ok = picked && picked.value.toLowerCase() === correct.toLowerCase();
+            if (ok) score++;
+            document.getElementById('box' + i).style.background = ok ? "#c8e6d9" : "#ffe0e0";
+            details += i + ". " + (ok ? "✅" : "❌ Correct answer: " + correct) + "<br>";
+        });
+        let percent = Math.round((score/20)*100);
+        let message = `You got ${score}/20 (${percent}%). `;
+        if (percent >= 80) message += "Excellent!";
+        else if (percent >= 60) message += "Good! Review your mistakes.";
+        else message += "Try again after studying the unit.";
+        document.getElementById('quizResult').innerHTML = message + "<hr>" + details;
+    };
+</script>
+</body>
+</html>

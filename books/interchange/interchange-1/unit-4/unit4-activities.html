@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Interchange 1 - Unit 4 Extra Activities</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI','OpenDyslexic',Arial,sans-serif}
+body{background:linear-gradient(135deg,#2c3e50,#1a2632);margin:0;padding:20px}
+.container{max-width:1100px;margin:auto;background:#fef9e8;border-radius:40px;padding:28px}
+h1{color:#d35400;text-align:center} h1 small{font-size:.65em;background:#eee;padding:5px 10px;border-radius:30px;color:#333}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.card{background:#fff5e6;border-radius:32px;padding:20px;border:1px solid #f0c0a0}
+.card h2,.section h2{background:#d35400;display:inline-block;padding:5px 18px;border-radius:40px;color:#fff;font-size:1.2rem}
+button{background:#d35400;border:none;color:#fff;padding:9px 18px;border-radius:40px;cursor:pointer;margin:5px;font-weight:bold}
+button:hover{background:#a04000} .speak{background:#2c7da0}
+input,select,textarea{padding:9px;border-radius:20px;border:1px solid #ccc;margin:5px;font-size:1rem}
+textarea{width:100%;min-height:170px}
+.q{background:#fff5e6;padding:15px;border-radius:25px;margin:14px 0}
+.q label{display:block;margin:6px 0;cursor:pointer}
+.result{background:#e9ecef;padding:18px;border-radius:25px;margin-top:18px;font-size:1.1rem;white-space:pre-line}
+.ok{background:#c8e6d9;border-left:6px solid #2e7d64;padding:8px;border-radius:16px;margin-top:10px}
+.no{background:#ffe0e0;border-left:6px solid #d9534f;padding:8px;border-radius:16px;margin-top:10px}
+.words{background:#e9ecef;padding:12px;border-radius:28px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.words span{background:#fff;padding:6px 13px;border-radius:30px;font-weight:bold;color:#2c3e50;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin:14px 0} th,td{border:1px solid #f0c0a0;padding:8px;text-align:left;vertical-align:top} th{background:#f0c0a0}
+.tab button{background:#eee;color:#333;border-radius:30px 30px 0 0;margin:0} .tab button.active{background:#d35400;color:#fff}
+.tabcontent{display:none;padding:16px 0} .criteria{margin:14px 0;padding:12px;background:#fff5e6;border-radius:20px}
+input[type=range]{width:75%} .score{font-weight:bold;color:#d35400}
+.big{font-size:1.7rem;background:#fff0d6;padding:12px;border-radius:26px;text-align:center;letter-spacing:2px}
+@media(max-width:700px){.container{padding:15px} th,td{font-size:.85rem}}
+</style>
+</head>
+<body>
+<div class="container"><h1>📖 Interchange 1 - Unit 4 <small>I really like hip-hop.</small><br>🎲 Extra Activities</h1><p style='text-align:center'><b>Topic:</b> Music, movies, and TV programs; entertainers; invitations and excuses; dates and times<br><b>Grammar:</b> Yes/no and Wh-questions with do; object pronouns; modal verb would; verb + to + verb</p>
+<div class="grid">
+<div class="card"><h2>🃏 Match the Meaning</h2><div id="mQ" class="big"></div>
+<select id="mS"></select><button id="mCheck">Check</button><button id="mNew">New</button>
+<button class="speak" id="mSpeak">🔊 Speak</button><div id="mR"></div></div>
+<div class="card"><h2>🔀 Unscramble</h2><div id="sQ" class="big"></div>
+<input id="sI" placeholder="Type the word"><button id="sCheck">Check</button><button id="sNew">New</button><div id="sR"></div></div>
+<div class="card"><h2>📝 Grammar Fill Gap</h2><div id="gQ"></div>
+<input id="gI" placeholder="Type the missing word(s)"><button id="gCheck">Check</button><button id="gNew">Next</button><div id="gR"></div></div>
+<div class="card"><h2>🎧 Listen &amp; Type</h2><p>Press Speak, listen, then type the word you hear.</p>
+<button class="speak" id="dSpeak">🔊 Speak</button><input id="dI" placeholder="Type what you hear">
+<button id="dCheck">Check</button><button id="dNew">New word</button><div id="dR"></div></div>
+</div></div>
+<script>
+
+function speak(t){try{var u=new SpeechSynthesisUtterance(t);u.lang='en-US';speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function fb(el,good,msg){el.className=good?'ok':'no';el.textContent=msg;}
+function norm(s){return (s||'').trim().toLowerCase().replace(/\s+/g,' ');}
+
+var DATA={"vocab": [["music", "موسيقى"], ["movie", "فيلم"], ["singer", "مغنٍّ"], ["actor", "ممثّل"], ["concert", "حفلة موسيقية"], ["invitation", "دعوة"], ["excuse", "عذر"], ["busy", "مشغول"], ["favorite", "مفضّل"], ["ticket", "تذكرة"], ["weekend", "عطلة نهاية الأسبوع"], ["comedy", "كوميديا"]], "gram": [{"s": "___ you like jazz? Yes, I do.", "a": "Do"}, {"s": "She ___ like horror movies.", "a": "doesn't"}, {"s": "I like this singer. I listen to ___ every day.", "a": "him"}, {"s": "Would you like ___ to the concert?", "a": "to come"}, {"s": "What kind of music ___ he like?", "a": "does"}, {"s": "We want ___ a comedy tonight.", "a": "to watch"}, {"s": "Sorry, I can't come. I'm ___ this weekend.", "a": "busy"}, {"s": "They invited us, but we can't go with ___.", "a": "them"}]};
+var mi=0,si=0,gi=0,di=0;
+function newMatch(){mi=Math.floor(Math.random()*DATA.vocab.length);
+ document.getElementById('mQ').textContent=DATA.vocab[mi][0];
+ var opts=shuffle([DATA.vocab[mi][1]].concat(shuffle(DATA.vocab.filter(function(_,k){return k!==mi;})).slice(0,3).map(function(v){return v[1];})));
+ var sel=document.getElementById('mS');sel.innerHTML='';
+ opts.forEach(function(o){var op=document.createElement('option');op.value=o;op.textContent=o;sel.appendChild(op);});
+ document.getElementById('mR').textContent='';}
+document.getElementById('mCheck').onclick=function(){var v=document.getElementById('mS').value;
+ fb(document.getElementById('mR'),v===DATA.vocab[mi][1],v===DATA.vocab[mi][1]?'✅ Correct!':'❌ Try again.');};
+document.getElementById('mNew').onclick=newMatch;
+document.getElementById('mSpeak').onclick=function(){speak(DATA.vocab[mi][0]);};
+function newScramble(){si=Math.floor(Math.random()*DATA.vocab.length);
+ var w=DATA.vocab[si][0].replace(/[^a-z]/gi,'');
+ document.getElementById('sQ').textContent=shuffle(w.split('')).join(' ');
+ document.getElementById('sI').value='';document.getElementById('sR').textContent='';}
+document.getElementById('sCheck').onclick=function(){var v=norm(document.getElementById('sI').value);
+ var a=norm(DATA.vocab[si][0]);fb(document.getElementById('sR'),v===a,v===a?'✅ Correct: '+DATA.vocab[si][0]:'❌ Try again. Hint: '+DATA.vocab[si][1]);};
+document.getElementById('sNew').onclick=newScramble;
+function newGap(){gi=Math.floor(Math.random()*DATA.gram.length);
+ document.getElementById('gQ').textContent=DATA.gram[gi].s;
+ document.getElementById('gI').value='';document.getElementById('gR').textContent='';}
+document.getElementById('gCheck').onclick=function(){var v=norm(document.getElementById('gI').value);
+ var a=norm(DATA.gram[gi].a);fb(document.getElementById('gR'),v===a,v===a?'✅ Correct!':'❌ Correct answer: '+DATA.gram[gi].a);};
+document.getElementById('gNew').onclick=newGap;
+function newDict(){di=Math.floor(Math.random()*DATA.vocab.length);
+ document.getElementById('dI').value='';document.getElementById('dR').textContent='';}
+document.getElementById('dSpeak').onclick=function(){speak(DATA.vocab[di][0]);};
+document.getElementById('dCheck').onclick=function(){var v=norm(document.getElementById('dI').value);
+ var a=norm(DATA.vocab[di][0]);fb(document.getElementById('dR'),v===a,v===a?'✅ Correct: '+DATA.vocab[di][0]+' — '+DATA.vocab[di][1]:'❌ Listen again and try.');};
+document.getElementById('dNew').onclick=newDict;
+newMatch();newScramble();newGap();newDict();
+
+</script>
+</body>
+</html>

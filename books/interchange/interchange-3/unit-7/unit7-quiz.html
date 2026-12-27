@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Interchange 3 - Unit 7 Quiz</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI','OpenDyslexic',Arial,sans-serif}
+body{background:linear-gradient(135deg,#2c3e50,#1a2632);margin:0;padding:20px}
+.container{max-width:1100px;margin:auto;background:#fef9e8;border-radius:40px;padding:28px}
+h1{color:#d35400;text-align:center} h1 small{font-size:.65em;background:#eee;padding:5px 10px;border-radius:30px;color:#333}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.card{background:#fff5e6;border-radius:32px;padding:20px;border:1px solid #f0c0a0}
+.card h2,.section h2{background:#d35400;display:inline-block;padding:5px 18px;border-radius:40px;color:#fff;font-size:1.2rem}
+button{background:#d35400;border:none;color:#fff;padding:9px 18px;border-radius:40px;cursor:pointer;margin:5px;font-weight:bold}
+button:hover{background:#a04000} .speak{background:#2c7da0}
+input,select,textarea{padding:9px;border-radius:20px;border:1px solid #ccc;margin:5px;font-size:1rem}
+textarea{width:100%;min-height:170px}
+.q{background:#fff5e6;padding:15px;border-radius:25px;margin:14px 0}
+.q label{display:block;margin:6px 0;cursor:pointer}
+.result{background:#e9ecef;padding:18px;border-radius:25px;margin-top:18px;font-size:1.1rem;white-space:pre-line}
+.ok{background:#c8e6d9;border-left:6px solid #2e7d64;padding:8px;border-radius:16px;margin-top:10px}
+.no{background:#ffe0e0;border-left:6px solid #d9534f;padding:8px;border-radius:16px;margin-top:10px}
+.words{background:#e9ecef;padding:12px;border-radius:28px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.words span{background:#fff;padding:6px 13px;border-radius:30px;font-weight:bold;color:#2c3e50;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin:14px 0} th,td{border:1px solid #f0c0a0;padding:8px;text-align:left;vertical-align:top} th{background:#f0c0a0}
+.tab button{background:#eee;color:#333;border-radius:30px 30px 0 0;margin:0} .tab button.active{background:#d35400;color:#fff}
+.tabcontent{display:none;padding:16px 0} .criteria{margin:14px 0;padding:12px;background:#fff5e6;border-radius:20px}
+input[type=range]{width:75%} .score{font-weight:bold;color:#d35400}
+.big{font-size:1.7rem;background:#fff0d6;padding:12px;border-radius:26px;text-align:center;letter-spacing:2px}
+@media(max-width:700px){.container{padding:15px} th,td{font-size:.85rem}}
+</style>
+</head>
+<body>
+<div class="container"><h1>📖 Interchange 3 - Unit 7 <small>What can we do?</small><br>📝 Quiz</h1><p style='text-align:center'><b>Topic:</b> Environment; recycling; community action<br><b>Grammar:</b> Passive in present continuous and present perfect (is being done / has been done)</p><div id='quiz'></div><button id='submit'>Submit Quiz</button><div id='res' class='result'></div></div>
+<script>
+
+function speak(t){try{var u=new SpeechSynthesisUtterance(t);u.lang='en-US';speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function fb(el,good,msg){el.className=good?'ok':'no';el.textContent=msg;}
+function norm(s){return (s||'').trim().toLowerCase().replace(/\s+/g,' ');}
+
+var QUESTIONS=[{"q": "What does “environment” mean?", "opts": ["البيئة", "نفايات", "متطوّع", "يقلّل"], "ans": 0}, {"q": "What does “recycling” mean?", "opts": ["إعادة التدوير", "بلاستيك", "مجتمع محلي", "يعيد استخدام"], "ans": 0}, {"q": "What does “pollution” mean?", "opts": ["التلوث", "قمامة متناثرة", "يحمي", "حملة توعية"], "ans": 0}, {"q": "What does “waste” mean?", "opts": ["نفايات", "متطوّع", "يقلّل", "البيئة"], "ans": 0}, {"q": "What does “plastic” mean?", "opts": ["بلاستيك", "مجتمع محلي", "يعيد استخدام", "إعادة التدوير"], "ans": 0}, {"q": "What does “litter” mean?", "opts": ["قمامة متناثرة", "يحمي", "حملة توعية", "التلوث"], "ans": 0}, {"q": "What does “volunteer” mean?", "opts": ["متطوّع", "يقلّل", "البيئة", "نفايات"], "ans": 0}, {"q": "What does “community” mean?", "opts": ["مجتمع محلي", "يعيد استخدام", "إعادة التدوير", "بلاستيك"], "ans": 0}, {"q": "What does “protect” mean?", "opts": ["يحمي", "حملة توعية", "التلوث", "قمامة متناثرة"], "ans": 0}, {"q": "What does “reduce” mean?", "opts": ["يقلّل", "البيئة", "نفايات", "متطوّع"], "ans": 0}, {"q": "What does “reuse” mean?", "opts": ["يعيد استخدام", "إعادة التدوير", "بلاستيك", "مجتمع محلي"], "ans": 0}, {"q": "What does “campaign” mean?", "opts": ["حملة توعية", "التلوث", "قمامة متناثرة", "يحمي"], "ans": 0}, {"q": "The park ___ being cleaned by volunteers today.", "opts": ["is", "are", "has", "have"], "ans": 0}, {"q": "New trees ___ being planted along the street now.", "opts": ["are", "is", "has", "been"], "ans": 0}, {"q": "A lot of plastic ___ been recycled this year.", "opts": ["has", "have", "is", "are"], "ans": 0}, {"q": "The old bottles ___ been taken to the recycling center.", "opts": ["have", "has", "is", "being"], "ans": 0}, {"q": "The river is ___ polluted by factory waste.", "opts": ["being", "been", "be", "is"], "ans": 0}, {"q": "Our school has ___ cleaned by students this morning.", "opts": ["been", "being", "be", "are"], "ans": 0}, {"q": "Recycling bins are being ___ (install) in every classroom this week.", "opts": ["installed", "install", "installing", "installs"], "ans": 0}, {"q": "The beach has been ___ (clean) by volunteers.", "opts": ["cleaned", "clean", "cleaning", "cleans"], "ans": 0}];
+var order=QUESTIONS.map(function(q,i){var idx=shuffle(q.opts.map(function(_,k){return k;}));
+ return {q:q.q,opts:idx.map(function(k){return q.opts[k];}),ans:idx.indexOf(q.ans)};});
+var box=document.getElementById('quiz');
+order.forEach(function(q,i){var d=document.createElement('div');d.className='q';
+ d.innerHTML='<b>'+(i+1)+'.</b> '+q.q;
+ q.opts.forEach(function(o,k){var l=document.createElement('label');
+  l.innerHTML='<input type="radio" name="q'+i+'" value="'+k+'"> '+o;d.appendChild(l);});
+ var f=document.createElement('div');f.id='f'+i;d.appendChild(f);box.appendChild(d);});
+document.getElementById('submit').onclick=function(){var score=0;
+ order.forEach(function(q,i){var sel=document.querySelector('input[name=q'+i+']:checked');
+  var f=document.getElementById('f'+i);
+  if(sel&&+sel.value===q.ans){score++;fb(f,true,'✅ Correct');}
+  else{fb(f,false,'❌ Correct answer: '+q.opts[q.ans]);}});
+ document.getElementById('res').textContent='Your score: '+score+' / '+order.length+' ('+Math.round(score/order.length*100)+'%)';};
+
+</script>
+</body>
+</html>

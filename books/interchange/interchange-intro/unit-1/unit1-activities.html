@@ -146,14 +146,7 @@
     // Crossword
     function buildCrossword() {
         let gridHtml = '<div class="crossword-grid">';
-        let predefined = [
-            ['N','A','M','E','',''],
-            ['','','','','T','E'],
-            ['T','E','A','C','H','E'],
-            ['','','','','','R'],
-            ['B','O','O','K','',''],
-            ['','','','','','']
-        ];
+        let predefined = [['','','','','',''],['','','','','',''],['','','','','',''],['','','','','',''],['','','','','',''],['','','','','','']];
         for(let i=0;i<6;i++){
             for(let j=0;j<6;j++){
                 let val = predefined[i][j] ? predefined[i][j] : '';
@@ -164,7 +157,7 @@
         }
         gridHtml += '</div>';
         document.getElementById('crosswordGrid').innerHTML = gridHtml;
-        let clues = `<strong>Clues:</strong> Across: Row0: what people call you (NAME), Row2: a person who teaches (TEACHER), Row4: something to read (BOOK). Down: Col5: a person who studies (STUDENT).`;
+        let clues = `<strong>Clues:</strong> Across: Row0: what people call you, Row2: a person who teaches, Row4: something to read. Down: Col5: a person who studies.`;
         document.getElementById('crosswordClues').innerHTML = clues;
     }
     document.getElementById('checkCrossword').onclick = () => {

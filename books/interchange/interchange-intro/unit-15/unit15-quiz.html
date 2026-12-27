@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Interchange Intro - Unit 15 Quiz</title>
+    <style>
+        body { background: linear-gradient(135deg, #2c3e50, #1a2632); margin: 0; padding: 20px; font-family: 'Segoe UI', 'OpenDyslexic', Arial, sans-serif; }
+        .container { max-width: 1000px; margin: auto; background: #fef9e8; border-radius: 40px; padding: 30px; }
+        h1 { color: #d35400; text-align: center; }
+        button { background: #d35400; border: none; color: white; padding: 10px 20px; border-radius: 40px; cursor: pointer; font-weight: bold; margin: 5px; }
+        button:hover { background: #a04000; }
+        button:disabled { opacity: .45; cursor: default; }
+        input, select, textarea { padding: 10px; border-radius: 20px; border: 1px solid #ccc; font-size: 1rem; font-family: inherit; }
+        .correct { background: #c8e6d9; border-left: 6px solid #2e7d64; padding: 8px; border-radius: 20px; margin-top: 10px; }
+        .wrong { background: #ffe0e0; border-left: 6px solid #d9534f; padding: 8px; border-radius: 20px; margin-top: 10px; }
+
+        .question { background: #fff5e6; padding: 15px; border-radius: 25px; margin: 15px 0; }
+        .result { background: #e9ecef; padding: 20px; border-radius: 25px; margin-top: 20px; font-size: 1.1rem; }
+        input { margin: 5px; padding: 8px; }
+        .review { font-size: 0.95rem; margin-top: 10px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📝 Unit 15 Quiz - Where were you born? (50 questions)</h1>
+    <p style="text-align:center;">Biography, the past of be, birthdays and dates. Answers appear only after you submit.</p>
+    <div id="quizContainer"></div>
+    <button id="submitQuiz">Submit Quiz</button>
+    <div id="quizResult" class="result"></div>
+</div>
+<script>
+
+    const questions = [{"type": "short", "text": "When a baby comes into the world. What is it?", "answer": "born"}, {"type": "short", "text": "The day you were born, every year. What is it?", "answer": "birthday"}, {"type": "short", "text": "The time when you are a child. What is it?", "answer": "childhood"}, {"type": "short", "text": "The town or city where you grew up. What is it?", "answer": "hometown"}, {"type": "short", "text": "A very small town. What is it?", "answer": "village"}, {"type": "short", "text": "Saudi Arabia, Egypt and Jordan are examples. What is it?", "answer": "country"}, {"type": "short", "text": "Having a husband or a wife. What is it?", "answer": "married"}, {"type": "short", "text": "Not married. What is it?", "answer": "single"}, {"type": "short", "text": "Known by many people. What is it?", "answer": "famous"}, {"type": "short", "text": "A person who sings songs. What is it?", "answer": "singer"}, {"type": "short", "text": "I ___ born in Al-Ahsa.", "answer": "was"}, {"type": "short", "text": "They ___ born in Egypt.", "answer": "were"}, {"type": "short", "text": "Where ___ you born?", "answer": "were"}, {"type": "short", "text": "She ___ born in 1995.", "answer": "was"}, {"type": "short", "text": "My birthday is ___ June. (month)", "answer": "in"}, {"type": "short", "text": "He was born ___ March 3rd. (date)", "answer": "on"}, {"type": "short", "text": "We ___ at school yesterday.", "answer": "were"}, {"type": "short", "text": "He ___ a teacher in 2010.", "answer": "was"}, {"type": "short", "text": "___ she born in Riyadh?", "answer": "Was"}, {"type": "short", "text": "You ___ very young in this photo.", "answer": "were"}, {"type": "short", "text": "The singer ___ famous in the 1990s.", "answer": "was"}, {"type": "short", "text": "My parents ___ married in 1990.", "answer": "were"}, {"type": "short", "text": "I was born ___ 1988. (year)", "answer": "in"}, {"type": "short", "text": "Her birthday is on the ___ of May. (1st)", "answer": "first"}, {"type": "short", "text": "They were not ___ home last night.", "answer": "at"}, {"type": "mc", "text": "Where were you born?", "options": ["I was born in Al-Ahsa.", "I am born tomorrow.", "Yes, I was."], "answer": "I was born in Al-Ahsa."}, {"type": "mc", "text": "When is your birthday?", "options": ["It is on June 5th.", "I was in June.", "At school."], "answer": "It is on June 5th."}, {"type": "mc", "text": "She ___ born in a small village.", "options": ["was", "were", "are yesterday"], "answer": "was"}, {"type": "mc", "text": "They ___ students in 2015.", "options": ["were", "was", "is yesterday"], "answer": "were"}, {"type": "mc", "text": "He was born ___ 1990.", "options": ["in", "on", "at"], "answer": "in"}, {"type": "mc", "text": "Her birthday is ___ May 2nd.", "options": ["on", "in", "at"], "answer": "on"}, {"type": "mc", "text": "Which month comes after January?", "options": ["February", "December", "June"], "answer": "February"}, {"type": "mc", "text": "A person who writes books is a ___.", "options": ["writer", "singer", "village"], "answer": "writer"}, {"type": "mc", "text": "How old ___ you in 2010?", "options": ["were", "was", "are yesterday"], "answer": "were"}, {"type": "mc", "text": "My childhood ___ very happy.", "options": ["was", "were", "are"], "answer": "was"}, {"type": "mc", "text": "A person who acts in movies or plays. What is it?", "options": ["actor", "June", "young"], "answer": "actor"}, {"type": "mc", "text": "A person who writes books. What is it?", "options": ["writer", "September", "old"], "answer": "writer"}, {"type": "mc", "text": "A person who studies science. What is it?", "options": ["scientist", "December", "life"], "answer": "scientist"}, {"type": "mc", "text": "The first month of the year. What is it?", "options": ["January", "first", "born"], "answer": "January"}, {"type": "mc", "text": "The third month of the year. What is it?", "options": ["March", "second", "birthday"], "answer": "March"}, {"type": "tf", "text": "January is the first month of the year.", "answer": "true"}, {"type": "tf", "text": "We say: I were born in Riyadh.", "answer": "false"}, {"type": "tf", "text": "A birthday is the day you were born.", "answer": "true"}, {"type": "tf", "text": "December is the sixth month.", "answer": "false"}, {"type": "tf", "text": "We use 'on' with a full date: on June 5th.", "answer": "true"}, {"type": "short", "text": "Complete: I was ___ in Al-Ahsa.", "answer": "born"}, {"type": "short", "text": "What is the first month of the year?", "answer": "January"}, {"type": "short", "text": "Complete: Happy ___!", "answer": "birthday"}, {"type": "short", "text": "What do we call the town where you grew up?", "answer": "hometown"}, {"type": "short", "text": "Complete: She was born on the ___ of March. (3rd)", "answer": "third"}];
+    function shuffled(a) { a=[...a]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+    function buildQuiz() {
+        let html='';
+        questions.forEach((q,idx)=>{
+            html+='<div class="question"><strong>'+(idx+1)+'. '+q.text+'</strong><br>';
+            if(q.type==='mc'){ shuffled(q.options).forEach(opt=>{ html+='<label><input type="radio" name="q'+idx+'" value="'+opt.replace(/"/g,'&quot;')+'"> '+opt+'</label> '; }); }
+            else if(q.type==='tf'){ html+='<label><input type="radio" name="q'+idx+'" value="true"> True</label> <label><input type="radio" name="q'+idx+'" value="false"> False</label>'; }
+            else { html+='<input type="text" name="q'+idx+'" placeholder="Type answer">'; }
+            html+='</div>';
+        });
+        document.getElementById('quizContainer').innerHTML=html;
+    }
+    function submitQuiz(){
+        let score=0; let review='';
+        questions.forEach((q,i)=>{
+            let ans=null;
+            if(q.type==='mc'||q.type==='tf'){ document.querySelectorAll('input[name="q'+i+'"]').forEach(r=>{ if(r.checked) ans=r.value; }); }
+            else { let inp=document.querySelector('input[name="q'+i+'"]'); if(inp) ans=inp.value.trim(); }
+            let ok = ans!==null && ans.trim().toLowerCase().replace(/\s+/g," ")===q.answer.toLowerCase();
+            if(ok) score++;
+            else review+='<div class="review">❌ '+(i+1)+'. '+q.text+'<br>Correct answer: <strong>'+q.answer+'</strong></div>';
+        });
+        let percent=Math.round((score/questions.length)*100);
+        let msg='You got '+score+'/'+questions.length+' ('+percent+'%). ';
+        if(percent>=90) msg+="Excellent!"; else if(percent>=75) msg+="Very good!";
+        else if(percent>=60) msg+="Good. Review some points."; else msg+="Need more practice.";
+        document.getElementById('quizResult').innerHTML=msg+(review?'<div style="margin-top:12px;"><strong>Review your mistakes:</strong>'+review+'</div>':'');
+        document.getElementById('quizResult').scrollIntoView({behavior:'smooth'});
+    }
+    buildQuiz();
+    document.getElementById('submitQuiz').onclick=submitQuiz;
+
+</script>
+</body>
+</html>

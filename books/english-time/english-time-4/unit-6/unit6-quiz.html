@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 6 Quiz</title>
+    <style>
+        body { background: linear-gradient(135deg, #1e5f8e, #0d3b55); margin: 0; padding: 20px; font-family: 'Segoe UI', sans-serif; }
+        .container { max-width: 800px; margin: auto; background: white; border-radius: 40px; padding: 30px; }
+        h1 { color: #ff8c42; text-align: center; }
+        .question { background: #fef7e0; padding: 15px; border-radius: 25px; margin: 15px 0; }
+        button { background: #ff8c42; border: none; color: white; padding: 10px 20px; border-radius: 40px; cursor: pointer; }
+        .result { background: #e9f0f5; padding: 15px; border-radius: 20px; margin-top: 20px; }
+        input, select { margin: 5px; padding: 5px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📝 Unit 6 Quiz - During the Year</h1>
+    <p style="text-align:center;">20 questions: 12 vocabulary + 8 grammar (will / won&#x27;t). Answers appear only after you submit.</p>
+    <div id="quizQuestions">
+        <div class="question" id="box1">1. What is «الربيع» in English?<br>
+            <input type="radio" name="q1" value="spring"> spring<br>
+            <input type="radio" name="q1" value="holiday"> holiday<br>
+            <input type="radio" name="q1" value="snow"> snow
+        </div>
+        <div class="question" id="box2">2. What is «الصيف» in English?<br>
+            <input type="radio" name="q2" value="exam"> exam<br>
+            <input type="radio" name="q2" value="summer"> summer<br>
+            <input type="radio" name="q2" value="rain"> rain
+        </div>
+        <div class="question" id="box3">3. What is «الخريف» in English?<br>
+            <input type="radio" name="q3" value="picnic"> picnic<br>
+            <input type="radio" name="q3" value="festival"> festival<br>
+            <input type="radio" name="q3" value="autumn"> autumn
+        </div>
+        <div class="question" id="box4">4. What is «الشتاء» in English?<br>
+            <input type="radio" name="q4" value="winter"> winter<br>
+            <input type="radio" name="q4" value="snow"> snow<br>
+            <input type="radio" name="q4" value="trip"> trip
+        </div>
+        <div class="question" id="box5">5. What is «عيد ميلاد» in English?<br>
+            <input type="radio" name="q5" value="rain"> rain<br>
+            <input type="radio" name="q5" value="birthday"> birthday<br>
+            <input type="radio" name="q5" value="spring"> spring
+        </div>
+        <div class="question" id="box6">6. What is «عطلة» in English?<br>
+            <input type="radio" name="q6" value="festival"> festival<br>
+            <input type="radio" name="q6" value="summer"> summer<br>
+            <input type="radio" name="q6" value="holiday"> holiday
+        </div>
+        <div class="question" id="box7">7. What is «اختبار» in English?<br>
+            <input type="radio" name="q7" value="exam"> exam<br>
+            <input type="radio" name="q7" value="trip"> trip<br>
+            <input type="radio" name="q7" value="autumn"> autumn
+        </div>
+        <div class="question" id="box8">8. What is «نزهة» in English?<br>
+            <input type="radio" name="q8" value="spring"> spring<br>
+            <input type="radio" name="q8" value="picnic"> picnic<br>
+            <input type="radio" name="q8" value="winter"> winter
+        </div>
+        <div class="question" id="box9">9. What is «ثلج» in English?<br>
+            <input type="radio" name="q9" value="summer"> summer<br>
+            <input type="radio" name="q9" value="birthday"> birthday<br>
+            <input type="radio" name="q9" value="snow"> snow
+        </div>
+        <div class="question" id="box10">10. What is «مطر» in English?<br>
+            <input type="radio" name="q10" value="rain"> rain<br>
+            <input type="radio" name="q10" value="autumn"> autumn<br>
+            <input type="radio" name="q10" value="holiday"> holiday
+        </div>
+        <div class="question" id="box11">11. What is «مهرجان» in English?<br>
+            <input type="radio" name="q11" value="winter"> winter<br>
+            <input type="radio" name="q11" value="festival"> festival<br>
+            <input type="radio" name="q11" value="exam"> exam
+        </div>
+        <div class="question" id="box12">12. What is «رحلة» in English?<br>
+            <input type="radio" name="q12" value="birthday"> birthday<br>
+            <input type="radio" name="q12" value="picnic"> picnic<br>
+            <input type="radio" name="q12" value="trip"> trip
+        </div>
+        <div class="question" id="box13">13. Complete: The weather will be warm, so we ______ have a picnic. (سوف)<br>
+            <input type="radio" name="q13" value="won&#x27;t"> won&#x27;t<br>
+            <input type="radio" name="q13" value="will"> will<br>
+            <input type="radio" name="q13" value="won&#x27;t be"> won&#x27;t be
+        </div>
+        <div class="question" id="box14">14. Complete: It is very cold. It ______ snow tonight. (سوف)<br>
+            <input type="radio" name="q14" value="wills"> wills<br>
+            <input type="radio" name="q14" value="won&#x27;t"> won&#x27;t<br>
+            <input type="radio" name="q14" value="will"> will
+        </div>
+        <div class="question" id="box15">15. Complete: I am busy before the exam. I ______ watch TV tonight. (لن)<br>
+            <input type="radio" name="q15" value="won&#x27;t"> won&#x27;t<br>
+            <input type="radio" name="q15" value="will be"> will be<br>
+            <input type="radio" name="q15" value="wills"> wills
+        </div>
+        <div class="question" id="box16">16. Complete: She loves birthdays. She ______ bake a big cake. (سوف)<br>
+            <input type="radio" name="q16" value="won&#x27;t be"> won&#x27;t be<br>
+            <input type="radio" name="q16" value="will"> will<br>
+            <input type="radio" name="q16" value="will be"> will be
+        </div>
+        <div class="question" id="box17">17. Complete: In summer, they ______ travel on a trip. (سوف)<br>
+            <input type="radio" name="q17" value="won&#x27;t"> won&#x27;t<br>
+            <input type="radio" name="q17" value="won&#x27;t be"> won&#x27;t be<br>
+            <input type="radio" name="q17" value="will"> will
+        </div>
+        <div class="question" id="box18">18. Complete: He does not like rain. He ______ go out in the rain. (لن)<br>
+            <input type="radio" name="q18" value="won&#x27;t"> won&#x27;t<br>
+            <input type="radio" name="q18" value="wills"> wills<br>
+            <input type="radio" name="q18" value="will"> will
+        </div>
+        <div class="question" id="box19">19. Complete: Next winter, we ______ build a snowman. (سوف)<br>
+            <input type="radio" name="q19" value="will be"> will be<br>
+            <input type="radio" name="q19" value="will"> will<br>
+            <input type="radio" name="q19" value="wills"> wills
+        </div>
+        <div class="question" id="box20">20. Complete: They are tired. They ______ stay up late. (لن)<br>
+            <input type="radio" name="q20" value="won&#x27;t be"> won&#x27;t be<br>
+            <input type="radio" name="q20" value="will be"> will be<br>
+            <input type="radio" name="q20" value="won&#x27;t"> won&#x27;t
+        </div>
+    </div>
+    <button id="submitQuiz">Submit Quiz</button>
+    <div id="quizResult" class="result"></div>
+</div>
+<script>
+    const answers = ["spring", "summer", "autumn", "winter", "birthday", "holiday", "exam", "picnic", "snow", "rain", "festival", "trip", "will", "will", "won't", "will", "will", "won't", "will", "won't"];
+    document.getElementById('submitQuiz').onclick = () => {
+        let score = 0; let details = "";
+        answers.forEach((correct, idx) => {
+            let i = idx + 1;
+            let picked = document.querySelector('input[name="q' + i + '"]:checked');
+            let ok = picked && picked.value.toLowerCase() === correct.toLowerCase();
+            if (ok) score++;
+            document.getElementById('box' + i).style.background = ok ? "#c8e6d9" : "#ffe0e0";
+            details += i + ". " + (ok ? "✅" : "❌ Correct answer: " + correct) + "<br>";
+        });
+        let percent = Math.round((score/20)*100);
+        let message = `You got ${score}/20 (${percent}%). `;
+        if (percent >= 80) message += "Excellent!";
+        else if (percent >= 60) message += "Good! Review your mistakes.";
+        else message += "Try again after studying the unit.";
+        document.getElementById('quizResult').innerHTML = message + "<hr>" + details;
+    };
+</script>
+</body>
+</html>

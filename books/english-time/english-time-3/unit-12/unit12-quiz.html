@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 12 Quiz</title>
+    <style>
+        body { background: linear-gradient(135deg, #1e5f8e, #0d3b55); margin: 0; padding: 20px; font-family: 'Segoe UI', sans-serif; }
+        .container { max-width: 800px; margin: auto; background: white; border-radius: 40px; padding: 30px; }
+        h1 { color: #ff8c42; text-align: center; }
+        .question { background: #fef7e0; padding: 15px; border-radius: 25px; margin: 15px 0; }
+        button { background: #ff8c42; border: none; color: white; padding: 10px 20px; border-radius: 40px; cursor: pointer; }
+        .result { background: #e9f0f5; padding: 15px; border-radius: 20px; margin-top: 20px; }
+        input, select { margin: 5px; padding: 5px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📝 Unit 12 Quiz - Around the House</h1>
+    <p style="text-align:center;">Grammar: Past simple — الإجابات تظهر بعد التصحيح فقط.</p>
+    <div id="quizQuestions">
+        <div class="question">1. ما معنى «حديقة» بالإنجليزية؟<br>
+            <input type="radio" name="q1" value="garden"> garden<br>
+            <input type="radio" name="q1" value="garage"> garage<br>
+            <input type="radio" name="q1" value="roof"> roof
+        </div>
+        <div class="question">2. ما معنى «مرآب» بالإنجليزية؟<br>
+            <input type="radio" name="q2" value="roof"> roof<br>
+            <input type="radio" name="q2" value="stairs"> stairs<br>
+            <input type="radio" name="q2" value="garage"> garage
+        </div>
+        <div class="question">3. ما معنى «سطح» بالإنجليزية؟<br>
+            <input type="radio" name="q3" value="wall"> wall<br>
+            <input type="radio" name="q3" value="roof"> roof<br>
+            <input type="radio" name="q3" value="stairs"> stairs
+        </div>
+        <div class="question">4. ما معنى «درج» بالإنجليزية؟<br>
+            <input type="radio" name="q4" value="stairs"> stairs<br>
+            <input type="radio" name="q4" value="wall"> wall<br>
+            <input type="radio" name="q4" value="floor"> floor
+        </div>
+        <div class="question">5. ما معنى «جدار» بالإنجليزية؟<br>
+            <input type="radio" name="q5" value="floor"> floor<br>
+            <input type="radio" name="q5" value="yard"> yard<br>
+            <input type="radio" name="q5" value="wall"> wall
+        </div>
+        <div class="question">6. ما معنى «أرضية» بالإنجليزية؟<br>
+            <input type="radio" name="q6" value="fence"> fence<br>
+            <input type="radio" name="q6" value="floor"> floor<br>
+            <input type="radio" name="q6" value="yard"> yard
+        </div>
+        <div class="question">7. Complete: "Yesterday I ___ (clean) the yard."<br>
+            <select id="q7"><option value="">Select</option><option value="cleaned">cleaned</option><option value="clean">clean</option></select>
+        </div>
+        <div class="question">8. Complete: "She ___ (wash) the floor last night."<br>
+            <select id="q8"><option value="">Select</option><option value="washed">washed</option><option value="wash">wash</option></select>
+        </div>
+        <div class="question">9. Complete: "We ___ (play) in the garden yesterday."<br>
+            <select id="q9"><option value="">Select</option><option value="played">played</option><option value="play">play</option></select>
+        </div>
+        <div class="question">10. Complete: "He ___ (paint) the fence last week."<br>
+            <select id="q10"><option value="">Select</option><option value="painted">painted</option><option value="paint">paint</option></select>
+        </div>
+        <div class="question">11. Complete: "They ___ (visit) the house yesterday."<br>
+            <select id="q11"><option value="">Select</option><option value="visited">visited</option><option value="visit">visit</option></select>
+        </div>
+        <div class="question">12. Complete: "Mother ___ (cook) dinner last night."<br>
+            <select id="q12"><option value="">Select</option><option value="cooked">cooked</option><option value="cook">cook</option></select>
+        </div>
+        <div class="question">13. What does "yard" mean in Arabic?<br>
+            <input type="radio" name="q13" value="فناء"> فناء<br>
+            <input type="radio" name="q13" value="سور"> سور<br>
+            <input type="radio" name="q13" value="بوابة"> بوابة
+        </div>
+        <div class="question">14. What does "fence" mean in Arabic?<br>
+            <input type="radio" name="q14" value="بوابة"> بوابة<br>
+            <input type="radio" name="q14" value="مدخنة"> مدخنة<br>
+            <input type="radio" name="q14" value="سور"> سور
+        </div>
+        <div class="question">15. What does "gate" mean in Arabic?<br>
+            <input type="radio" name="q15" value="شرفة"> شرفة<br>
+            <input type="radio" name="q15" value="بوابة"> بوابة<br>
+            <input type="radio" name="q15" value="مدخنة"> مدخنة
+        </div>
+        <div class="question">16. What does "chimney" mean in Arabic?<br>
+            <input type="radio" name="q16" value="مدخنة"> مدخنة<br>
+            <input type="radio" name="q16" value="شرفة"> شرفة<br>
+            <input type="radio" name="q16" value="قبو"> قبو
+        </div>
+        <div class="question">17. اكتب بالإنجليزية: «شرفة»<br>
+            <input type="text" id="q17" placeholder="Enter word">
+        </div>
+        <div class="question">18. اكتب بالإنجليزية: «قبو»<br>
+            <input type="text" id="q18" placeholder="Enter word">
+        </div>
+        <div class="question">19. Complete: "I ___ (watch) television yesterday."<br>
+            <select id="q19"><option value="">Select</option><option value="watched">watched</option><option value="watch">watch</option></select>
+        </div>
+        <div class="question">20. Complete: "Father ___ (fix) the gate last Friday."<br>
+            <select id="q20"><option value="">Select</option><option value="fixed">fixed</option><option value="fix">fix</option></select>
+        </div>
+    </div>
+    <button id="submitQuiz">Submit Quiz</button>
+    <div id="quizResult" class="result"></div>
+</div>
+<script>
+    document.getElementById('submitQuiz').onclick = () => {
+        let score = 0;
+        let q1 = document.querySelector('input[name="q1"]:checked'); if (q1 && q1.value === 'garden') score++;
+        let q2 = document.querySelector('input[name="q2"]:checked'); if (q2 && q2.value === 'garage') score++;
+        let q3 = document.querySelector('input[name="q3"]:checked'); if (q3 && q3.value === 'roof') score++;
+        let q4 = document.querySelector('input[name="q4"]:checked'); if (q4 && q4.value === 'stairs') score++;
+        let q5 = document.querySelector('input[name="q5"]:checked'); if (q5 && q5.value === 'wall') score++;
+        let q6 = document.querySelector('input[name="q6"]:checked'); if (q6 && q6.value === 'floor') score++;
+        if (document.getElementById('q7').value === 'cleaned') score++;
+        if (document.getElementById('q8').value === 'washed') score++;
+        if (document.getElementById('q9').value === 'played') score++;
+        if (document.getElementById('q10').value === 'painted') score++;
+        if (document.getElementById('q11').value === 'visited') score++;
+        if (document.getElementById('q12').value === 'cooked') score++;
+        let q13 = document.querySelector('input[name="q13"]:checked'); if (q13 && q13.value === 'فناء') score++;
+        let q14 = document.querySelector('input[name="q14"]:checked'); if (q14 && q14.value === 'سور') score++;
+        let q15 = document.querySelector('input[name="q15"]:checked'); if (q15 && q15.value === 'بوابة') score++;
+        let q16 = document.querySelector('input[name="q16"]:checked'); if (q16 && q16.value === 'مدخنة') score++;
+        if (document.getElementById('q17').value.trim().toLowerCase() === 'porch') score++;
+        if (document.getElementById('q18').value.trim().toLowerCase() === 'basement') score++;
+        if (document.getElementById('q19').value === 'watched') score++;
+        if (document.getElementById('q20').value === 'fixed') score++;
+        let percent = Math.round((score/20)*100);
+        let message = `You got ${score}/20 (${percent}%). `;
+        if (percent >= 80) message += "Excellent!";
+        else if (percent >= 60) message += "Good! Review your mistakes.";
+        else message += "Try again after studying the unit.";
+        message += "<br><strong>Correct answers:</strong> 1. garden, 2. garage, 3. roof, 4. stairs, 5. wall, 6. floor, 7. cleaned, 8. washed, 9. played, 10. painted, 11. visited, 12. cooked, 13. فناء, 14. سور, 15. بوابة, 16. مدخنة, 17. porch, 18. basement, 19. watched, 20. fixed";
+        document.getElementById('quizResult').innerHTML = message;
+    };
+</script>
+</body>
+</html>

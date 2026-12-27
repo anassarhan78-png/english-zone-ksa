@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Interchange 2 - Unit 9 Quiz</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI','OpenDyslexic',Arial,sans-serif}
+body{background:linear-gradient(135deg,#2c3e50,#1a2632);margin:0;padding:20px}
+.container{max-width:1100px;margin:auto;background:#fef9e8;border-radius:40px;padding:28px}
+h1{color:#d35400;text-align:center} h1 small{font-size:.65em;background:#eee;padding:5px 10px;border-radius:30px;color:#333}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.card{background:#fff5e6;border-radius:32px;padding:20px;border:1px solid #f0c0a0}
+.card h2,.section h2{background:#d35400;display:inline-block;padding:5px 18px;border-radius:40px;color:#fff;font-size:1.2rem}
+button{background:#d35400;border:none;color:#fff;padding:9px 18px;border-radius:40px;cursor:pointer;margin:5px;font-weight:bold}
+button:hover{background:#a04000} .speak{background:#2c7da0}
+input,select,textarea{padding:9px;border-radius:20px;border:1px solid #ccc;margin:5px;font-size:1rem}
+textarea{width:100%;min-height:170px}
+.q{background:#fff5e6;padding:15px;border-radius:25px;margin:14px 0}
+.q label{display:block;margin:6px 0;cursor:pointer}
+.result{background:#e9ecef;padding:18px;border-radius:25px;margin-top:18px;font-size:1.1rem;white-space:pre-line}
+.ok{background:#c8e6d9;border-left:6px solid #2e7d64;padding:8px;border-radius:16px;margin-top:10px}
+.no{background:#ffe0e0;border-left:6px solid #d9534f;padding:8px;border-radius:16px;margin-top:10px}
+.words{background:#e9ecef;padding:12px;border-radius:28px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.words span{background:#fff;padding:6px 13px;border-radius:30px;font-weight:bold;color:#2c3e50;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin:14px 0} th,td{border:1px solid #f0c0a0;padding:8px;text-align:left;vertical-align:top} th{background:#f0c0a0}
+.tab button{background:#eee;color:#333;border-radius:30px 30px 0 0;margin:0} .tab button.active{background:#d35400;color:#fff}
+.tabcontent{display:none;padding:16px 0} .criteria{margin:14px 0;padding:12px;background:#fff5e6;border-radius:20px}
+input[type=range]{width:75%} .score{font-weight:bold;color:#d35400}
+.big{font-size:1.7rem;background:#fff0d6;padding:12px;border-radius:26px;text-align:center;letter-spacing:2px}
+@media(max-width:700px){.container{padding:15px} th,td{font-size:.85rem}}
+</style>
+</head>
+<body>
+<div class="container"><h1>📖 Interchange 2 - Unit 9 <small>Times have changed!</small><br>📝 Quiz</h1><p style='text-align:center'><b>Topic:</b> Life in the past, present, and future; changes and contrasts; consequences<br><b>Grammar:</b> Time contrasts; conditional sentences with if clauses</p><div id='quiz'></div><button id='submit'>Submit Quiz</button><div id='res' class='result'></div></div>
+<script>
+
+function speak(t){try{var u=new SpeechSynthesisUtterance(t);u.lang='en-US';speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function fb(el,good,msg){el.className=good?'ok':'no';el.textContent=msg;}
+function norm(s){return (s||'').trim().toLowerCase().replace(/\s+/g,' ');}
+
+var QUESTIONS=[{"q": "What does “decade” mean?", "opts": ["عقد (عشر سنوات)", "اختراع", "يتغيّر / تغيّر", "حديث / عصري"], "ans": 0}, {"q": "What does “century” mean?", "opts": ["قرن (مئة سنة)", "تقنية / تكنولوجيا", "تباين / تناقض", "قديم جدًا"], "ans": 0}, {"q": "What does “generation” mean?", "opts": ["جيل", "يتواصل", "نتيجة / عاقبة", "أسلوب حياة"], "ans": 0}, {"q": "What does “invention” mean?", "opts": ["اختراع", "يتغيّر / تغيّر", "حديث / عصري", "عقد (عشر سنوات)"], "ans": 0}, {"q": "What does “technology” mean?", "opts": ["تقنية / تكنولوجيا", "تباين / تناقض", "قديم جدًا", "قرن (مئة سنة)"], "ans": 0}, {"q": "What does “communicate” mean?", "opts": ["يتواصل", "نتيجة / عاقبة", "أسلوب حياة", "جيل"], "ans": 0}, {"q": "What does “change” mean?", "opts": ["يتغيّر / تغيّر", "حديث / عصري", "عقد (عشر سنوات)", "اختراع"], "ans": 0}, {"q": "What does “contrast” mean?", "opts": ["تباين / تناقض", "قديم جدًا", "قرن (مئة سنة)", "تقنية / تكنولوجيا"], "ans": 0}, {"q": "What does “consequence” mean?", "opts": ["نتيجة / عاقبة", "أسلوب حياة", "جيل", "يتواصل"], "ans": 0}, {"q": "What does “modern” mean?", "opts": ["حديث / عصري", "عقد (عشر سنوات)", "اختراع", "يتغيّر / تغيّر"], "ans": 0}, {"q": "What does “ancient” mean?", "opts": ["قديم جدًا", "قرن (مئة سنة)", "تقنية / تكنولوجيا", "تباين / تناقض"], "ans": 0}, {"q": "What does “lifestyle” mean?", "opts": ["أسلوب حياة", "جيل", "يتواصل", "نتيجة / عاقبة"], "ans": 0}, {"q": "People ___ to write long letters, but now they send short messages.", "opts": ["used to", "use to", "are used", "uses to"], "ans": 0}, {"q": "Fifty years ago, families ___ have smartphones.", "opts": ["didn't", "don't", "won't", "aren't"], "ans": 0}, {"q": "Today, most people ___ with friends online every day.", "opts": ["communicate", "communicates", "communicated yesterday", "communicating yesterday"], "ans": 0}, {"q": "If it rains tomorrow, we ___ at home.", "opts": ["will stay", "stays", "stayed", "stay yesterday"], "ans": 0}, {"q": "If you ___ hard, you will pass the exam.", "opts": ["study", "studies", "will study", "studying yesterday"], "ans": 0}, {"q": "If we save water, we ___ the environment.", "opts": ["will help", "helps", "helped yesterday", "helping"], "ans": 0}, {"q": "In the past, travel ___ slower than it is today.", "opts": ["was", "is", "are", "will be yesterday"], "ans": 0}, {"q": "In the future, some cars ___ drive themselves.", "opts": ["will", "did", "were", "does yesterday"], "ans": 0}, {"q": "If he ___ late again, he will miss the bus.", "opts": ["is", "will be", "be yesterday", "are"], "ans": 0}, {"q": "Life ___ a lot since my grandfather was young.", "opts": ["has changed", "change", "changes yesterday", "will changed"], "ans": 0}];
+var order=QUESTIONS.map(function(q,i){var idx=shuffle(q.opts.map(function(_,k){return k;}));
+ return {q:q.q,opts:idx.map(function(k){return q.opts[k];}),ans:idx.indexOf(q.ans)};});
+var box=document.getElementById('quiz');
+order.forEach(function(q,i){var d=document.createElement('div');d.className='q';
+ d.innerHTML='<b>'+(i+1)+'.</b> '+q.q;
+ q.opts.forEach(function(o,k){var l=document.createElement('label');
+  l.innerHTML='<input type="radio" name="q'+i+'" value="'+k+'"> '+o;d.appendChild(l);});
+ var f=document.createElement('div');f.id='f'+i;d.appendChild(f);box.appendChild(d);});
+document.getElementById('submit').onclick=function(){var score=0;
+ order.forEach(function(q,i){var sel=document.querySelector('input[name=q'+i+']:checked');
+  var f=document.getElementById('f'+i);
+  if(sel&&+sel.value===q.ans){score++;fb(f,true,'✅ Correct');}
+  else{fb(f,false,'❌ Correct answer: '+q.opts[q.ans]);}});
+ document.getElementById('res').textContent='Your score: '+score+' / '+order.length+' ('+Math.round(score/order.length*100)+'%)';};
+
+</script>
+</body>
+</html>

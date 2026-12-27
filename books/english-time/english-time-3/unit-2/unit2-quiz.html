@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Time 3 - Unit 2 Quiz</title>
+    <style>
+        body { background: linear-gradient(135deg, #1e5f8e, #0d3b55); margin: 0; padding: 20px; font-family: 'Segoe UI', sans-serif; }
+        .container { max-width: 800px; margin: auto; background: white; border-radius: 40px; padding: 30px; }
+        h1 { color: #ff8c42; text-align: center; }
+        .question { background: #fef7e0; padding: 15px; border-radius: 25px; margin: 15px 0; }
+        button { background: #ff8c42; border: none; color: white; padding: 10px 20px; border-radius: 40px; cursor: pointer; }
+        .result { background: #e9f0f5; padding: 15px; border-radius: 20px; margin-top: 20px; }
+        input, select { margin: 5px; padding: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📝 English Time 3 - Unit 2 Quiz - At the Supermarket</h1>
+    <p>20 questions: 12 vocabulary + 8 grammar (Do you want / Does she want). Answers appear only after you submit.</p>
+    <div id="quizQuestions">
+        <div class="question">1. ما معنى «خبز» بالإنجليزية؟<br>
+            <input type="radio" name="q1" value="bread"> bread<br>
+            <input type="radio" name="q1" value="milk"> milk<br>
+            <input type="radio" name="q1" value="juice"> juice
+        </div>
+        <div class="question">2. ما معنى «حليب» بالإنجليزية؟<br>
+            <input type="radio" name="q2" value="cheese"> cheese<br>
+            <input type="radio" name="q2" value="apples"> apples<br>
+            <input type="radio" name="q2" value="milk"> milk
+        </div>
+        <div class="question">3. ما معنى «جبن» بالإنجليزية؟<br>
+            <input type="radio" name="q3" value="bananas"> bananas<br>
+            <input type="radio" name="q3" value="cheese"> cheese<br>
+            <input type="radio" name="q3" value="eggs"> eggs
+        </div>
+        <div class="question">4. ما معنى «بيض» بالإنجليزية؟<br>
+            <input type="radio" name="q4" value="eggs"> eggs<br>
+            <input type="radio" name="q4" value="rice"> rice<br>
+            <input type="radio" name="q4" value="chicken"> chicken
+        </div>
+        <div class="question">5. ما معنى «أرز» بالإنجليزية؟<br>
+            <input type="radio" name="q5" value="juice"> juice<br>
+            <input type="radio" name="q5" value="fish"> fish<br>
+            <input type="radio" name="q5" value="rice"> rice
+        </div>
+        <div class="question">6. ما معنى «عصير» بالإنجليزية؟<br>
+            <input type="radio" name="q6" value="cake"> cake<br>
+            <input type="radio" name="q6" value="juice"> juice<br>
+            <input type="radio" name="q6" value="apples"> apples
+        </div>
+        <div class="question">7. ما معنى «تفاح» بالإنجليزية؟<br>
+            <input type="radio" name="q7" value="apples"> apples<br>
+            <input type="radio" name="q7" value="bananas"> bananas<br>
+            <input type="radio" name="q7" value="honey"> honey
+        </div>
+        <div class="question">8. ما معنى «موز» بالإنجليزية؟<br>
+            <input type="radio" name="q8" value="chicken"> chicken<br>
+            <input type="radio" name="q8" value="bread"> bread<br>
+            <input type="radio" name="q8" value="bananas"> bananas
+        </div>
+        <div class="question">9. ما معنى «دجاج» بالإنجليزية؟<br>
+            <input type="radio" name="q9" value="milk"> milk<br>
+            <input type="radio" name="q9" value="chicken"> chicken<br>
+            <input type="radio" name="q9" value="fish"> fish
+        </div>
+        <div class="question">10. ما معنى «سمك» بالإنجليزية؟<br>
+            <input type="radio" name="q10" value="fish"> fish<br>
+            <input type="radio" name="q10" value="cake"> cake<br>
+            <input type="radio" name="q10" value="cheese"> cheese
+        </div>
+        <div class="question">11. ما معنى «كعكة» بالإنجليزية؟<br>
+            <input type="radio" name="q11" value="honey"> honey<br>
+            <input type="radio" name="q11" value="eggs"> eggs<br>
+            <input type="radio" name="q11" value="cake"> cake
+        </div>
+        <div class="question">12. ما معنى «عسل» بالإنجليزية؟<br>
+            <input type="radio" name="q12" value="rice"> rice<br>
+            <input type="radio" name="q12" value="honey"> honey<br>
+            <input type="radio" name="q12" value="bread"> bread
+        </div>
+        <div class="question">13. Complete: "____ you want some milk?"<br>
+            <input type="radio" name="q13" value="Do"> Do<br>
+            <input type="radio" name="q13" value="Does"> Does<br>
+            <input type="radio" name="q13" value="Is"> Is
+        </div>
+        <div class="question">14. Complete: "____ she want some cheese?"<br>
+            <input type="radio" name="q14" value="Does"> Does<br>
+            <input type="radio" name="q14" value="Are"> Are<br>
+            <input type="radio" name="q14" value="Do"> Do
+        </div>
+        <div class="question">15. Complete: "Do you want bread? — Yes, I ____."<br>
+            <input type="radio" name="q15" value="don&#x27;t"> don&#x27;t<br>
+            <input type="radio" name="q15" value="do"> do<br>
+            <input type="radio" name="q15" value="does"> does
+        </div>
+        <div class="question">16. Complete: "Does he want juice? — No, he ____."<br>
+            <input type="radio" name="q16" value="does"> does<br>
+            <input type="radio" name="q16" value="doesn&#x27;t"> doesn&#x27;t<br>
+            <input type="radio" name="q16" value="don&#x27;t"> don&#x27;t
+        </div>
+        <div class="question">17. Complete: "____ they want apples?"<br>
+            <input type="radio" name="q17" value="Does"> Does<br>
+            <input type="radio" name="q17" value="Is"> Is<br>
+            <input type="radio" name="q17" value="Do"> Do
+        </div>
+        <div class="question">18. Complete: "Does your mother want eggs? — Yes, she ____."<br>
+            <input type="radio" name="q18" value="doesn&#x27;t"> doesn&#x27;t<br>
+            <input type="radio" name="q18" value="do"> do<br>
+            <input type="radio" name="q18" value="does"> does
+        </div>
+        <div class="question">19. Complete: "____ we want a cake?"<br>
+            <input type="radio" name="q19" value="Do"> Do<br>
+            <input type="radio" name="q19" value="Does"> Does<br>
+            <input type="radio" name="q19" value="Is"> Is
+        </div>
+        <div class="question">20. Complete: "Does the baby want milk? — No, he ____."<br>
+            <input type="radio" name="q20" value="doesn&#x27;t"> doesn&#x27;t<br>
+            <input type="radio" name="q20" value="don&#x27;t"> don&#x27;t<br>
+            <input type="radio" name="q20" value="does"> does
+        </div>
+    </div>
+    <button id="submitQuiz">Submit Quiz</button>
+    <div id="quizResult" class="result"></div>
+</div>
+<script>
+    const answers = ["bread", "milk", "cheese", "eggs", "rice", "juice", "apples", "bananas", "chicken", "fish", "cake", "honey", "Do", "Does", "do", "doesn't", "Do", "does", "Do", "doesn't"];
+    document.getElementById('submitQuiz').onclick = () => {
+        let score = 0; let details = "";
+        answers.forEach((a, i) => {
+            let sel = document.querySelector('input[name="q' + (i+1) + '"]:checked');
+            if (sel && sel.value === a) { score++; details += (i+1) + ". ✅<br>"; }
+            else details += (i+1) + ". ❌ Correct answer: " + a + "<br>";
+        });
+        let percent = Math.round((score/20)*100);
+        let message = `You got ${score}/20 (${percent}%). `;
+        if (percent >= 80) message += "Excellent!";
+        else if (percent >= 60) message += "Good! Review your mistakes.";
+        else message += "Try again after studying the unit.";
+        document.getElementById('quizResult').innerHTML = message + "<hr>" + details;
+    };
+</script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Interchange 2 - Unit 8 Dictation Games</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI','OpenDyslexic',Arial,sans-serif}
+body{background:linear-gradient(135deg,#2c3e50,#1a2632);margin:0;padding:20px}
+.container{max-width:1100px;margin:auto;background:#fef9e8;border-radius:40px;padding:28px}
+h1{color:#d35400;text-align:center} h1 small{font-size:.65em;background:#eee;padding:5px 10px;border-radius:30px;color:#333}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.card{background:#fff5e6;border-radius:32px;padding:20px;border:1px solid #f0c0a0}
+.card h2,.section h2{background:#d35400;display:inline-block;padding:5px 18px;border-radius:40px;color:#fff;font-size:1.2rem}
+button{background:#d35400;border:none;color:#fff;padding:9px 18px;border-radius:40px;cursor:pointer;margin:5px;font-weight:bold}
+button:hover{background:#a04000} .speak{background:#2c7da0}
+input,select,textarea{padding:9px;border-radius:20px;border:1px solid #ccc;margin:5px;font-size:1rem}
+textarea{width:100%;min-height:170px}
+.q{background:#fff5e6;padding:15px;border-radius:25px;margin:14px 0}
+.q label{display:block;margin:6px 0;cursor:pointer}
+.result{background:#e9ecef;padding:18px;border-radius:25px;margin-top:18px;font-size:1.1rem;white-space:pre-line}
+.ok{background:#c8e6d9;border-left:6px solid #2e7d64;padding:8px;border-radius:16px;margin-top:10px}
+.no{background:#ffe0e0;border-left:6px solid #d9534f;padding:8px;border-radius:16px;margin-top:10px}
+.words{background:#e9ecef;padding:12px;border-radius:28px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.words span{background:#fff;padding:6px 13px;border-radius:30px;font-weight:bold;color:#2c3e50;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin:14px 0} th,td{border:1px solid #f0c0a0;padding:8px;text-align:left;vertical-align:top} th{background:#f0c0a0}
+.tab button{background:#eee;color:#333;border-radius:30px 30px 0 0;margin:0} .tab button.active{background:#d35400;color:#fff}
+.tabcontent{display:none;padding:16px 0} .criteria{margin:14px 0;padding:12px;background:#fff5e6;border-radius:20px}
+input[type=range]{width:75%} .score{font-weight:bold;color:#d35400}
+.big{font-size:1.7rem;background:#fff0d6;padding:12px;border-radius:26px;text-align:center;letter-spacing:2px}
+@media(max-width:700px){.container{padding:15px} th,td{font-size:.85rem}}
+</style>
+</head>
+<body>
+<div class="container"><h1>📖 Interchange 2 - Unit 8 <small>Let's celebrate!</small><br>🎮 Dictation Games (Final Review)</h1><p style='text-align:center'><b>Topic:</b> Holidays; festivals; customs; celebrations<br><b>Grammar:</b> Relative clauses of time; adverbial clauses of time: when, after, before</p>
+<div class="words">📚 كلمات الوحدة (اضغط للنطق): <span onclick="speak('festival')">festival</span><span onclick="speak('holiday')">holiday</span><span onclick="speak('tradition')">tradition</span><span onclick="speak('custom')">custom</span><span onclick="speak('parade')">parade</span><span onclick="speak('fireworks')">fireworks</span><span onclick="speak('costume')">costume</span><span onclick="speak('gift')">gift</span><span onclick="speak('celebrate')">celebrate</span><span onclick="speak('decorate')">decorate</span><span onclick="speak('gathering')">gathering</span><span onclick="speak('ceremony')">ceremony</span></div>
+<div class="grid">
+<div class="card"><h2>🪢 Hangman</h2><div id="hWord" class="big"></div><div id="hMsg"></div>
+<div id="hLetters"></div><button id="hNew">🔄 كلمة جديدة</button></div>
+<div class="card"><h2>🔤 Missing Letter</h2><div id="mlQ" class="big"></div>
+<input id="mlI" maxlength="1" style="width:80px"><button id="mlCheck">تحقق</button>
+<button id="mlNew">كلمة جديدة</button><div id="mlR"></div></div>
+<div class="card"><h2>🃏 Match</h2><div id="mtQ" class="big"></div><select id="mtS"></select>
+<button id="mtCheck">تحقق</button><button id="mtNew">بطاقة جديدة</button><div id="mtR"></div></div>
+<div class="card"><h2>📝 Fill Gap</h2><div id="fgQ"></div><input id="fgI">
+<button id="fgCheck">تحقق</button><button id="fgNew">جملة جديدة</button><div id="fgR"></div></div>
+<div class="card"><h2>🎧 Classic Dictation</h2>
+<button class="speak" id="cdSpeak">🔊 Speak</button><input id="cdI" placeholder="اكتب ما تسمع">
+<button id="cdCheck">تحقق</button><button id="cdNew">كلمة جديدة</button><div id="cdR"></div></div>
+<div class="card"><h2>🏆 Final Score</h2><p>Score from the games above:</p>
+<div id="score" class="big">0</div><button id="scoreReset">Reset score</button></div>
+</div></div>
+<script>
+
+function speak(t){try{var u=new SpeechSynthesisUtterance(t);u.lang='en-US';speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function fb(el,good,msg){el.className=good?'ok':'no';el.textContent=msg;}
+function norm(s){return (s||'').trim().toLowerCase().replace(/[\u2019\u2018]/g,"'").replace(/\s+/g,' ');}
+
+var DATA={"vocab": [["festival", "مهرجان"], ["holiday", "عطلة"], ["tradition", "تقليد"], ["custom", "عادة / تقليد اجتماعي"], ["parade", "موكب احتفالي"], ["fireworks", "ألعاب نارية"], ["costume", "زيّ تقليدي"], ["gift", "هدية"], ["celebrate", "يحتفل"], ["decorate", "يزيّن"], ["gathering", "تجمّع / لقاء"], ["ceremony", "مراسم / احتفال رسمي"]], "gram": [{"s": "Eid is a time ___ families gather and share meals.", "a": "when"}, {"s": "We decorate the house ___ the guests arrive, so everything is ready.", "a": "before"}, {"s": "First we eat dinner together. ___ we finish, we exchange gifts.", "a": "After"}, {"s": "I still remember the year ___ we celebrated in my grandfather's village.", "a": "when"}, {"s": "In our family, we wash our hands ___ we eat.", "a": "before"}, {"s": "___ the parade ended, everyone went home.", "a": "After"}, {"s": "The festival begins ___ the moon appears in the sky.", "a": "when"}, {"s": "___ you travel for a holiday, pack a small gift for your hosts.", "a": "Before"}, {"s": "We went home after the ceremony ___.", "a": "ended"}, {"s": "It was the evening ___ we first met our new neighbors.", "a": "when"}]};
+
+var SCORE=0;function addScore(p){SCORE+=p;document.getElementById('score').textContent=SCORE;}
+document.getElementById('scoreReset').onclick=function(){SCORE=0;addScore(0);};
+// Hangman
+var hWord='',hShown=[],hWrong=0;
+function newHangman(){var pool=DATA.vocab.map(function(v){return v[0].replace(/[^a-z]/gi,'').toLowerCase();}).filter(function(w){return w.length>=4;});
+ hWord=pool[Math.floor(Math.random()*pool.length)];hShown=hWord.split('').map(function(){return '_';});hWrong=0;
+ document.getElementById('hMsg').textContent='Wrong guesses: 0 / 6';
+ var box=document.getElementById('hLetters');box.innerHTML='';
+ 'abcdefghijklmnopqrstuvwxyz'.split('').forEach(function(ch){var b=document.createElement('button');b.textContent=ch;
+  b.onclick=function(){b.disabled=true;var hit=false;
+   hWord.split('').forEach(function(c,i){if(c===ch){hShown[i]=ch;hit=true;}});
+   if(!hit)hWrong++;drawHangman();};box.appendChild(b);});
+ drawHangman();}
+function drawHangman(){document.getElementById('hWord').textContent=hShown.join(' ');
+ var m=document.getElementById('hMsg');
+ if(hShown.indexOf('_')<0){m.textContent='🎉 You win! The word is: '+hWord;addScore(10);}
+ else if(hWrong>=6){m.textContent='💀 Game over. The word was: '+hWord;}
+ else m.textContent='Wrong guesses: '+hWrong+' / 6';}
+document.getElementById('hNew').onclick=newHangman;
+// Missing letter
+var mlWord='',mlPos=0;
+function newMissing(){var pool=DATA.vocab.map(function(v){return v[0].replace(/[^a-z]/gi,'').toLowerCase();}).filter(function(w){return w.length>=4;});
+ mlWord=pool[Math.floor(Math.random()*pool.length)];mlPos=Math.floor(Math.random()*mlWord.length);
+ document.getElementById('mlQ').textContent=mlWord.split('').map(function(c,i){return i===mlPos?'_':c;}).join(' ');
+ document.getElementById('mlI').value='';document.getElementById('mlR').textContent='';}
+document.getElementById('mlCheck').onclick=function(){var v=norm(document.getElementById('mlI').value);
+ var good=v===mlWord[mlPos];fb(document.getElementById('mlR'),good,good?'✅ Correct: '+mlWord:'❌ Try again.');if(good)addScore(5);};
+document.getElementById('mlNew').onclick=newMissing;
+// Match
+var mtI=0;
+function newMatch(){mtI=Math.floor(Math.random()*DATA.vocab.length);
+ document.getElementById('mtQ').textContent=DATA.vocab[mtI][0];
+ var opts=shuffle([DATA.vocab[mtI][1]].concat(shuffle(DATA.vocab.filter(function(_,k){return k!==mtI;})).slice(0,3).map(function(v){return v[1];})));
+ var sel=document.getElementById('mtS');sel.innerHTML='';
+ opts.forEach(function(o){var op=document.createElement('option');op.value=o;op.textContent=o;sel.appendChild(op);});
+ document.getElementById('mtR').textContent='';}
+document.getElementById('mtCheck').onclick=function(){var good=document.getElementById('mtS').value===DATA.vocab[mtI][1];
+ fb(document.getElementById('mtR'),good,good?'✅ Correct!':'❌ Try again.');if(good)addScore(5);};
+document.getElementById('mtNew').onclick=newMatch;
+// Fill gap
+var fgI=0;
+function newGap(){fgI=Math.floor(Math.random()*DATA.gram.length);
+ document.getElementById('fgQ').textContent=DATA.gram[fgI].s;
+ document.getElementById('fgI').value='';document.getElementById('fgR').textContent='';}
+document.getElementById('fgCheck').onclick=function(){var good=norm(document.getElementById('fgI').value)===norm(DATA.gram[fgI].a);
+ fb(document.getElementById('fgR'),good,good?'✅ Correct!':'❌ Correct answer: '+DATA.gram[fgI].a);if(good)addScore(5);};
+document.getElementById('fgNew').onclick=newGap;
+// Dictation
+var cdI=0;
+function newDict(){cdI=Math.floor(Math.random()*DATA.vocab.length);
+ document.getElementById('cdI').value='';document.getElementById('cdR').textContent='';}
+document.getElementById('cdSpeak').onclick=function(){speak(DATA.vocab[cdI][0]);};
+document.getElementById('cdCheck').onclick=function(){var good=norm(document.getElementById('cdI').value)===norm(DATA.vocab[cdI][0]);
+ fb(document.getElementById('cdR'),good,good?'✅ Correct: '+DATA.vocab[cdI][0]:'❌ Listen again and try.');if(good)addScore(5);};
+document.getElementById('cdNew').onclick=newDict;
+newHangman();newMissing();newMatch();newGap();newDict();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Interchange Intro - Unit 16 Quiz</title>
+    <style>
+        body { background: linear-gradient(135deg, #2c3e50, #1a2632); margin: 0; padding: 20px; font-family: 'Segoe UI', 'OpenDyslexic', Arial, sans-serif; }
+        .container { max-width: 1000px; margin: auto; background: #fef9e8; border-radius: 40px; padding: 30px; }
+        h1 { color: #d35400; text-align: center; }
+        button { background: #d35400; border: none; color: white; padding: 10px 20px; border-radius: 40px; cursor: pointer; font-weight: bold; margin: 5px; }
+        button:hover { background: #a04000; }
+        button:disabled { opacity: .45; cursor: default; }
+        input, select, textarea { padding: 10px; border-radius: 20px; border: 1px solid #ccc; font-size: 1rem; font-family: inherit; }
+        .correct { background: #c8e6d9; border-left: 6px solid #2e7d64; padding: 8px; border-radius: 20px; margin-top: 10px; }
+        .wrong { background: #ffe0e0; border-left: 6px solid #d9534f; padding: 8px; border-radius: 20px; margin-top: 10px; }
+
+        .question { background: #fff5e6; padding: 15px; border-radius: 25px; margin: 15px 0; }
+        .result { background: #e9ecef; padding: 20px; border-radius: 25px; margin-top: 20px; font-size: 1.1rem; }
+        input { margin: 5px; padding: 8px; }
+        .review { font-size: 0.95rem; margin-top: 10px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📝 Unit 16 Quiz - Can I take a message? (50 questions)</h1>
+    <p style="text-align:center;">Phone messages, can/could requests and future plans. Answers appear only after you submit.</p>
+    <div id="quizContainer"></div>
+    <button id="submitQuiz">Submit Quiz</button>
+    <div id="quizResult" class="result"></div>
+</div>
+<script>
+
+    const questions = [{"type": "short", "text": "Words you leave for a person who is not there. What is it?", "answer": "message"}, {"type": "short", "text": "You talk to people far away with it. What is it?", "answer": "phone"}, {"type": "short", "text": "To talk to a person by phone. What is it?", "answer": "call"}, {"type": "short", "text": "To pick up the phone and speak; also a reply. What is it?", "answer": "answer"}, {"type": "short", "text": "Working; not free now. What is it?", "answer": "busy"}, {"type": "short", "text": "A room where people work. What is it?", "answer": "office"}, {"type": "short", "text": "People talk about work together. What is it?", "answer": "meeting"}, {"type": "short", "text": "The day after today. What is it?", "answer": "tomorrow"}, {"type": "short", "text": "This evening or night. What is it?", "answer": "tonight"}, {"type": "short", "text": "After some time. What is it?", "answer": "later"}, {"type": "short", "text": "___ I speak to Sara, please? (polite request)", "answer": "Can"}, {"type": "short", "text": "___ you help me, please? (more polite)", "answer": "Could"}, {"type": "short", "text": "Can I take a ___?", "answer": "message"}, {"type": "short", "text": "He is not ___ now. He is in a meeting.", "answer": "available"}, {"type": "short", "text": "Please call ___ later.", "answer": "back"}, {"type": "short", "text": "I ___ going to travel tomorrow.", "answer": "am"}, {"type": "short", "text": "She ___ going to visit her family.", "answer": "is"}, {"type": "short", "text": "They ___ going to study tonight.", "answer": "are"}, {"type": "short", "text": "What are you going to ___ this weekend?", "answer": "do"}, {"type": "short", "text": "Sorry, ___ number.", "answer": "wrong"}, {"type": "short", "text": "Please ___ a minute.", "answer": "wait"}, {"type": "short", "text": "Can you ___ me tonight?", "answer": "call"}, {"type": "short", "text": "He is ___ in a meeting now.", "answer": "busy"}, {"type": "short", "text": "We are going to have a ___ at ten.", "answer": "meeting"}, {"type": "short", "text": "See you ___! (in a short time)", "answer": "soon"}, {"type": "mc", "text": "Can I speak to Mr. Omar, please?", "options": ["Sorry, he is busy now.", "Yes, I am Omar yesterday.", "At ten o'clock."], "answer": "Sorry, he is busy now."}, {"type": "mc", "text": "Can I take a message?", "options": ["Yes, please tell him to call me.", "I am fine, thanks.", "It is a phone."], "answer": "Yes, please tell him to call me."}, {"type": "mc", "text": "Could you help me, please?", "options": ["Of course.", "Yesterday.", "In the office."], "answer": "Of course."}, {"type": "mc", "text": "What are you going to do tomorrow?", "options": ["I am going to visit my family.", "I visited tomorrow.", "Yes, I do."], "answer": "I am going to visit my family."}, {"type": "mc", "text": "She ___ going to travel in July.", "options": ["is", "are", "am"], "answer": "is"}, {"type": "mc", "text": "Please call me ___.", "options": ["tonight", "yesterday", "last week"], "answer": "tonight"}, {"type": "mc", "text": "He is not available. He is in a ___.", "options": ["meeting", "message", "minute"], "answer": "meeting"}, {"type": "mc", "text": "Sorry, you have the wrong ___.", "options": ["number", "later", "soon"], "answer": "number"}, {"type": "mc", "text": "They ___ going to study tonight.", "options": ["are", "is", "am"], "answer": "are"}, {"type": "mc", "text": "Which request is more polite?", "options": ["Could you wait a minute, please?", "Wait!", "You wait now."], "answer": "Could you wait a minute, please?"}, {"type": "mc", "text": "In a short time. What is it?", "options": ["soon", "work", "wrong"], "answer": "soon"}, {"type": "mc", "text": "Something you want to do in the future. What is it?", "options": ["plan", "help", "available"], "answer": "plan"}, {"type": "mc", "text": "To go to another city or country. What is it?", "options": ["travel", "speak", "back"], "answer": "travel"}, {"type": "mc", "text": "To go and see a person or place. What is it?", "options": ["visit", "wait", "message"], "answer": "visit"}, {"type": "mc", "text": "To learn from books or a teacher. What is it?", "options": ["study", "minute", "phone"], "answer": "study"}, {"type": "tf", "text": "Could you...? is a polite request.", "answer": "true"}, {"type": "tf", "text": "Tomorrow is the day before today.", "answer": "false"}, {"type": "tf", "text": "We say: She are going to travel.", "answer": "false"}, {"type": "tf", "text": "A message is for a person who is not there.", "answer": "true"}, {"type": "tf", "text": "Busy means free to talk now.", "answer": "false"}, {"type": "short", "text": "Complete: Can I take a ___?", "answer": "message"}, {"type": "short", "text": "Complete: Please call me ___ tonight. (again)", "answer": "back"}, {"type": "short", "text": "What do you say for a wrong phone number? Sorry, wrong ___.", "answer": "number"}, {"type": "short", "text": "Complete: See you ___!", "answer": "soon"}, {"type": "short", "text": "Complete: Wait a ___, please.", "answer": "minute"}];
+    function shuffled(a) { a=[...a]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+    function buildQuiz() {
+        let html='';
+        questions.forEach((q,idx)=>{
+            html+='<div class="question"><strong>'+(idx+1)+'. '+q.text+'</strong><br>';
+            if(q.type==='mc'){ shuffled(q.options).forEach(opt=>{ html+='<label><input type="radio" name="q'+idx+'" value="'+opt.replace(/"/g,'&quot;')+'"> '+opt+'</label> '; }); }
+            else if(q.type==='tf'){ html+='<label><input type="radio" name="q'+idx+'" value="true"> True</label> <label><input type="radio" name="q'+idx+'" value="false"> False</label>'; }
+            else { html+='<input type="text" name="q'+idx+'" placeholder="Type answer">'; }
+            html+='</div>';
+        });
+        document.getElementById('quizContainer').innerHTML=html;
+    }
+    function submitQuiz(){
+        let score=0; let review='';
+        questions.forEach((q,i)=>{
+            let ans=null;
+            if(q.type==='mc'||q.type==='tf'){ document.querySelectorAll('input[name="q'+i+'"]').forEach(r=>{ if(r.checked) ans=r.value; }); }
+            else { let inp=document.querySelector('input[name="q'+i+'"]'); if(inp) ans=inp.value.trim(); }
+            let ok = ans!==null && ans.trim().toLowerCase().replace(/\s+/g," ")===q.answer.toLowerCase();
+            if(ok) score++;
+            else review+='<div class="review">❌ '+(i+1)+'. '+q.text+'<br>Correct answer: <strong>'+q.answer+'</strong></div>';
+        });
+        let percent=Math.round((score/questions.length)*100);
+        let msg='You got '+score+'/'+questions.length+' ('+percent+'%). ';
+        if(percent>=90) msg+="Excellent!"; else if(percent>=75) msg+="Very good!";
+        else if(percent>=60) msg+="Good. Review some points."; else msg+="Need more practice.";
+        document.getElementById('quizResult').innerHTML=msg+(review?'<div style="margin-top:12px;"><strong>Review your mistakes:</strong>'+review+'</div>':'');
+        document.getElementById('quizResult').scrollIntoView({behavior:'smooth'});
+    }
+    buildQuiz();
+    document.getElementById('submitQuiz').onclick=submitQuiz;
+
+</script>
+</body>
+</html>

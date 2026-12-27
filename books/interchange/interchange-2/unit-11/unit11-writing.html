@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Interchange 2 - Unit 11 Writing</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI','OpenDyslexic',Arial,sans-serif}
+body{background:linear-gradient(135deg,#2c3e50,#1a2632);margin:0;padding:20px}
+.container{max-width:1100px;margin:auto;background:#fef9e8;border-radius:40px;padding:28px}
+h1{color:#d35400;text-align:center} h1 small{font-size:.65em;background:#eee;padding:5px 10px;border-radius:30px;color:#333}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.card{background:#fff5e6;border-radius:32px;padding:20px;border:1px solid #f0c0a0}
+.card h2,.section h2{background:#d35400;display:inline-block;padding:5px 18px;border-radius:40px;color:#fff;font-size:1.2rem}
+button{background:#d35400;border:none;color:#fff;padding:9px 18px;border-radius:40px;cursor:pointer;margin:5px;font-weight:bold}
+button:hover{background:#a04000} .speak{background:#2c7da0}
+input,select,textarea{padding:9px;border-radius:20px;border:1px solid #ccc;margin:5px;font-size:1rem}
+textarea{width:100%;min-height:170px}
+.q{background:#fff5e6;padding:15px;border-radius:25px;margin:14px 0}
+.q label{display:block;margin:6px 0;cursor:pointer}
+.result{background:#e9ecef;padding:18px;border-radius:25px;margin-top:18px;font-size:1.1rem;white-space:pre-line}
+.ok{background:#c8e6d9;border-left:6px solid #2e7d64;padding:8px;border-radius:16px;margin-top:10px}
+.no{background:#ffe0e0;border-left:6px solid #d9534f;padding:8px;border-radius:16px;margin-top:10px}
+.words{background:#e9ecef;padding:12px;border-radius:28px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.words span{background:#fff;padding:6px 13px;border-radius:30px;font-weight:bold;color:#2c3e50;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin:14px 0} th,td{border:1px solid #f0c0a0;padding:8px;text-align:left;vertical-align:top} th{background:#f0c0a0}
+.tab button{background:#eee;color:#333;border-radius:30px 30px 0 0;margin:0} .tab button.active{background:#d35400;color:#fff}
+.tabcontent{display:none;padding:16px 0} .criteria{margin:14px 0;padding:12px;background:#fff5e6;border-radius:20px}
+input[type=range]{width:75%} .score{font-weight:bold;color:#d35400}
+.big{font-size:1.7rem;background:#fff0d6;padding:12px;border-radius:26px;text-align:center;letter-spacing:2px}
+@media(max-width:700px){.container{padding:15px} th,td{font-size:.85rem}}
+</style>
+</head>
+<body>
+<div class="container"><div dir="rtl" lang="ar">
+<h1>Interchange 2 — Unit 11: It's really worth seeing!</h1>
+<h2 style="text-align:center">Writing (كتابة)</h2>
+<p><b>المهمة:</b> <span dir="ltr">Describe a landmark or monument that is really worth seeing. Say where it is, when it was built, and why visitors love it. Use the passive.</span></p>
+<ol><li>اكتب فقرة قصيرة (٦–٨ جمل) مستخدمًا ٥ كلمات من الوحدة على الأقل.</li>
+<li>استخدم قاعدة الوحدة: <span dir="ltr">Passive with by (simple past); passive without by (simple present)</span></li>
+<li>راجع الإملاء وعلامات الترقيم قبل التسليم للمعلم.</li></ol>
+<p><b>كلمات مساعدة:</b> <span dir="ltr">landmark, monument, bridge, tower, palace, museum, historic, famous, visitor, tourist, architecture, sculpture</span></p>
+<textarea id="txt" dir="ltr" placeholder="Write here..."></textarea>
+<p>عدد الكلمات: <b id="count">0</b> &nbsp; كلمات الوحدة المستخدمة: <b id="used">0</b> / 5</p>
+<button id="check">تحقق</button><button id="save">حفظ مسودة</button><div id="res"></div></div></div>
+<script>
+
+function speak(t){try{var u=new SpeechSynthesisUtterance(t);u.lang='en-US';speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function fb(el,good,msg){el.className=good?'ok':'no';el.textContent=msg;}
+function norm(s){return (s||'').trim().toLowerCase().replace(/\s+/g,' ');}
+
+var WORDS=["landmark", "monument", "bridge", "tower", "palace", "museum", "historic", "famous", "visitor", "tourist", "architecture", "sculpture"];
+var KEY='inter2-unit11-writing';
+var txt=document.getElementById('txt');
+try{txt.value=localStorage.getItem(KEY)||'';}catch(e){}
+function stats(){var t=txt.value.trim();
+ var n=t?t.split(/\s+/).length:0;
+ var used=WORDS.filter(function(w){return t.toLowerCase().indexOf(w.toLowerCase())>=0;}).length;
+ document.getElementById('count').textContent=n;
+ document.getElementById('used').textContent=used;return {n:n,used:used};}
+txt.oninput=stats;stats();
+document.getElementById('check').onclick=function(){var s=stats();var r=document.getElementById('res');
+ var good=s.n>=50&&s.used>=5;
+ fb(r,good,good?'✅ ممتاز! طول مناسب واستخدمت كلمات الوحدة. راجع الإملاء ثم سلّم للمعلم.':
+  '⚠️ أكمل: تحتاج ٥٠ كلمة على الأقل و٥ كلمات من الوحدة. عندك الآن '+s.n+' كلمة و'+s.used+' من كلمات الوحدة.');};
+document.getElementById('save').onclick=function(){try{localStorage.setItem(KEY,txt.value);
+ fb(document.getElementById('res'),true,'💾 تم حفظ المسودة على هذا الجهاز.');}catch(e){
+ fb(document.getElementById('res'),false,'تعذّر الحفظ على هذا الجهاز.');}};
+
+</script>
+</body>
+</html>

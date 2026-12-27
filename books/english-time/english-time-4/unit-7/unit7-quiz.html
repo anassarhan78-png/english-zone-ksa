@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 7 Quiz</title>
+    <style>
+        body { background: linear-gradient(135deg, #1e5f8e, #0d3b55); margin: 0; padding: 20px; font-family: 'Segoe UI', sans-serif; }
+        .container { max-width: 800px; margin: auto; background: white; border-radius: 40px; padding: 30px; }
+        h1 { color: #ff8c42; text-align: center; }
+        .question { background: #fef7e0; padding: 15px; border-radius: 25px; margin: 15px 0; }
+        button { background: #ff8c42; border: none; color: white; padding: 10px 20px; border-radius: 40px; cursor: pointer; }
+        .result { background: #e9f0f5; padding: 15px; border-radius: 20px; margin-top: 20px; }
+        input, select { margin: 5px; padding: 5px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📝 Unit 7 Quiz - At the Aquarium</h1>
+    <p style="text-align:center;">20 questions: 12 vocabulary + 8 grammar (Comparatives (bigger than…)). Answers appear only after you submit.</p>
+    <div id="quizQuestions">
+        <div class="question" id="box1">1. What is «قرش» in English?<br>
+            <input type="radio" name="q1" value="shark"> shark<br>
+            <input type="radio" name="q1" value="whale"> whale<br>
+            <input type="radio" name="q1" value="crab"> crab
+        </div>
+        <div class="question" id="box2">2. What is «دلفين» in English?<br>
+            <input type="radio" name="q2" value="seal"> seal<br>
+            <input type="radio" name="q2" value="dolphin"> dolphin<br>
+            <input type="radio" name="q2" value="seahorse"> seahorse
+        </div>
+        <div class="question" id="box3">3. What is «سلحفاة بحرية» in English?<br>
+            <input type="radio" name="q3" value="penguin"> penguin<br>
+            <input type="radio" name="q3" value="starfish"> starfish<br>
+            <input type="radio" name="q3" value="turtle"> turtle
+        </div>
+        <div class="question" id="box4">4. What is «أخطبوط» in English?<br>
+            <input type="radio" name="q4" value="octopus"> octopus<br>
+            <input type="radio" name="q4" value="crab"> crab<br>
+            <input type="radio" name="q4" value="stingray"> stingray
+        </div>
+        <div class="question" id="box5">5. What is «قنديل البحر» in English?<br>
+            <input type="radio" name="q5" value="seahorse"> seahorse<br>
+            <input type="radio" name="q5" value="jellyfish"> jellyfish<br>
+            <input type="radio" name="q5" value="shark"> shark
+        </div>
+        <div class="question" id="box6">6. What is «حوت» in English?<br>
+            <input type="radio" name="q6" value="starfish"> starfish<br>
+            <input type="radio" name="q6" value="dolphin"> dolphin<br>
+            <input type="radio" name="q6" value="whale"> whale
+        </div>
+        <div class="question" id="box7">7. What is «فقمة» in English?<br>
+            <input type="radio" name="q7" value="seal"> seal<br>
+            <input type="radio" name="q7" value="stingray"> stingray<br>
+            <input type="radio" name="q7" value="turtle"> turtle
+        </div>
+        <div class="question" id="box8">8. What is «بطريق» in English?<br>
+            <input type="radio" name="q8" value="shark"> shark<br>
+            <input type="radio" name="q8" value="penguin"> penguin<br>
+            <input type="radio" name="q8" value="octopus"> octopus
+        </div>
+        <div class="question" id="box9">9. What is «سرطان البحر» in English?<br>
+            <input type="radio" name="q9" value="dolphin"> dolphin<br>
+            <input type="radio" name="q9" value="jellyfish"> jellyfish<br>
+            <input type="radio" name="q9" value="crab"> crab
+        </div>
+        <div class="question" id="box10">10. What is «حصان البحر» in English?<br>
+            <input type="radio" name="q10" value="seahorse"> seahorse<br>
+            <input type="radio" name="q10" value="turtle"> turtle<br>
+            <input type="radio" name="q10" value="whale"> whale
+        </div>
+        <div class="question" id="box11">11. What is «نجم البحر» in English?<br>
+            <input type="radio" name="q11" value="octopus"> octopus<br>
+            <input type="radio" name="q11" value="starfish"> starfish<br>
+            <input type="radio" name="q11" value="seal"> seal
+        </div>
+        <div class="question" id="box12">12. What is «سمكة الراي اللاسعة» in English?<br>
+            <input type="radio" name="q12" value="jellyfish"> jellyfish<br>
+            <input type="radio" name="q12" value="penguin"> penguin<br>
+            <input type="radio" name="q12" value="stingray"> stingray
+        </div>
+        <div class="question" id="box13">13. Complete: A whale is ______ than a shark. (big)<br>
+            <input type="radio" name="q13" value="faster"> faster<br>
+            <input type="radio" name="q13" value="bigger"> bigger<br>
+            <input type="radio" name="q13" value="stronger"> stronger
+        </div>
+        <div class="question" id="box14">14. Complete: A dolphin is ______ than a turtle. (fast)<br>
+            <input type="radio" name="q14" value="more"> more<br>
+            <input type="radio" name="q14" value="slower"> slower<br>
+            <input type="radio" name="q14" value="faster"> faster
+        </div>
+        <div class="question" id="box15">15. Complete: An octopus has ______ arms than a starfish. (many)<br>
+            <input type="radio" name="q15" value="more"> more<br>
+            <input type="radio" name="q15" value="smaller"> smaller<br>
+            <input type="radio" name="q15" value="heavier"> heavier
+        </div>
+        <div class="question" id="box16">16. Complete: A seahorse is ______ than a crab. (small)<br>
+            <input type="radio" name="q16" value="stronger"> stronger<br>
+            <input type="radio" name="q16" value="smaller"> smaller<br>
+            <input type="radio" name="q16" value="longer"> longer
+        </div>
+        <div class="question" id="box17">17. Complete: A shark is ______ than a seal. (strong)<br>
+            <input type="radio" name="q17" value="slower"> slower<br>
+            <input type="radio" name="q17" value="bigger"> bigger<br>
+            <input type="radio" name="q17" value="stronger"> stronger
+        </div>
+        <div class="question" id="box18">18. Complete: A turtle is ______ than a dolphin. (slow)<br>
+            <input type="radio" name="q18" value="slower"> slower<br>
+            <input type="radio" name="q18" value="heavier"> heavier<br>
+            <input type="radio" name="q18" value="faster"> faster
+        </div>
+        <div class="question" id="box19">19. Complete: A whale is ______ than a penguin. (heavy)<br>
+            <input type="radio" name="q19" value="longer"> longer<br>
+            <input type="radio" name="q19" value="heavier"> heavier<br>
+            <input type="radio" name="q19" value="more"> more
+        </div>
+        <div class="question" id="box20">20. Complete: A stingray is ______ than a jellyfish. (long)<br>
+            <input type="radio" name="q20" value="bigger"> bigger<br>
+            <input type="radio" name="q20" value="smaller"> smaller<br>
+            <input type="radio" name="q20" value="longer"> longer
+        </div>
+    </div>
+    <button id="submitQuiz">Submit Quiz</button>
+    <div id="quizResult" class="result"></div>
+</div>
+<script>
+    const answers = ["shark", "dolphin", "turtle", "octopus", "jellyfish", "whale", "seal", "penguin", "crab", "seahorse", "starfish", "stingray", "bigger", "faster", "more", "smaller", "stronger", "slower", "heavier", "longer"];
+    document.getElementById('submitQuiz').onclick = () => {
+        let score = 0; let details = "";
+        answers.forEach((correct, idx) => {
+            let i = idx + 1;
+            let picked = document.querySelector('input[name="q' + i + '"]:checked');
+            let ok = picked && picked.value.toLowerCase() === correct.toLowerCase();
+            if (ok) score++;
+            document.getElementById('box' + i).style.background = ok ? "#c8e6d9" : "#ffe0e0";
+            details += i + ". " + (ok ? "✅" : "❌ Correct answer: " + correct) + "<br>";
+        });
+        let percent = Math.round((score/20)*100);
+        let message = `You got ${score}/20 (${percent}%). `;
+        if (percent >= 80) message += "Excellent!";
+        else if (percent >= 60) message += "Good! Review your mistakes.";
+        else message += "Try again after studying the unit.";
+        document.getElementById('quizResult').innerHTML = message + "<hr>" + details;
+    };
+</script>
+</body>
+</html>

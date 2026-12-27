@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Time 4 - Unit 7 Dictation Games</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: linear-gradient(135deg, #1e5f8e, #0d3b55); margin: 0; padding: 20px; min-height: 100vh; display: flex; justify-content: center; align-items: center; }
+        .container { max-width: 1300px; width: 100%; background: white; border-radius: 40px; padding: 20px 25px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+        h1 { color: #ff8c42; text-align: center; margin-top: 0; display: flex; align-items: center; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        h1 small { font-size: 0.7rem; background: #eee; padding: 5px 10px; border-radius: 30px; color: #333; }
+        .games-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); gap: 25px; margin-top: 20px; }
+        .game-card { background: #fef9e8; border-radius: 35px; padding: 20px; box-shadow: 0 8px 18px rgba(0,0,0,0.1); border: 1px solid #ffd89a; }
+        .game-card h2 { background: #ff8c42; display: inline-block; padding: 5px 18px; border-radius: 40px; color: white; font-size: 1.4rem; margin-top: 0; margin-bottom: 15px; }
+        .word-list { background: #e9f0f5; padding: 12px; border-radius: 28px; margin-bottom: 20px; font-size: 0.9rem; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+        .word-list span { background: white; padding: 4px 12px; border-radius: 20px; font-weight: bold; color: #1e5f8e; }
+        button { background: #ff8c42; border: none; color: white; padding: 8px 16px; border-radius: 50px; cursor: pointer; font-weight: bold; margin: 5px; transition: 0.2s; }
+        button:hover { background: #e06e1a; transform: scale(1.02); }
+        .speak-btn { background: #2c7da0; }
+        input, select { padding: 8px 12px; border-radius: 30px; border: 1px solid #ccc; margin: 5px; width: calc(100% - 20px); max-width: 250px; }
+        .answer-field { background: #fff7e8; border-left: 6px solid #ff8c42; padding: 12px; margin: 12px 0; border-radius: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+        .correct { background: #c8e6d9 !important; border-left-color: #2e7d64; }
+        .wrong { background: #ffe0e0 !important; border-left-color: #d9534f; }
+        .check-btn { background: #2c7da0; width: 100%; margin-top: 15px; }
+        canvas { background: #f0f0f0; border-radius: 20px; margin: 10px auto; display: block; }
+        hr { margin: 15px 0; }
+        @media (max-width: 1100px) { .games-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📘 English Time 4 - Unit 7 <small>At the Aquarium</small> 🎮 Dictation Games</h1>
+    <div class="word-list">📖 كلمات الوحدة: <span>shark – قرش</span> <span>dolphin – دلفين</span> <span>turtle – سلحفاة بحرية</span> <span>octopus – أخطبوط</span> <span>jellyfish – قنديل البحر</span> <span>whale – حوت</span> <span>seal – فقمة</span> <span>penguin – بطريق</span> <span>crab – سرطان البحر</span> <span>seahorse – حصان البحر</span> <span>starfish – نجم البحر</span> <span>stingray – سمكة الراي اللاسعة</span></div>
+    <div class="games-grid">
+        <!-- HANGMAN -->
+        <div class="game-card"><h2>🪢 Hangman</h2>
+            <canvas id="hangmanCanvas" width="250" height="180" style="width:100%; max-width:250px;"></canvas>
+            <div id="hangmanWord" style="font-size:28px; letter-spacing:8px; text-align:center; margin:10px 0; font-weight:bold;"></div>
+            <div id="hangmanMessage"></div>
+            <div id="hangmanLetters" style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;"></div>
+            <button id="newHangmanGame">🔄 كلمة جديدة</button></div>
+        <!-- MISSING LETTER -->
+        <div class="game-card"><h2>🔤 Missing Letter</h2>
+            <div id="missingQuestion"></div>
+            <input type="text" id="missingInput" placeholder="اكتب الحرف الناقص" maxlength="1" style="width:80px; text-align:center;">
+            <button id="checkMissing">تحقق</button><div id="missingResult"></div>
+            <button id="newMissing">كلمة جديدة</button></div>
+        <!-- MATCH -->
+        <div class="game-card"><h2>🃏 Match</h2>
+            <div id="matchQuestion"></div><select id="matchSelect"></select>
+            <button id="checkMatch">تحقق</button><div id="matchResult"></div>
+            <button id="newMatch">بطاقة جديدة</button></div>
+        <!-- FILL GAP: 8 grammar sentences -->
+        <div class="game-card"><h2>📝 Fill Gap – Comparatives (bigger than…)</h2>
+            <div id="fillSentence"></div>
+            <input type="text" id="fillInput" placeholder="أكمل الفراغ">
+            <button id="checkFill">تحقق</button><div id="fillResult"></div>
+            <button id="newFill">جملة جديدة</button></div>
+        <!-- CLASSIC DICTATION -->
+        <div class="game-card"><h2>🎧 Classic Dictation</h2>
+            <div id="dictHint" style="font-size:1.4rem; text-align:center; margin:10px 0;"></div>
+            <button id="speakDict" class="speak-btn">🔊 Speak</button>
+            <input type="text" id="dictInput" placeholder="اكتب الكلمة">
+            <button id="checkDict">تحقق</button><div id="dictResult"></div>
+            <button id="newDict">كلمة جديدة</button></div>
+    </div>
+</div>
+<script>
+    const words = ["shark", "dolphin", "turtle", "octopus", "jellyfish", "whale", "seal", "penguin", "crab", "seahorse", "starfish", "stingray"];
+    const meanings = {"shark": "قرش", "dolphin": "دلفين", "turtle": "سلحفاة بحرية", "octopus": "أخطبوط", "jellyfish": "قنديل البحر", "whale": "حوت", "seal": "فقمة", "penguin": "بطريق", "crab": "سرطان البحر", "seahorse": "حصان البحر", "starfish": "نجم البحر", "stingray": "سمكة الراي اللاسعة"};
+    const gaps = [{"s": "A whale is ______ than a shark.", "a": "bigger", "h": "big"}, {"s": "A dolphin is ______ than a turtle.", "a": "faster", "h": "fast"}, {"s": "An octopus has ______ arms than a starfish.", "a": "more", "h": "many"}, {"s": "A seahorse is ______ than a crab.", "a": "smaller", "h": "small"}, {"s": "A shark is ______ than a seal.", "a": "stronger", "h": "strong"}, {"s": "A turtle is ______ than a dolphin.", "a": "slower", "h": "slow"}, {"s": "A whale is ______ than a penguin.", "a": "heavier", "h": "heavy"}, {"s": "A stingray is ______ than a jellyfish.", "a": "longer", "h": "long"}];
+    function speak(text) { let utterance = new SpeechSynthesisUtterance(text); utterance.lang = "en-US"; speechSynthesis.cancel(); speechSynthesis.speak(utterance); }
+    // ---------- HANGMAN ----------
+    let hangmanWord = "", guessedLetters = [], wrongGuesses = 0;
+    const canvas = document.getElementById("hangmanCanvas"); const ctx = canvas.getContext("2d");
+    function drawHangman() { ctx.clearRect(0,0,canvas.width,canvas.height); ctx.lineWidth=3; ctx.strokeStyle="#333"; ctx.beginPath();
+        ctx.moveTo(30,160); ctx.lineTo(220,160); ctx.stroke(); ctx.moveTo(60,160); ctx.lineTo(60,20); ctx.stroke();
+        ctx.moveTo(60,20); ctx.lineTo(150,20); ctx.stroke(); ctx.moveTo(150,20); ctx.lineTo(150,40); ctx.stroke();
+        if (wrongGuesses>0) { ctx.beginPath(); ctx.arc(150,55,15,0,Math.PI*2); ctx.stroke(); }
+        if (wrongGuesses>1) { ctx.beginPath(); ctx.moveTo(150,70); ctx.lineTo(150,110); ctx.stroke(); }
+        if (wrongGuesses>2) { ctx.beginPath(); ctx.moveTo(150,80); ctx.lineTo(130,100); ctx.stroke(); }
+        if (wrongGuesses>3) { ctx.beginPath(); ctx.moveTo(150,80); ctx.lineTo(170,100); ctx.stroke(); }
+        if (wrongGuesses>4) { ctx.beginPath(); ctx.moveTo(150,110); ctx.lineTo(130,140); ctx.stroke(); }
+        if (wrongGuesses>5) { ctx.beginPath(); ctx.moveTo(150,110); ctx.lineTo(170,140); ctx.stroke(); } }
+    function updateHangmanDisplay() { let display = hangmanWord.split('').map(l => guessedLetters.includes(l) ? l : '_').join(' ');
+        document.getElementById("hangmanWord").innerText = display; drawHangman();
+        let msg = document.getElementById("hangmanMessage");
+        if (display.replace(/ /g,'') === hangmanWord) { msg.innerHTML = "<span style='color:green'>🎉 You won! " + meanings[hangmanWord] + "</span>"; disableHangmanLetters(true); }
+        else if (wrongGuesses >= 6) { msg.innerHTML = `<span style='color:red'>💀 Game over! The word was ${hangmanWord}</span>`; disableHangmanLetters(true); }
+        else { msg.innerHTML = "المعنى: " + meanings[hangmanWord]; disableHangmanLetters(false); } }
+    function disableHangmanLetters(disabled) { document.querySelectorAll("#hangmanLetters button").forEach(btn => btn.disabled = disabled); }
+    function newHangmanGame() { hangmanWord = words[Math.floor(Math.random()*words.length)]; guessedLetters=[]; wrongGuesses=0; updateHangmanDisplay(); generateHangmanLetters(); }
+    function generateHangmanLetters() { const lettersDiv = document.getElementById("hangmanLetters"); lettersDiv.innerHTML="";
+        "abcdefghijklmnopqrstuvwxyz".split('').forEach(l => { let btn=document.createElement("button"); btn.innerText=l;
+            btn.onclick = () => { if (guessedLetters.includes(l)) return; guessedLetters.push(l); if (!hangmanWord.includes(l)) wrongGuesses++; updateHangmanDisplay(); btn.disabled=true; };
+            lettersDiv.appendChild(btn); }); }
+    document.getElementById("newHangmanGame").onclick = () => newHangmanGame(); newHangmanGame();
+    // ---------- MISSING LETTER ----------
+    let missingWord="", missingIndex=0;
+    function updateMissing() { missingWord = words[Math.floor(Math.random()*words.length)]; missingIndex = Math.floor(Math.random()*missingWord.length);
+        let display = missingWord.split('').map((c,i)=> i===missingIndex ? '___' : c).join('');
+        document.getElementById("missingQuestion").innerHTML = `<div style="font-size:1.8rem; background:#f0f0f0; padding:10px; border-radius:20px;">${display}</div><div>المعنى: ${meanings[missingWord]}</div>`;
+        document.getElementById("missingInput").value=""; document.getElementById("missingResult").innerHTML=""; }
+    document.getElementById("checkMissing").onclick = () => { let ans=document.getElementById("missingInput").value.trim().toLowerCase();
+        document.getElementById("missingResult").innerHTML = ans===missingWord[missingIndex] ? "<div class='correct'>✅ Correct!</div>" : `<div class='wrong'>❌ Wrong! The letter is '${missingWord[missingIndex]}'</div>`; };
+    document.getElementById("newMissing").onclick = updateMissing; updateMissing();
+    // ---------- MATCH (Arabic meaning -> English word) ----------
+    let matchWord="";
+    function updateMatch() { matchWord = words[Math.floor(Math.random()*words.length)];
+        document.getElementById("matchQuestion").innerHTML = `<div style="font-size:1.6rem;">${meanings[matchWord]}</div>Choose the matching word:`;
+        let select=document.getElementById("matchSelect"); select.innerHTML="";
+        [...words].sort(()=>Math.random()-0.5).forEach(w=>{ let opt=document.createElement("option"); opt.value=w; opt.innerText=w; select.appendChild(opt); });
+        document.getElementById("matchResult").innerHTML=""; }
+    document.getElementById("checkMatch").onclick = () => { let selected=document.getElementById("matchSelect").value;
+        document.getElementById("matchResult").innerHTML = selected===matchWord ? "<div class='correct'>✅ Correct match!</div>" : `<div class='wrong'>❌ Wrong! The correct word is ${matchWord}</div>`; };
+    document.getElementById("newMatch").onclick = updateMatch; updateMatch();
+    // ---------- FILL GAP (8 grammar sentences, in order) ----------
+    let fillIndex=0;
+    function updateFill() { let g=gaps[fillIndex % gaps.length];
+        document.getElementById("fillSentence").innerHTML = `<div style="font-size:1.2rem;">${fillIndex % gaps.length + 1}/8. ${g.s}</div><div>💡 (${g.h})</div>`;
+        document.getElementById("fillInput").value=""; document.getElementById("fillResult").innerHTML=""; }
+    document.getElementById("checkFill").onclick = () => { let g=gaps[fillIndex % gaps.length];
+        let ans=document.getElementById("fillInput").value.trim().toLowerCase().replace(/\s+/g," ");
+        document.getElementById("fillResult").innerHTML = ans===g.a.toLowerCase() ? "<div class='correct'>✅ Correct!</div>" : `<div class='wrong'>❌ Wrong! The correct answer is ${g.a}</div>`; };
+    document.getElementById("newFill").onclick = () => { fillIndex++; updateFill(); }; updateFill();
+    // ---------- CLASSIC DICTATION ----------
+    let dictWord="";
+    function updateDict() { dictWord = words[Math.floor(Math.random()*words.length)];
+        document.getElementById("dictHint").innerText = "المعنى: " + meanings[dictWord];
+        document.getElementById("dictInput").value=""; document.getElementById("dictResult").innerHTML=""; }
+    document.getElementById("speakDict").onclick = () => speak(dictWord);
+    document.getElementById("checkDict").onclick = () => { let ans=document.getElementById("dictInput").value.trim().toLowerCase();
+        document.getElementById("dictResult").innerHTML = ans===dictWord ? "<div class='correct'>✅ Correct!</div>" : `<div class='wrong'>❌ Wrong! Correct: ${dictWord}</div>`; };
+    document.getElementById("newDict").onclick = updateDict; updateDict();
+</script>
+</body>
+</html>

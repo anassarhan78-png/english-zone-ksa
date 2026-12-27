@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Interchange Intro - Unit 14 Dictation Games</title>
+    <style>
+        body { background: linear-gradient(135deg, #2c3e50, #1a2632); margin: 0; padding: 20px; font-family: 'Segoe UI', 'OpenDyslexic', Arial, sans-serif; }
+        .container { max-width: 1000px; margin: auto; background: #fef9e8; border-radius: 40px; padding: 30px; }
+        h1 { color: #d35400; text-align: center; }
+        button { background: #d35400; border: none; color: white; padding: 10px 20px; border-radius: 40px; cursor: pointer; font-weight: bold; margin: 5px; }
+        button:hover { background: #a04000; }
+        button:disabled { opacity: .45; cursor: default; }
+        input, select, textarea { padding: 10px; border-radius: 20px; border: 1px solid #ccc; font-size: 1rem; font-family: inherit; }
+        .correct { background: #c8e6d9; border-left: 6px solid #2e7d64; padding: 8px; border-radius: 20px; margin-top: 10px; }
+        .wrong { background: #ffe0e0; border-left: 6px solid #d9534f; padding: 8px; border-radius: 20px; margin-top: 10px; }
+
+        .container { max-width: 1300px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+        h1 small { font-size: 0.7rem; background: #eee; padding: 5px 10px; border-radius: 30px; color: #333; }
+        .games-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); gap: 25px; margin-top: 20px; }
+        .game-card { background: #fff5e6; border-radius: 35px; padding: 20px; box-shadow: 0 8px 18px rgba(0,0,0,0.1); border: 1px solid #f0c0a0; }
+        .game-card h2 { background: #d35400; display: inline-block; padding: 5px 18px; border-radius: 40px; color: white; font-size: 1.4rem; margin-top: 0; }
+        .speak-btn { background: #2c7da0; }
+        input, select { margin: 5px; width: calc(100% - 20px); max-width: 250px; }
+        canvas { background: #f0f0f0; border-radius: 20px; margin: 10px auto; display: block; }
+        .word-list { background: #e9ecef; padding: 12px; border-radius: 28px; margin-bottom: 20px; text-align: center; }
+        .word-list span { background: white; padding: 6px 14px; border-radius: 30px; font-weight: bold; color: #2c3e50; display: inline-block; margin: 3px; }
+        summary { cursor: pointer; font-weight: bold; color: #d35400; }
+        @media (max-width: 1100px) { .games-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📖 Interchange Intro - Unit 14 <small>I had a good time.</small> 🎮 Dictation Games</h1>
+    <details class="word-list"><summary>📚 كلمات الوحدة — افتح للمراجعة قبل اللعب</summary><div style="margin-top:10px;"><span>yesterday</span> <span>weekend</span> <span>trip</span> <span>party</span> <span>movie</span> <span>picnic</span> <span>beach</span> <span>visited</span> <span>watched</span> <span>played</span> <span>cooked</span> <span>studied</span> <span>traveled</span> <span>bought</span> <span>ate</span> <span>went</span> <span>saw</span> <span>met</span> <span>took</span> <span>wrote</span> <span>read</span> <span>slept</span> <span>happy</span> <span>fun</span></div></details>
+    <div class="games-grid">
+        <div class="game-card"><h2>🪢 Hangman</h2><canvas id="hangmanCanvas" width="250" height="180"></canvas><div id="hangmanWord" style="font-size:28px; letter-spacing:8px;"></div><div id="hangmanMessage"></div><div id="hangmanLetters"></div><button id="newHangmanGame">🔄 كلمة جديدة</button></div>
+        <div class="game-card"><h2>🔤 Missing Letter</h2><div id="missingQuestion"></div><input id="missingInput" maxlength="1" style="width:80px;" aria-label="Missing letter"><button id="checkMissing">تحقق</button><div id="missingResult"></div><button id="newMissing">كلمة جديدة</button></div>
+        <div class="game-card"><h2>🃏 Match</h2><div id="matchQuestion"></div><select id="matchSelect" aria-label="Choose the matching word"></select><button id="checkMatch">تحقق</button><div id="matchResult"></div><button id="newMatch">بطاقة جديدة</button></div>
+        <div class="game-card"><h2>📝 Fill Gap</h2><div id="fillSentence"></div><input id="fillInput" aria-label="Fill the gap"><button id="checkFill">تحقق</button><div id="fillResult"></div><button id="newFill">جملة جديدة</button></div>
+        <div class="game-card"><h2>🎧 Classic Dictation</h2><div id="dictMedia"></div><button id="speakDict" class="speak-btn">🔊 Speak</button><input id="dictInput" aria-label="Type the word you hear"><button id="checkDict">تحقق</button><div id="dictResult"></div><button id="newDict">كلمة جديدة</button></div>
+    </div>
+</div>
+<script>
+
+    const words = ["yesterday", "weekend", "trip", "party", "movie", "picnic", "beach", "visited", "watched", "played", "cooked", "studied", "traveled", "bought", "ate", "went", "saw", "met", "took", "wrote", "read", "slept", "happy", "fun"];
+    const definitions = {"yesterday": "The day before today.", "weekend": "Saturday and Sunday, or Friday and Saturday.", "trip": "A journey to a place.", "party": "Friends meet, eat and celebrate.", "movie": "You watch it at the cinema.", "picnic": "You eat outside, often in a park.", "beach": "Sand next to the sea.", "visited": "Past of visit.", "watched": "Past of watch.", "played": "Past of play.", "cooked": "Past of cook.", "studied": "Past of study.", "traveled": "Past of travel.", "bought": "Past of buy.", "ate": "Past of eat.", "went": "Past of go.", "saw": "Past of see.", "met": "Past of meet.", "took": "Past of take.", "wrote": "Past of write.", "read": "Past of read (same spelling).", "slept": "Past of sleep.", "happy": "Feeling good and pleased.", "fun": "Enjoyable; a good time."};
+    const sentences = {"yesterday": "Yesterday I visited my friend.", "weekend": "We had a good weekend.", "trip": "Our trip to the beach was fun.", "party": "The party was at my house.", "movie": "We watched a good movie.", "picnic": "We had a picnic in the park.", "beach": "The beach was clean and quiet.", "visited": "I visited my grandmother yesterday.", "watched": "She watched TV last night.", "played": "They played soccer after school.", "cooked": "My mother cooked rice and chicken.", "studied": "He studied English last night.", "traveled": "We traveled to Riyadh last week.", "bought": "I bought a new book.", "ate": "We ate pizza for dinner.", "went": "She went to the market.", "saw": "I saw a good movie.", "met": "He met his friends at the cafe.", "took": "They took many photos.", "wrote": "She wrote an email to her friend.", "read": "I read a story last night.", "slept": "The baby slept all night.", "happy": "I was happy yesterday.", "fun": "The picnic was a lot of fun."};
+    const imageWords = ["party"];
+    const imageBase = "../images/";
+    function speak(t) { let u = new SpeechSynthesisUtterance(t); u.lang="en-US"; speechSynthesis.cancel(); speechSynthesis.speak(u); }
+    function norm(s) { return s.trim().toLowerCase().replace(/\s+/g," "); }
+    function pick(a) { return a[Math.floor(Math.random()*a.length)]; }
+    // HANGMAN (single words only)
+    let hangmanWord = "", guessedLetters = [], wrongGuesses = 0;
+    const canvas = document.getElementById("hangmanCanvas");
+    const ctx = canvas.getContext("2d");
+    function drawHangman() {
+        ctx.clearRect(0,0,canvas.width,canvas.height); ctx.lineWidth=3; ctx.strokeStyle="#333";
+        ctx.beginPath(); ctx.moveTo(30,160); ctx.lineTo(220,160); ctx.stroke();
+        ctx.moveTo(60,160); ctx.lineTo(60,20); ctx.stroke();
+        ctx.moveTo(60,20); ctx.lineTo(150,20); ctx.stroke();
+        ctx.moveTo(150,20); ctx.lineTo(150,40); ctx.stroke();
+        if(wrongGuesses>0){ctx.beginPath();ctx.arc(150,55,15,0,Math.PI*2);ctx.stroke();}
+        if(wrongGuesses>1){ctx.beginPath();ctx.moveTo(150,70);ctx.lineTo(150,110);ctx.stroke();}
+        if(wrongGuesses>2){ctx.beginPath();ctx.moveTo(150,80);ctx.lineTo(130,100);ctx.stroke();}
+        if(wrongGuesses>3){ctx.beginPath();ctx.moveTo(150,80);ctx.lineTo(170,100);ctx.stroke();}
+        if(wrongGuesses>4){ctx.beginPath();ctx.moveTo(150,110);ctx.lineTo(130,140);ctx.stroke();}
+        if(wrongGuesses>5){ctx.beginPath();ctx.moveTo(150,110);ctx.lineTo(170,140);ctx.stroke();}
+    }
+    function updateHangmanDisplay() {
+        let display = hangmanWord.split('').map(l=>guessedLetters.includes(l)?l:'_').join(' ');
+        document.getElementById("hangmanWord").innerText=display; drawHangman();
+        let msg=document.getElementById("hangmanMessage");
+        if(display.replace(/ /g,'')===hangmanWord){ msg.innerHTML="<span style='color:green'>🎉 You won!</span>"; disableHangmanLetters(true); }
+        else if(wrongGuesses>=6){ msg.innerHTML="<span style='color:red'>💀 Game over! Word: "+hangmanWord+"</span>"; disableHangmanLetters(true); }
+        else { msg.innerHTML=""; disableHangmanLetters(false); }
+    }
+    function disableHangmanLetters(disabled){ document.querySelectorAll("#hangmanLetters button").forEach(btn=>{ if(!guessedLetters.includes(btn.innerText)) btn.disabled=disabled; }); }
+    function newHangmanGame(){ hangmanWord=pick(words.filter(w=>!w.includes(" "))); guessedLetters=[]; wrongGuesses=0; generateHangmanLetters(); updateHangmanDisplay(); }
+    function generateHangmanLetters(){ let div=document.getElementById("hangmanLetters"); div.innerHTML=""; "abcdefghijklmnopqrstuvwxyz".split('').forEach(l=>{ let btn=document.createElement("button"); btn.innerText=l; btn.onclick=()=>{ if(guessedLetters.includes(l))return; guessedLetters.push(l); btn.disabled=true; if(!hangmanWord.includes(l)) wrongGuesses++; updateHangmanDisplay(); }; div.appendChild(btn); }); }
+    document.getElementById("newHangmanGame").onclick=newHangmanGame; newHangmanGame();
+    // MISSING LETTER
+    let missingWord="", missingIndex=0;
+    function updateMissing(){ missingWord=pick(words); let idxs=missingWord.split('').map((c,i)=>i).filter(i=>missingWord[i]!==" "); missingIndex=pick(idxs); let display=missingWord.split('').map((c,i)=>i===missingIndex?'___':c).join(''); document.getElementById("missingQuestion").innerHTML='<div style="font-size:1.8rem;">'+display+'</div>'; document.getElementById("missingInput").value=""; document.getElementById("missingResult").innerHTML=""; }
+    document.getElementById("checkMissing").onclick=()=>{ let ans=norm(document.getElementById("missingInput").value); document.getElementById("missingResult").innerHTML = ans===missingWord[missingIndex] ? "<div class='correct'>✅ Correct!</div>" : "<div class='wrong'>❌ Wrong! Letter: "+missingWord[missingIndex]+"</div>"; };
+    document.getElementById("newMissing").onclick=updateMissing; updateMissing();
+    // MATCH (definition clue, answer hidden until check)
+    let matchWord="";
+    function updateMatch(){ matchWord=pick(words); document.getElementById("matchQuestion").innerHTML="<p style='font-size:1.15rem;'>"+definitions[matchWord]+"</p>Choose the matching word:"; let select=document.getElementById("matchSelect"); select.innerHTML=""; [...words].sort(()=>Math.random()-0.5).forEach(w=>{ let opt=document.createElement("option"); opt.value=w; opt.innerText=w; select.appendChild(opt); }); document.getElementById("matchResult").innerHTML=""; }
+    document.getElementById("checkMatch").onclick=()=>{ let selected=document.getElementById("matchSelect").value; document.getElementById("matchResult").innerHTML = selected===matchWord ? "<div class='correct'>✅ Correct match!</div>" : "<div class='wrong'>❌ Wrong! Correct: "+matchWord+"</div>"; };
+    document.getElementById("newMatch").onclick=updateMatch; updateMatch();
+    // FILL GAP
+    let fillWord="";
+    function updateFill(){ fillWord=pick(words); let blank=sentences[fillWord].replace(new RegExp(fillWord.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i"),"______"); document.getElementById("fillSentence").innerHTML='<div style="font-size:1.2rem;">'+blank+'</div>'; document.getElementById("fillInput").value=""; document.getElementById("fillResult").innerHTML=""; }
+    document.getElementById("checkFill").onclick=()=>{ let ans=norm(document.getElementById("fillInput").value); document.getElementById("fillResult").innerHTML = ans===norm(fillWord) ? "<div class='correct'>✅ Correct!</div>" : "<div class='wrong'>❌ Wrong! Correct: "+fillWord+"</div>"; };
+    document.getElementById("newFill").onclick=updateFill; updateFill();
+    // CLASSIC DICTATION (listen and type; picture only when one exists)
+    let dictWord="";
+    function updateDict(){ dictWord=pick(words); let media=document.getElementById("dictMedia"); if(imageWords.includes(dictWord)){ media.innerHTML='<img src="'+imageBase+dictWord+'.jpg" alt="" style="max-width:120px; border-radius:20px;" onerror="this.onerror=null;this.parentElement.innerHTML=\'<div style=&quot;font-size:3rem;&quot;>🎉</div>\';">'; } else { media.innerHTML='<div style="font-size:3rem;">🎉</div>'; } document.getElementById("dictInput").value=""; document.getElementById("dictResult").innerHTML=""; }
+    document.getElementById("speakDict").onclick=()=>speak(dictWord);
+    document.getElementById("checkDict").onclick=()=>{ let ans=norm(document.getElementById("dictInput").value); document.getElementById("dictResult").innerHTML = ans===norm(dictWord) ? "<div class='correct'>✅ Correct!</div>" : "<div class='wrong'>❌ Wrong! Correct: "+dictWord+"</div>"; };
+    document.getElementById("newDict").onclick=updateDict; updateDict();
+
+</script>
+</body>
+</html>

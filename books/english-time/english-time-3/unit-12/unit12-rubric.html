@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>English Time 3 - Unit 12: Around the House - Parent Guide</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', 'OpenDyslexic', Arial, sans-serif; }
+        body { background: linear-gradient(135deg, #1e5f8e, #0d3b55); margin: 0; padding: 20px; }
+        .container { max-width: 1200px; margin: auto; background: #fef9e8; border-radius: 40px; padding: 30px; }
+        h1 { color: #d35400; text-align: center; margin-top: 0; }
+        .toolbar { display: flex; justify-content: flex-end; gap: 15px; margin-bottom: 20px; flex-wrap: wrap; }
+        .toolbar button { background: #d35400; border: none; color: white; padding: 8px 16px; border-radius: 40px; cursor: pointer; font-weight: bold; }
+        .toolbar button:hover { background: #a04000; }
+        .section { background: #fff5e6; border-radius: 30px; padding: 20px; margin: 20px 0; }
+        .section h2 { background: #d35400; display: inline-block; padding: 5px 20px; border-radius: 40px; color: white; font-size: 1.3rem; margin-top: 0; }
+        .criteria { margin: 15px 0; padding: 10px; background: #fef9e8; border-radius: 20px; }
+        .slider { width: 100%; }
+        .score { font-weight: bold; color: #d35400; margin-left: 10px; }
+        button { background: #d35400; border: none; color: white; padding: 10px 20px; border-radius: 40px; cursor: pointer; margin: 10px 0; }
+        .result { background: #e9ecef; padding: 15px; border-radius: 20px; margin-top: 15px; text-align: center; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { border: 1px solid #f0c0a0; padding: 8px; text-align: left; vertical-align: top; }
+        th { background: #f0c0a0; color: #333; }
+        .tab { overflow: hidden; border-bottom: 1px solid #ccc; margin-bottom: 20px; }
+        .tab button { background-color: inherit; float: left; border: none; outline: none; cursor: pointer; padding: 10px 20px; transition: 0.3s; font-size: 1rem; margin: 0; border-radius: 30px 30px 0 0; }
+        .tab button:hover { background-color: #f0c0a0; }
+        .tab button.active { background-color: #d35400; color: white; }
+        .tabcontent { display: none; padding: 20px 0; animation: fadeEffect 0.3s; }
+        @keyframes fadeEffect { from { opacity: 0; } to { opacity: 1; } }
+        .dictation-words { background: #fff0d6; padding: 5px 10px; border-radius: 20px; display: inline-block; margin: 2px; }
+        .parent-note { background: #d4edda; border-left: 6px solid #2e7d64; padding: 10px; border-radius: 20px; margin-bottom: 20px; }
+        @media (max-width: 700px) { .container { padding: 15px; } th, td { font-size: 0.8rem; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="toolbar">
+        <button id="printBtn">🖨️ Print / طباعة</button>
+        <button id="shareBtn">🔗 Share Link / رابط للمشاركة</button>
+    </div>
+    <h1>📘 English Time 3 - Unit 12: Around the House</h1>
+    <div class="parent-note">
+        👪 <strong>Dear parents / أولياء الأمور الكرام:</strong> <br>
+        This guide helps you support your child at home. Grammar focus: <strong>Past simple</strong>. Each day has a short dictation, fun online games, and a small homework task. No classes on Friday or Saturday. Test will be on <strong>next Sunday</strong>.<br>
+        يوضح هذا الدليل خطة التعلم الأسبوعية. كل يوم يحتوي على إملاء قصير وألعاب تفاعلية وواجب بسيط. لا دوام يومي الجمعة والسبت. الاختبار يوم الأحد التالي.
+    </div>
+    <div class="tab">
+        <button class="tablinks active" onclick="openTab(event, 'Rubric')">⭐ Child's Self Assessment</button>
+        <button class="tablinks" onclick="openTab(event, 'LessonPlan')">📅 Weekly Lesson Plan</button>
+        <button class="tablinks" onclick="openTab(event, 'Syllabus')">📚 Course Syllabus (Level 3)</button>
+    </div>
+
+    <div id="Rubric" class="tabcontent" style="display:block;">
+        <div class="section">
+            <h2>⭐ How well did I do in Unit 12?</h2>
+            <p>Move the stars (1 = needs help, 5 = I can do it alone).</p>
+            <div class="criteria"><strong>🗣️ Speaking</strong><br>I can say "Yesterday I cleaned the yard." and "She washed the floor."<br><input type="range" min="1" max="5" value="3" class="slider" id="speakingSlider"><span class="score" id="speakingScore">3</span></div>
+            <div class="criteria"><strong>✍️ Writing</strong><br>I can write the house words: garden, garage, roof, stairs.<br><input type="range" min="1" max="5" value="3" class="slider" id="writingSlider"><span class="score" id="writingScore">3</span></div>
+            <div class="criteria"><strong>📖 Vocabulary</strong><br>I know all 12 house words and their Arabic meanings.<br><input type="range" min="1" max="5" value="3" class="slider" id="vocabSlider"><span class="score" id="vocabScore">3</span></div>
+            <div class="criteria"><strong>🔤 Grammar</strong><br>I can make the past simple with <em>-ed</em>: clean–cleaned, wash–washed, play–played.<br><input type="range" min="1" max="5" value="3" class="slider" id="grammarSlider"><span class="score" id="grammarScore">3</span></div>
+            <button id="calculateRubric">Show my score / اعرض نتيجتي</button>
+            <div id="rubricResult" class="result"></div>
+        </div>
+    </div>
+
+    <div id="LessonPlan" class="tabcontent">
+        <div class="section">
+            <h2>📅 Weekly Lesson Plan – Unit 12</h2>
+            <p><strong>Schedule / الجدول:</strong> Sunday – Thursday (1 hour each). <strong>Test:</strong> Next Sunday (1 hour). <strong>No classes on Friday/Saturday.</strong></p>
+            <p><strong>Online tools / الأدوات الرقمية:</strong> <span style="background:#ffd966;">🔊 Quizlet</span> (vocabulary audio), <span style="background:#ffd966;">🎮 Kahoot</span> (review games), <span style="background:#ffd966;">🧩 Wordwall</span> (matching, sorting).</p>
+            <table>
+                <tr><th>Day</th><th>Dictation</th><th>Class Activities</th><th>Homework (for parents)</th></tr>
+                <tr><td><strong>Sunday</strong></td><td><span class="dictation-words">garden, garage, roof, stairs, wall, floor</span></td><td>🃏 Introduce the first 6 unit words with flashcards<br>🎮 Wordwall: match word to Arabic meaning</td><td>Say the 6 words aloud and write each one twice.</td></tr>
+                <tr><td><strong>Monday</strong></td><td><span class="dictation-words">yard, fence, gate, chimney, porch, basement</span></td><td>🃏 Introduce the next 6 unit words<br>🎮 Quizlet: listen and repeat</td><td>Say the 6 words aloud and write each one twice.</td></tr>
+                <tr><td><strong>Tuesday</strong></td><td><span class="dictation-words">Grammar: Past simple</span></td><td>✏️ Grammar presentation with examples<br>🗣️ Pair work: ask and answer</td><td>Complete the 8 grammar sentences in the Dictation Games page.</td></tr>
+                <tr><td><strong>Wednesday</strong></td><td><span class="dictation-words">Review: garden, garage, roof, stairs, wall, floor, yard, fence, gate, chimney, porch, basement</span></td><td>🎮 Kahoot: unit vocabulary quiz<br>✍️ Writing Task 1 in class</td><td>Finish Writing Task 2 at home.</td></tr>
+                <tr><td><strong>Thursday</strong></td><td><span class="dictation-words">Review: all unit words and grammar</span></td><td>⭐ Unit review game<br>🎤 Speaking presentations<br>📝 Practice quiz (20 questions)</td><td>Prepare for Sunday test: review all 12 words and the grammar.</td></tr>
+                <tr><td><strong>Friday</strong></td><td colspan="3"><em>No class (official weekend / عطلة رسمية)</em></td></tr>
+                <tr><td><strong>Saturday</strong></td><td colspan="3"><em>No class (official weekend / عطلة رسمية)</em></td></tr>
+                <tr><td><strong>Next Sunday</strong></td><td colspan="3"><strong>📝 Unit 12 Test</strong> (1 hour)<br>✅ Dictation – ✅ Grammar fill-in – ✅ Matching – ✅ Short speaking</td></tr>
+            </table>
+            <p><strong>💡 How parents can help / كيف يمكنك مساعدة طفلك:</strong><br>
+            - Ask your child to say the 12 unit words and their Arabic meanings.<br>
+            - Practice the grammar pattern together: Past simple.<br>
+            - Praise effort, not just correct answers.</p>
+        </div>
+    </div>
+
+    <div id="Syllabus" class="tabcontent">
+        <div class="section">
+            <h2>📚 English Time 3 – Course Syllabus (Level 3, Units 7–12)</h2>
+            <p><strong>Schedule:</strong> Sunday – Thursday (1 hour/day). Test on the next Sunday.</p>
+            <table>
+                <tr><th>Week</th><th>Unit</th><th>Topics</th><th>Test Date</th></tr>
+                <tr><td>7</td><td>Unit 7</td><td>At the Drugstore — some / any with have</td><td>Next Sunday</td></tr>
+                <tr><td>8</td><td>Unit 8</td><td>In the State Park — There's some / There isn't any</td><td>Next Sunday</td></tr>
+                <tr><td>9</td><td>Unit 9</td><td>In the Kitchen — Is there any / Are there any</td><td>Next Sunday</td></tr>
+                <tr><td>10</td><td>Unit 10</td><td>Downtown — Past of be (was / were)</td><td>Next Sunday</td></tr>
+                <tr><td>11</td><td>Unit 11</td><td>At Home — Was / Were questions</td><td>Next Sunday</td></tr>
+                <tr><td>12</td><td>Unit 12</td><td>Around the House — Past simple</td><td>Next Sunday</td></tr>
+            </table>
+            <p><strong>Assessment / التقييم:</strong><br>
+            - Daily dictation (10%)<br>
+            - Weekly quiz (20%)<br>
+            - Class participation (10%)<br>
+            - Homework (10%)<br>
+            - Unit test (50%)</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Tabs
+    function openTab(evt, tabName) {
+        var i, tabcontent, tablinks;
+        tabcontent = document.getElementsByClassName("tabcontent");
+        for (i = 0; i < tabcontent.length; i++) tabcontent[i].style.display = "none";
+        tablinks = document.getElementsByClassName("tablinks");
+        for (i = 0; i < tablinks.length; i++) tablinks[i].className = tablinks[i].className.replace(" active", "");
+        document.getElementById(tabName).style.display = "block";
+        evt.currentTarget.className += " active";
+    }
+
+    // Rubric calculation
+    const sliders = ['speaking','writing','vocab','grammar'];
+    sliders.forEach(s => {
+        let slider = document.getElementById(`${s}Slider`);
+        let span = document.getElementById(`${s}Score`);
+        if (slider) slider.oninput = () => { span.innerText = slider.value; };
+    });
+    document.getElementById('calculateRubric').onclick = () => {
+        let total = 0;
+        sliders.forEach(s => { total += parseInt(document.getElementById(`${s}Slider`).value); });
+        let percent = (total / 20) * 100;
+        let message = `Your total: ${total} / 20 (${percent}%). `;
+        if (percent >= 85) message += "🎉 Great job! You are a star!";
+        else if (percent >= 65) message += "👍 Good work! Keep practicing.";
+        else message += "🌱 You are learning. Let's try again together!";
+        document.getElementById('rubricResult').innerHTML = message;
+    };
+
+    // Print button
+    document.getElementById('printBtn').onclick = () => window.print();
+
+    // Shareable link
+    document.getElementById('shareBtn').onclick = () => {
+        navigator.clipboard.writeText(window.location.href);
+        alert("✅ Link copied to clipboard / تم نسخ الرابط");
+    };
+</script>
+</body>
+</html>

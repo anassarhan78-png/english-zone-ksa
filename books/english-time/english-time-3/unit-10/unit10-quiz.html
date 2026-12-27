@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 10 Quiz</title>
+    <style>
+        body { background: linear-gradient(135deg, #1e5f8e, #0d3b55); margin: 0; padding: 20px; font-family: 'Segoe UI', sans-serif; }
+        .container { max-width: 800px; margin: auto; background: white; border-radius: 40px; padding: 30px; }
+        h1 { color: #ff8c42; text-align: center; }
+        .question { background: #fef7e0; padding: 15px; border-radius: 25px; margin: 15px 0; }
+        button { background: #ff8c42; border: none; color: white; padding: 10px 20px; border-radius: 40px; cursor: pointer; }
+        .result { background: #e9f0f5; padding: 15px; border-radius: 20px; margin-top: 20px; }
+        input, select { margin: 5px; padding: 5px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📝 Unit 10 Quiz - Downtown</h1>
+    <p style="text-align:center;">Grammar: Past of be (was / were) — الإجابات تظهر بعد التصحيح فقط.</p>
+    <div id="quizQuestions">
+        <div class="question">1. ما معنى «بنك» بالإنجليزية؟<br>
+            <input type="radio" name="q1" value="bank"> bank<br>
+            <input type="radio" name="q1" value="library"> library<br>
+            <input type="radio" name="q1" value="museum"> museum
+        </div>
+        <div class="question">2. ما معنى «مكتبة» بالإنجليزية؟<br>
+            <input type="radio" name="q2" value="museum"> museum<br>
+            <input type="radio" name="q2" value="theater"> theater<br>
+            <input type="radio" name="q2" value="library"> library
+        </div>
+        <div class="question">3. ما معنى «متحف» بالإنجليزية؟<br>
+            <input type="radio" name="q3" value="restaurant"> restaurant<br>
+            <input type="radio" name="q3" value="museum"> museum<br>
+            <input type="radio" name="q3" value="theater"> theater
+        </div>
+        <div class="question">4. ما معنى «مسرح» بالإنجليزية؟<br>
+            <input type="radio" name="q4" value="theater"> theater<br>
+            <input type="radio" name="q4" value="restaurant"> restaurant<br>
+            <input type="radio" name="q4" value="hotel"> hotel
+        </div>
+        <div class="question">5. ما معنى «مطعم» بالإنجليزية؟<br>
+            <input type="radio" name="q5" value="hotel"> hotel<br>
+            <input type="radio" name="q5" value="market"> market<br>
+            <input type="radio" name="q5" value="restaurant"> restaurant
+        </div>
+        <div class="question">6. ما معنى «فندق» بالإنجليزية؟<br>
+            <input type="radio" name="q6" value="station"> station<br>
+            <input type="radio" name="q6" value="hotel"> hotel<br>
+            <input type="radio" name="q6" value="market"> market
+        </div>
+        <div class="question">7. Complete: "I ___ downtown yesterday."<br>
+            <select id="q7"><option value="">Select</option><option value="was">was</option><option value="were">were</option></select>
+        </div>
+        <div class="question">8. Complete: "They ___ at the museum last Friday."<br>
+            <select id="q8"><option value="">Select</option><option value="was">was</option><option value="were">were</option></select>
+        </div>
+        <div class="question">9. Complete: "She ___ at the library yesterday."<br>
+            <select id="q9"><option value="">Select</option><option value="was">was</option><option value="were">were</option></select>
+        </div>
+        <div class="question">10. Complete: "We ___ at the market last week."<br>
+            <select id="q10"><option value="">Select</option><option value="was">was</option><option value="were">were</option></select>
+        </div>
+        <div class="question">11. Complete: "He ___ at the station yesterday."<br>
+            <select id="q11"><option value="">Select</option><option value="was">was</option><option value="were">were</option></select>
+        </div>
+        <div class="question">12. Complete: "You ___ at the cinema last night."<br>
+            <select id="q12"><option value="">Select</option><option value="was">was</option><option value="were">were</option></select>
+        </div>
+        <div class="question">13. What does "market" mean in Arabic?<br>
+            <input type="radio" name="q13" value="سوق"> سوق<br>
+            <input type="radio" name="q13" value="محطة"> محطة<br>
+            <input type="radio" name="q13" value="سينما"> سينما
+        </div>
+        <div class="question">14. What does "station" mean in Arabic?<br>
+            <input type="radio" name="q14" value="سينما"> سينما<br>
+            <input type="radio" name="q14" value="مخبز"> مخبز<br>
+            <input type="radio" name="q14" value="محطة"> محطة
+        </div>
+        <div class="question">15. What does "cinema" mean in Arabic?<br>
+            <input type="radio" name="q15" value="صيدلية"> صيدلية<br>
+            <input type="radio" name="q15" value="سينما"> سينما<br>
+            <input type="radio" name="q15" value="مخبز"> مخبز
+        </div>
+        <div class="question">16. What does "bakery" mean in Arabic?<br>
+            <input type="radio" name="q16" value="مخبز"> مخبز<br>
+            <input type="radio" name="q16" value="صيدلية"> صيدلية<br>
+            <input type="radio" name="q16" value="مكتبة لبيع الكتب"> مكتبة لبيع الكتب
+        </div>
+        <div class="question">17. اكتب بالإنجليزية: «صيدلية»<br>
+            <input type="text" id="q17" placeholder="Enter word">
+        </div>
+        <div class="question">18. اكتب بالإنجليزية: «مكتبة لبيع الكتب»<br>
+            <input type="text" id="q18" placeholder="Enter word">
+        </div>
+        <div class="question">19. Complete: "The restaurant ___ busy yesterday."<br>
+            <select id="q19"><option value="">Select</option><option value="was">was</option><option value="were">were</option></select>
+        </div>
+        <div class="question">20. Complete: "The shops ___ closed last Sunday."<br>
+            <select id="q20"><option value="">Select</option><option value="was">was</option><option value="were">were</option></select>
+        </div>
+    </div>
+    <button id="submitQuiz">Submit Quiz</button>
+    <div id="quizResult" class="result"></div>
+</div>
+<script>
+    document.getElementById('submitQuiz').onclick = () => {
+        let score = 0;
+        let q1 = document.querySelector('input[name="q1"]:checked'); if (q1 && q1.value === 'bank') score++;
+        let q2 = document.querySelector('input[name="q2"]:checked'); if (q2 && q2.value === 'library') score++;
+        let q3 = document.querySelector('input[name="q3"]:checked'); if (q3 && q3.value === 'museum') score++;
+        let q4 = document.querySelector('input[name="q4"]:checked'); if (q4 && q4.value === 'theater') score++;
+        let q5 = document.querySelector('input[name="q5"]:checked'); if (q5 && q5.value === 'restaurant') score++;
+        let q6 = document.querySelector('input[name="q6"]:checked'); if (q6 && q6.value === 'hotel') score++;
+        if (document.getElementById('q7').value === 'was') score++;
+        if (document.getElementById('q8').value === 'were') score++;
+        if (document.getElementById('q9').value === 'was') score++;
+        if (document.getElementById('q10').value === 'were') score++;
+        if (document.getElementById('q11').value === 'was') score++;
+        if (document.getElementById('q12').value === 'were') score++;
+        let q13 = document.querySelector('input[name="q13"]:checked'); if (q13 && q13.value === 'سوق') score++;
+        let q14 = document.querySelector('input[name="q14"]:checked'); if (q14 && q14.value === 'محطة') score++;
+        let q15 = document.querySelector('input[name="q15"]:checked'); if (q15 && q15.value === 'سينما') score++;
+        let q16 = document.querySelector('input[name="q16"]:checked'); if (q16 && q16.value === 'مخبز') score++;
+        if (document.getElementById('q17').value.trim().toLowerCase() === 'pharmacy') score++;
+        if (document.getElementById('q18').value.trim().toLowerCase() === 'bookstore') score++;
+        if (document.getElementById('q19').value === 'was') score++;
+        if (document.getElementById('q20').value === 'were') score++;
+        let percent = Math.round((score/20)*100);
+        let message = `You got ${score}/20 (${percent}%). `;
+        if (percent >= 80) message += "Excellent!";
+        else if (percent >= 60) message += "Good! Review your mistakes.";
+        else message += "Try again after studying the unit.";
+        message += "<br><strong>Correct answers:</strong> 1. bank, 2. library, 3. museum, 4. theater, 5. restaurant, 6. hotel, 7. was, 8. were, 9. was, 10. were, 11. was, 12. were, 13. سوق, 14. محطة, 15. سينما, 16. مخبز, 17. pharmacy, 18. bookstore, 19. was, 20. were";
+        document.getElementById('quizResult').innerHTML = message;
+    };
+</script>
+</body>
+</html>

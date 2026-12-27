@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Interchange Intro - Unit 13 Writing Task</title>
+    <style>
+        body { background: linear-gradient(135deg, #2c3e50, #1a2632); margin: 0; padding: 20px; font-family: 'Segoe UI', 'OpenDyslexic', Arial, sans-serif; }
+        .container { max-width: 1000px; margin: auto; background: #fef9e8; border-radius: 40px; padding: 30px; }
+        h1 { color: #d35400; text-align: center; }
+        button { background: #d35400; border: none; color: white; padding: 10px 20px; border-radius: 40px; cursor: pointer; font-weight: bold; margin: 5px; }
+        button:hover { background: #a04000; }
+        button:disabled { opacity: .45; cursor: default; }
+        input, select, textarea { padding: 10px; border-radius: 20px; border: 1px solid #ccc; font-size: 1rem; font-family: inherit; }
+        .correct { background: #c8e6d9; border-left: 6px solid #2e7d64; padding: 8px; border-radius: 20px; margin-top: 10px; }
+        .wrong { background: #ffe0e0; border-left: 6px solid #d9534f; padding: 8px; border-radius: 20px; margin-top: 10px; }
+
+        .task { background: #fff5e6; padding: 20px; border-radius: 30px; margin: 20px 0; }
+        textarea { width: 100%; box-sizing: border-box; padding: 15px; }
+        .checklist { background: #e9ecef; padding: 15px; border-radius: 20px; margin: 20px 0; }
+        .stars { font-size: 2rem; cursor: pointer; color: #ddd; }
+        .star-active { color: #d35400; }
+        .feedback { margin-top: 20px; padding: 15px; border-radius: 20px; background: #c8e6d9; white-space: pre-line; }
+        .word-count { font-size: 0.9rem; color: #666; margin-top: 5px; }
+        .example { background: #f0f0f0; padding: 15px; border-radius: 20px; margin: 15px 0; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>✍️ Unit 13: How do I get there? - Writing Task</h1>
+    <div class="task">
+        <h2>📝 Give directions to a place in your city</h2>
+        <p><strong>Instructions:</strong> Write a paragraph of 100-150 words. Include:</p>
+        <ul>
+            <li>Choose a place (a bank, a park, a restaurant, your school...).</li>
+            <li>Start from a famous place or from the institute.</li>
+            <li>Use imperatives: go straight, turn left/right, walk past, cross...</li>
+            <li>Use prepositions of place: next to, opposite, between, near, on the corner.</li>
+        </ul>
+        <div class="example"><strong>📌 Example:</strong><br>"Excuse me, how do I get to the city park? Start at the institute and go straight on King Street. Walk past the bank and turn left at the traffic light. Go straight for two blocks. You can see a small cafe on the corner. Turn right there and walk over the bridge. The park is opposite the library and next to the museum. It is a nice place to walk and drink tea. The walk takes about ten minutes. Do not take a taxi; it is very near."</div>
+        <textarea id="writingArea" rows="8" placeholder="Write your paragraph here (100-150 words)..."></textarea>
+        <div class="word-count" id="wordCount">عدد الكلمات: 0</div>
+        <button id="speakWriting">🔊 Read my text</button>
+    </div>
+    <div class="checklist">
+        <h3>✅ Advanced Self-Checklist</h3>
+        <label><input type="checkbox" id="check1"> I wrote 100-150 words.</label><br>
+        <label><input type="checkbox" id="check2"> I named the starting place and the place I want to reach.</label><br>
+        <label><input type="checkbox" id="check3"> I used imperatives (go, turn, walk, cross).</label><br>
+        <label><input type="checkbox" id="check4"> I used left, right and straight correctly.</label><br>
+        <label><input type="checkbox" id="check5"> I used at least three prepositions of place.</label><br>
+        <label><input type="checkbox" id="check6"> I used a landmark (bank, corner, bridge...).</label><br>
+        <label><input type="checkbox" id="check7"> I used correct punctuation and capitalization.</label><br>
+        <label><input type="checkbox" id="check8"> My directions are in a clear order.</label><br>
+    </div>
+    <div>
+        <h3>⭐ Rate your writing (1-5 stars)</h3>
+        <div class="stars" id="starRating"><span data-value="1">★</span><span data-value="2">★</span><span data-value="3">★</span><span data-value="4">★</span><span data-value="5">★</span></div>
+        <p id="ratingText"></p>
+    </div>
+    <button id="submitWriting">📬 Submit &amp; Get Feedback</button>
+    <div id="writingFeedback" class="feedback"></div>
+</div>
+<script>
+
+    let rating = 0;
+    document.querySelectorAll('#starRating span').forEach(star => {
+        star.addEventListener('click', function() {
+            rating = parseInt(this.getAttribute('data-value'));
+            document.querySelectorAll('#starRating span').forEach((s, i) => s.classList.toggle('star-active', i < rating));
+            document.getElementById('ratingText').innerText = 'You gave ' + rating + ' stars.';
+        });
+    });
+    const textarea = document.getElementById('writingArea');
+    textarea.addEventListener('input', function() {
+        const words = this.value.trim().split(/\s+/).filter(w => w.length > 0);
+        document.getElementById('wordCount').innerText = 'عدد الكلمات: ' + (this.value.trim() ? words.length : 0);
+    });
+    function speak(t) { let u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; speechSynthesis.cancel(); speechSynthesis.speak(u); }
+    document.getElementById('speakWriting').onclick = () => {
+        if (textarea.value.trim()) speak(textarea.value); else alert("Please write something first.");
+    };
+    document.getElementById('submitWriting').onclick = () => {
+        let checked = 0;
+        for (let i=1;i<=8;i++) if (document.getElementById('check'+i).checked) checked++;
+        let score = checked + (rating>0?1:0), maxScore = 9;
+        let percentage = Math.round((score / maxScore) * 100);
+        let feedback = '📊 Your score: ' + score + '/' + maxScore + ' (' + percentage + '%). ';
+        if (percentage >= 85) feedback += "Excellent writing! You have mastered places, directions, imperatives and prepositions of place. Keep it up!";
+        else if (percentage >= 70) feedback += "Very good! You understand most concepts. Review the checklist to polish your writing.";
+        else if (percentage >= 50) feedback += "Good effort! Focus on places, directions, imperatives and prepositions of place. Try again after studying the unit.";
+        else feedback += "You need more practice. Please review the unit and try again. Pay attention to the example and checklist.";
+        document.getElementById('writingFeedback').innerHTML = feedback;
+    };
+
+</script>
+</body>
+</html>

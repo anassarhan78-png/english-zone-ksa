@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 8 Quiz</title>
+    <style>
+        body { background: linear-gradient(135deg, #1e5f8e, #0d3b55); margin: 0; padding: 20px; font-family: 'Segoe UI', sans-serif; }
+        .container { max-width: 800px; margin: auto; background: white; border-radius: 40px; padding: 30px; }
+        h1 { color: #ff8c42; text-align: center; }
+        .question { background: #fef7e0; padding: 15px; border-radius: 25px; margin: 15px 0; }
+        button { background: #ff8c42; border: none; color: white; padding: 10px 20px; border-radius: 40px; cursor: pointer; }
+        .result { background: #e9f0f5; padding: 15px; border-radius: 20px; margin-top: 20px; }
+        input, select { margin: 5px; padding: 5px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📝 Unit 8 Quiz - In the State Park</h1>
+    <p style="text-align:center;">Grammar: There's some / There isn't any — الإجابات تظهر بعد التصحيح فقط.</p>
+    <div id="quizQuestions">
+        <div class="question">1. ما معنى «خيمة» بالإنجليزية؟<br>
+            <input type="radio" name="q1" value="tent"> tent<br>
+            <input type="radio" name="q1" value="lake"> lake<br>
+            <input type="radio" name="q1" value="forest"> forest
+        </div>
+        <div class="question">2. ما معنى «بحيرة» بالإنجليزية؟<br>
+            <input type="radio" name="q2" value="forest"> forest<br>
+            <input type="radio" name="q2" value="river"> river<br>
+            <input type="radio" name="q2" value="lake"> lake
+        </div>
+        <div class="question">3. ما معنى «غابة» بالإنجليزية؟<br>
+            <input type="radio" name="q3" value="mountain"> mountain<br>
+            <input type="radio" name="q3" value="forest"> forest<br>
+            <input type="radio" name="q3" value="river"> river
+        </div>
+        <div class="question">4. ما معنى «نهر» بالإنجليزية؟<br>
+            <input type="radio" name="q4" value="river"> river<br>
+            <input type="radio" name="q4" value="mountain"> mountain<br>
+            <input type="radio" name="q4" value="picnic"> picnic
+        </div>
+        <div class="question">5. ما معنى «جبل» بالإنجليزية؟<br>
+            <input type="radio" name="q5" value="picnic"> picnic<br>
+            <input type="radio" name="q5" value="campfire"> campfire<br>
+            <input type="radio" name="q5" value="mountain"> mountain
+        </div>
+        <div class="question">6. ما معنى «نزهة» بالإنجليزية؟<br>
+            <input type="radio" name="q6" value="trail"> trail<br>
+            <input type="radio" name="q6" value="picnic"> picnic<br>
+            <input type="radio" name="q6" value="campfire"> campfire
+        </div>
+        <div class="question">7. Complete: "There&#x27;s ___ water in the lake."<br>
+            <select id="q7"><option value="">Select</option><option value="some">some</option><option value="any">any</option></select>
+        </div>
+        <div class="question">8. Complete: "There isn&#x27;t ___ snow on the mountain."<br>
+            <select id="q8"><option value="">Select</option><option value="some">some</option><option value="any">any</option></select>
+        </div>
+        <div class="question">9. Complete: "There&#x27;s ___ grass near our tent."<br>
+            <select id="q9"><option value="">Select</option><option value="some">some</option><option value="any">any</option></select>
+        </div>
+        <div class="question">10. Complete: "There isn&#x27;t ___ shade here."<br>
+            <select id="q10"><option value="">Select</option><option value="some">some</option><option value="any">any</option></select>
+        </div>
+        <div class="question">11. Complete: "There&#x27;s ___ wood for the campfire."<br>
+            <select id="q11"><option value="">Select</option><option value="some">some</option><option value="any">any</option></select>
+        </div>
+        <div class="question">12. Complete: "There isn&#x27;t ___ ice in the river."<br>
+            <select id="q12"><option value="">Select</option><option value="some">some</option><option value="any">any</option></select>
+        </div>
+        <div class="question">13. What does "campfire" mean in Arabic?<br>
+            <input type="radio" name="q13" value="نار المخيم"> نار المخيم<br>
+            <input type="radio" name="q13" value="مسار / درب"> مسار / درب<br>
+            <input type="radio" name="q13" value="شلال"> شلال
+        </div>
+        <div class="question">14. What does "trail" mean in Arabic?<br>
+            <input type="radio" name="q14" value="شلال"> شلال<br>
+            <input type="radio" name="q14" value="جسر"> جسر<br>
+            <input type="radio" name="q14" value="مسار / درب"> مسار / درب
+        </div>
+        <div class="question">15. What does "waterfall" mean in Arabic?<br>
+            <input type="radio" name="q15" value="عشب"> عشب<br>
+            <input type="radio" name="q15" value="شلال"> شلال<br>
+            <input type="radio" name="q15" value="جسر"> جسر
+        </div>
+        <div class="question">16. What does "bridge" mean in Arabic?<br>
+            <input type="radio" name="q16" value="جسر"> جسر<br>
+            <input type="radio" name="q16" value="عشب"> عشب<br>
+            <input type="radio" name="q16" value="صخور"> صخور
+        </div>
+        <div class="question">17. اكتب بالإنجليزية: «عشب»<br>
+            <input type="text" id="q17" placeholder="Enter word">
+        </div>
+        <div class="question">18. اكتب بالإنجليزية: «صخور»<br>
+            <input type="text" id="q18" placeholder="Enter word">
+        </div>
+        <div class="question">19. Complete: "There&#x27;s ___ sand by the water."<br>
+            <select id="q19"><option value="">Select</option><option value="some">some</option><option value="any">any</option></select>
+        </div>
+        <div class="question">20. Complete: "There isn&#x27;t ___ food in my bag."<br>
+            <select id="q20"><option value="">Select</option><option value="some">some</option><option value="any">any</option></select>
+        </div>
+    </div>
+    <button id="submitQuiz">Submit Quiz</button>
+    <div id="quizResult" class="result"></div>
+</div>
+<script>
+    document.getElementById('submitQuiz').onclick = () => {
+        let score = 0;
+        let q1 = document.querySelector('input[name="q1"]:checked'); if (q1 && q1.value === 'tent') score++;
+        let q2 = document.querySelector('input[name="q2"]:checked'); if (q2 && q2.value === 'lake') score++;
+        let q3 = document.querySelector('input[name="q3"]:checked'); if (q3 && q3.value === 'forest') score++;
+        let q4 = document.querySelector('input[name="q4"]:checked'); if (q4 && q4.value === 'river') score++;
+        let q5 = document.querySelector('input[name="q5"]:checked'); if (q5 && q5.value === 'mountain') score++;
+        let q6 = document.querySelector('input[name="q6"]:checked'); if (q6 && q6.value === 'picnic') score++;
+        if (document.getElementById('q7').value === 'some') score++;
+        if (document.getElementById('q8').value === 'any') score++;
+        if (document.getElementById('q9').value === 'some') score++;
+        if (document.getElementById('q10').value === 'any') score++;
+        if (document.getElementById('q11').value === 'some') score++;
+        if (document.getElementById('q12').value === 'any') score++;
+        let q13 = document.querySelector('input[name="q13"]:checked'); if (q13 && q13.value === 'نار المخيم') score++;
+        let q14 = document.querySelector('input[name="q14"]:checked'); if (q14 && q14.value === 'مسار / درب') score++;
+        let q15 = document.querySelector('input[name="q15"]:checked'); if (q15 && q15.value === 'شلال') score++;
+        let q16 = document.querySelector('input[name="q16"]:checked'); if (q16 && q16.value === 'جسر') score++;
+        if (document.getElementById('q17').value.trim().toLowerCase() === 'grass') score++;
+        if (document.getElementById('q18').value.trim().toLowerCase() === 'rocks') score++;
+        if (document.getElementById('q19').value === 'some') score++;
+        if (document.getElementById('q20').value === 'any') score++;
+        let percent = Math.round((score/20)*100);
+        let message = `You got ${score}/20 (${percent}%). `;
+        if (percent >= 80) message += "Excellent!";
+        else if (percent >= 60) message += "Good! Review your mistakes.";
+        else message += "Try again after studying the unit.";
+        message += "<br><strong>Correct answers:</strong> 1. tent, 2. lake, 3. forest, 4. river, 5. mountain, 6. picnic, 7. some, 8. any, 9. some, 10. any, 11. some, 12. any, 13. نار المخيم, 14. مسار / درب, 15. شلال, 16. جسر, 17. grass, 18. rocks, 19. some, 20. any";
+        document.getElementById('quizResult').innerHTML = message;
+    };
+</script>
+</body>
+</html>

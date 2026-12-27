@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 5 Quiz</title>
+    <style>
+        body { background: linear-gradient(135deg, #1e5f8e, #0d3b55); margin: 0; padding: 20px; font-family: 'Segoe UI', sans-serif; }
+        .container { max-width: 800px; margin: auto; background: white; border-radius: 40px; padding: 30px; }
+        h1 { color: #ff8c42; text-align: center; }
+        .question { background: #fef7e0; padding: 15px; border-radius: 25px; margin: 15px 0; }
+        button { background: #ff8c42; border: none; color: white; padding: 10px 20px; border-radius: 40px; cursor: pointer; }
+        .result { background: #e9f0f5; padding: 15px; border-radius: 20px; margin-top: 20px; }
+        input, select { margin: 5px; padding: 5px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📝 Unit 5 Quiz - At the Food Festival</h1>
+    <p style="text-align:center;">20 questions: 12 vocabulary + 8 grammar (What are you going to have?). Answers appear only after you submit.</p>
+    <div id="quizQuestions">
+        <div class="question" id="box1">1. What is «نودلز» in English?<br>
+            <input type="radio" name="q1" value="noodles"> noodles<br>
+            <input type="radio" name="q1" value="juice"> juice<br>
+            <input type="radio" name="q1" value="rice"> rice
+        </div>
+        <div class="question" id="box2">2. What is «زلابية (دامبلينغ)» in English?<br>
+            <input type="radio" name="q2" value="cake"> cake<br>
+            <input type="radio" name="q2" value="dumplings"> dumplings<br>
+            <input type="radio" name="q2" value="chicken"> chicken
+        </div>
+        <div class="question" id="box3">3. What is «كباب» in English?<br>
+            <input type="radio" name="q3" value="cheese"> cheese<br>
+            <input type="radio" name="q3" value="spicy"> spicy<br>
+            <input type="radio" name="q3" value="kebab"> kebab
+        </div>
+        <div class="question" id="box4">4. What is «سلطة» in English?<br>
+            <input type="radio" name="q4" value="salad"> salad<br>
+            <input type="radio" name="q4" value="rice"> rice<br>
+            <input type="radio" name="q4" value="sweet"> sweet
+        </div>
+        <div class="question" id="box5">5. What is «حساء» in English?<br>
+            <input type="radio" name="q5" value="chicken"> chicken<br>
+            <input type="radio" name="q5" value="soup"> soup<br>
+            <input type="radio" name="q5" value="noodles"> noodles
+        </div>
+        <div class="question" id="box6">6. What is «عصير» in English?<br>
+            <input type="radio" name="q6" value="spicy"> spicy<br>
+            <input type="radio" name="q6" value="dumplings"> dumplings<br>
+            <input type="radio" name="q6" value="juice"> juice
+        </div>
+        <div class="question" id="box7">7. What is «كعكة» in English?<br>
+            <input type="radio" name="q7" value="cake"> cake<br>
+            <input type="radio" name="q7" value="sweet"> sweet<br>
+            <input type="radio" name="q7" value="kebab"> kebab
+        </div>
+        <div class="question" id="box8">8. What is «جبن» in English?<br>
+            <input type="radio" name="q8" value="noodles"> noodles<br>
+            <input type="radio" name="q8" value="cheese"> cheese<br>
+            <input type="radio" name="q8" value="salad"> salad
+        </div>
+        <div class="question" id="box9">9. What is «أرز» in English?<br>
+            <input type="radio" name="q9" value="dumplings"> dumplings<br>
+            <input type="radio" name="q9" value="soup"> soup<br>
+            <input type="radio" name="q9" value="rice"> rice
+        </div>
+        <div class="question" id="box10">10. What is «دجاج» in English?<br>
+            <input type="radio" name="q10" value="chicken"> chicken<br>
+            <input type="radio" name="q10" value="kebab"> kebab<br>
+            <input type="radio" name="q10" value="juice"> juice
+        </div>
+        <div class="question" id="box11">11. What is «حار» in English?<br>
+            <input type="radio" name="q11" value="salad"> salad<br>
+            <input type="radio" name="q11" value="spicy"> spicy<br>
+            <input type="radio" name="q11" value="cake"> cake
+        </div>
+        <div class="question" id="box12">12. What is «حلو» in English?<br>
+            <input type="radio" name="q12" value="soup"> soup<br>
+            <input type="radio" name="q12" value="cheese"> cheese<br>
+            <input type="radio" name="q12" value="sweet"> sweet
+        </div>
+        <div class="question" id="box13">13. Complete: What are you going to have? I ______ noodles. (I)<br>
+            <input type="radio" name="q13" value="is going to have"> is going to have<br>
+            <input type="radio" name="q13" value="am going to have"> am going to have<br>
+            <input type="radio" name="q13" value="will be"> will be
+        </div>
+        <div class="question" id="box14">14. Complete: What is she going to have? She ______ soup. (she)<br>
+            <input type="radio" name="q14" value="are going to have"> are going to have<br>
+            <input type="radio" name="q14" value="won&#x27;t be"> won&#x27;t be<br>
+            <input type="radio" name="q14" value="is going to have"> is going to have
+        </div>
+        <div class="question" id="box15">15. Complete: What are they going to have? They ______ kebab and rice. (they)<br>
+            <input type="radio" name="q15" value="are going to have"> are going to have<br>
+            <input type="radio" name="q15" value="wills"> wills<br>
+            <input type="radio" name="q15" value="am going to have"> am going to have
+        </div>
+        <div class="question" id="box16">16. Complete: What is he going to have to drink? He ______ juice. (he)<br>
+            <input type="radio" name="q16" value="will be"> will be<br>
+            <input type="radio" name="q16" value="is going to have"> is going to have<br>
+            <input type="radio" name="q16" value="are going to have"> are going to have
+        </div>
+        <div class="question" id="box17">17. Complete: What are we going to have for dessert? We ______ cake. (we)<br>
+            <input type="radio" name="q17" value="won&#x27;t be"> won&#x27;t be<br>
+            <input type="radio" name="q17" value="wills"> wills<br>
+            <input type="radio" name="q17" value="are going to have"> are going to have
+        </div>
+        <div class="question" id="box18">18. Complete: What are you going to have? I ______ a salad. (I)<br>
+            <input type="radio" name="q18" value="am going to have"> am going to have<br>
+            <input type="radio" name="q18" value="is going to have"> is going to have<br>
+            <input type="radio" name="q18" value="will be"> will be
+        </div>
+        <div class="question" id="box19">19. Complete: What is Sara going to have? She ______ dumplings. (Sara)<br>
+            <input type="radio" name="q19" value="are going to have"> are going to have<br>
+            <input type="radio" name="q19" value="is going to have"> is going to have<br>
+            <input type="radio" name="q19" value="won&#x27;t be"> won&#x27;t be
+        </div>
+        <div class="question" id="box20">20. Complete: What are the children going to have? They ______ chicken and rice. (the children)<br>
+            <input type="radio" name="q20" value="wills"> wills<br>
+            <input type="radio" name="q20" value="am going to have"> am going to have<br>
+            <input type="radio" name="q20" value="are going to have"> are going to have
+        </div>
+    </div>
+    <button id="submitQuiz">Submit Quiz</button>
+    <div id="quizResult" class="result"></div>
+</div>
+<script>
+    const answers = ["noodles", "dumplings", "kebab", "salad", "soup", "juice", "cake", "cheese", "rice", "chicken", "spicy", "sweet", "am going to have", "is going to have", "are going to have", "is going to have", "are going to have", "am going to have", "is going to have", "are going to have"];
+    document.getElementById('submitQuiz').onclick = () => {
+        let score = 0; let details = "";
+        answers.forEach((correct, idx) => {
+            let i = idx + 1;
+            let picked = document.querySelector('input[name="q' + i + '"]:checked');
+            let ok = picked && picked.value.toLowerCase() === correct.toLowerCase();
+            if (ok) score++;
+            document.getElementById('box' + i).style.background = ok ? "#c8e6d9" : "#ffe0e0";
+            details += i + ". " + (ok ? "✅" : "❌ Correct answer: " + correct) + "<br>";
+        });
+        let percent = Math.round((score/20)*100);
+        let message = `You got ${score}/20 (${percent}%). `;
+        if (percent >= 80) message += "Excellent!";
+        else if (percent >= 60) message += "Good! Review your mistakes.";
+        else message += "Try again after studying the unit.";
+        document.getElementById('quizResult').innerHTML = message + "<hr>" + details;
+    };
+</script>
+</body>
+</html>

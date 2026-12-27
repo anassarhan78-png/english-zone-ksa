@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Interchange Intro - Unit 14 Quiz</title>
+    <style>
+        body { background: linear-gradient(135deg, #2c3e50, #1a2632); margin: 0; padding: 20px; font-family: 'Segoe UI', 'OpenDyslexic', Arial, sans-serif; }
+        .container { max-width: 1000px; margin: auto; background: #fef9e8; border-radius: 40px; padding: 30px; }
+        h1 { color: #d35400; text-align: center; }
+        button { background: #d35400; border: none; color: white; padding: 10px 20px; border-radius: 40px; cursor: pointer; font-weight: bold; margin: 5px; }
+        button:hover { background: #a04000; }
+        button:disabled { opacity: .45; cursor: default; }
+        input, select, textarea { padding: 10px; border-radius: 20px; border: 1px solid #ccc; font-size: 1rem; font-family: inherit; }
+        .correct { background: #c8e6d9; border-left: 6px solid #2e7d64; padding: 8px; border-radius: 20px; margin-top: 10px; }
+        .wrong { background: #ffe0e0; border-left: 6px solid #d9534f; padding: 8px; border-radius: 20px; margin-top: 10px; }
+
+        .question { background: #fff5e6; padding: 15px; border-radius: 25px; margin: 15px 0; }
+        .result { background: #e9ecef; padding: 20px; border-radius: 25px; margin-top: 20px; font-size: 1.1rem; }
+        input { margin: 5px; padding: 8px; }
+        .review { font-size: 0.95rem; margin-top: 10px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📝 Unit 14 Quiz - I had a good time. (50 questions)</h1>
+    <p style="text-align:center;">Past activities and the simple past. Answers appear only after you submit.</p>
+    <div id="quizContainer"></div>
+    <button id="submitQuiz">Submit Quiz</button>
+    <div id="quizResult" class="result"></div>
+</div>
+<script>
+
+    const questions = [{"type": "short", "text": "The day before today. What is it?", "answer": "yesterday"}, {"type": "short", "text": "Saturday and Sunday, or Friday and Saturday. What is it?", "answer": "weekend"}, {"type": "short", "text": "A journey to a place. What is it?", "answer": "trip"}, {"type": "short", "text": "Friends meet, eat and celebrate. What is it?", "answer": "party"}, {"type": "short", "text": "You watch it at the cinema. What is it?", "answer": "movie"}, {"type": "short", "text": "You eat outside, often in a park. What is it?", "answer": "picnic"}, {"type": "short", "text": "Sand next to the sea. What is it?", "answer": "beach"}, {"type": "short", "text": "Past of visit. What is it?", "answer": "visited"}, {"type": "short", "text": "Past of watch. What is it?", "answer": "watched"}, {"type": "short", "text": "Past of play. What is it?", "answer": "played"}, {"type": "short", "text": "I ___ to the beach yesterday. (go)", "answer": "went"}, {"type": "short", "text": "She ___ a movie last night. (watch)", "answer": "watched"}, {"type": "short", "text": "They ___ soccer after school. (play)", "answer": "played"}, {"type": "short", "text": "We ___ pizza for dinner. (eat)", "answer": "ate"}, {"type": "short", "text": "He ___ a new phone. (buy)", "answer": "bought"}, {"type": "short", "text": "___ you have a good time? (past question)", "answer": "Did"}, {"type": "short", "text": "I did not ___ to school yesterday. (go)", "answer": "go"}, {"type": "short", "text": "She ___ her grandmother last week. (visit)", "answer": "visited"}, {"type": "short", "text": "We ___ many photos on the trip. (take)", "answer": "took"}, {"type": "short", "text": "He ___ English last night. (study)", "answer": "studied"}, {"type": "short", "text": "They ___ their friends at the cafe. (meet)", "answer": "met"}, {"type": "short", "text": "I ___ an email yesterday. (write)", "answer": "wrote"}, {"type": "short", "text": "The baby ___ all night. (sleep)", "answer": "slept"}, {"type": "short", "text": "___ she cook dinner? (past question)", "answer": "Did"}, {"type": "short", "text": "We had a picnic ___ Saturday.", "answer": "on"}, {"type": "mc", "text": "What did you do yesterday?", "options": ["I visited my friend.", "I visit my friend now.", "I am visit yesterday."], "answer": "I visited my friend."}, {"type": "mc", "text": "Did you have a good time?", "options": ["Yes, I did.", "Yes, I do yesterday.", "Yes, I am."], "answer": "Yes, I did."}, {"type": "mc", "text": "She ___ to Riyadh last week.", "options": ["traveled", "travel", "travels yesterday"], "answer": "traveled"}, {"type": "mc", "text": "They did not ___ TV last night.", "options": ["watch", "watched", "watches"], "answer": "watch"}, {"type": "mc", "text": "Which word is a past time expression?", "options": ["last night", "tomorrow", "next week"], "answer": "last night"}, {"type": "mc", "text": "He ___ a story last night.", "options": ["read", "reads tomorrow", "reading"], "answer": "read"}, {"type": "mc", "text": "We ___ a lot of fun at the party.", "options": ["had", "have yesterday", "has"], "answer": "had"}, {"type": "mc", "text": "I ___ my friends at the beach.", "options": ["met", "meet yesterday", "meets"], "answer": "met"}, {"type": "mc", "text": "Where ___ you go yesterday?", "options": ["did", "do yesterday", "are"], "answer": "did"}, {"type": "mc", "text": "My mother ___ rice and chicken.", "options": ["cooked", "cook yesterday", "cooks last night"], "answer": "cooked"}, {"type": "mc", "text": "Past of cook. What is it?", "options": ["cooked", "went", "slept"], "answer": "cooked"}, {"type": "mc", "text": "Past of study. What is it?", "options": ["studied", "saw", "happy"], "answer": "studied"}, {"type": "mc", "text": "Past of travel. What is it?", "options": ["traveled", "met", "fun"], "answer": "traveled"}, {"type": "mc", "text": "Past of buy. What is it?", "options": ["bought", "took", "yesterday"], "answer": "bought"}, {"type": "mc", "text": "Past of eat. What is it?", "options": ["ate", "wrote", "weekend"], "answer": "ate"}, {"type": "tf", "text": "Yesterday means the day before today.", "answer": "true"}, {"type": "tf", "text": "The past of go is goed.", "answer": "false"}, {"type": "tf", "text": "Did you go? is a past question.", "answer": "true"}, {"type": "tf", "text": "Last week is in the future.", "answer": "false"}, {"type": "tf", "text": "The past of buy is bought.", "answer": "true"}, {"type": "short", "text": "What is the past of 'see'?", "answer": "saw"}, {"type": "short", "text": "What is the past of 'take'?", "answer": "took"}, {"type": "short", "text": "Complete: I had a good ___.", "answer": "time"}, {"type": "short", "text": "What do you eat outside in a park? A ___.", "answer": "picnic"}, {"type": "short", "text": "Complete: Did you ___ fun? (have)", "answer": "have"}];
+    function shuffled(a) { a=[...a]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+    function buildQuiz() {
+        let html='';
+        questions.forEach((q,idx)=>{
+            html+='<div class="question"><strong>'+(idx+1)+'. '+q.text+'</strong><br>';
+            if(q.type==='mc'){ shuffled(q.options).forEach(opt=>{ html+='<label><input type="radio" name="q'+idx+'" value="'+opt.replace(/"/g,'&quot;')+'"> '+opt+'</label> '; }); }
+            else if(q.type==='tf'){ html+='<label><input type="radio" name="q'+idx+'" value="true"> True</label> <label><input type="radio" name="q'+idx+'" value="false"> False</label>'; }
+            else { html+='<input type="text" name="q'+idx+'" placeholder="Type answer">'; }
+            html+='</div>';
+        });
+        document.getElementById('quizContainer').innerHTML=html;
+    }
+    function submitQuiz(){
+        let score=0; let review='';
+        questions.forEach((q,i)=>{
+            let ans=null;
+            if(q.type==='mc'||q.type==='tf'){ document.querySelectorAll('input[name="q'+i+'"]').forEach(r=>{ if(r.checked) ans=r.value; }); }
+            else { let inp=document.querySelector('input[name="q'+i+'"]'); if(inp) ans=inp.value.trim(); }
+            let ok = ans!==null && ans.trim().toLowerCase().replace(/\s+/g," ")===q.answer.toLowerCase();
+            if(ok) score++;
+            else review+='<div class="review">❌ '+(i+1)+'. '+q.text+'<br>Correct answer: <strong>'+q.answer+'</strong></div>';
+        });
+        let percent=Math.round((score/questions.length)*100);
+        let msg='You got '+score+'/'+questions.length+' ('+percent+'%). ';
+        if(percent>=90) msg+="Excellent!"; else if(percent>=75) msg+="Very good!";
+        else if(percent>=60) msg+="Good. Review some points."; else msg+="Need more practice.";
+        document.getElementById('quizResult').innerHTML=msg+(review?'<div style="margin-top:12px;"><strong>Review your mistakes:</strong>'+review+'</div>':'');
+        document.getElementById('quizResult').scrollIntoView({behavior:'smooth'});
+    }
+    buildQuiz();
+    document.getElementById('submitQuiz').onclick=submitQuiz;
+
+</script>
+</body>
+</html>

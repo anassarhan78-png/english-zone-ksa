@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 11 Quiz</title>
+    <style>
+        body { background: linear-gradient(135deg, #1e5f8e, #0d3b55); margin: 0; padding: 20px; font-family: 'Segoe UI', sans-serif; }
+        .container { max-width: 800px; margin: auto; background: white; border-radius: 40px; padding: 30px; }
+        h1 { color: #ff8c42; text-align: center; }
+        .question { background: #fef7e0; padding: 15px; border-radius: 25px; margin: 15px 0; }
+        button { background: #ff8c42; border: none; color: white; padding: 10px 20px; border-radius: 40px; cursor: pointer; }
+        .result { background: #e9f0f5; padding: 15px; border-radius: 20px; margin-top: 20px; }
+        input, select { margin: 5px; padding: 5px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📝 Unit 11 Quiz - At Home</h1>
+    <p style="text-align:center;">Grammar: Was / Were questions — الإجابات تظهر بعد التصحيح فقط.</p>
+    <div id="quizQuestions">
+        <div class="question">1. ما معنى «غرفة نوم» بالإنجليزية؟<br>
+            <input type="radio" name="q1" value="bedroom"> bedroom<br>
+            <input type="radio" name="q1" value="bathroom"> bathroom<br>
+            <input type="radio" name="q1" value="sofa"> sofa
+        </div>
+        <div class="question">2. ما معنى «حمام» بالإنجليزية؟<br>
+            <input type="radio" name="q2" value="sofa"> sofa<br>
+            <input type="radio" name="q2" value="lamp"> lamp<br>
+            <input type="radio" name="q2" value="bathroom"> bathroom
+        </div>
+        <div class="question">3. ما معنى «أريكة» بالإنجليزية؟<br>
+            <input type="radio" name="q3" value="carpet"> carpet<br>
+            <input type="radio" name="q3" value="sofa"> sofa<br>
+            <input type="radio" name="q3" value="lamp"> lamp
+        </div>
+        <div class="question">4. ما معنى «مصباح» بالإنجليزية؟<br>
+            <input type="radio" name="q4" value="lamp"> lamp<br>
+            <input type="radio" name="q4" value="carpet"> carpet<br>
+            <input type="radio" name="q4" value="curtain"> curtain
+        </div>
+        <div class="question">5. ما معنى «سجادة» بالإنجليزية؟<br>
+            <input type="radio" name="q5" value="curtain"> curtain<br>
+            <input type="radio" name="q5" value="mirror"> mirror<br>
+            <input type="radio" name="q5" value="carpet"> carpet
+        </div>
+        <div class="question">6. ما معنى «ستارة» بالإنجليزية؟<br>
+            <input type="radio" name="q6" value="clock"> clock<br>
+            <input type="radio" name="q6" value="curtain"> curtain<br>
+            <input type="radio" name="q6" value="mirror"> mirror
+        </div>
+        <div class="question">7. Complete: "___ he at home yesterday?"<br>
+            <select id="q7"><option value="">Select</option><option value="Was">Was</option><option value="Were">Were</option></select>
+        </div>
+        <div class="question">8. Complete: "___ they in the bedroom?"<br>
+            <select id="q8"><option value="">Select</option><option value="Was">Was</option><option value="Were">Were</option></select>
+        </div>
+        <div class="question">9. Complete: "___ she in the kitchen last night?"<br>
+            <select id="q9"><option value="">Select</option><option value="Was">Was</option><option value="Were">Were</option></select>
+        </div>
+        <div class="question">10. Complete: "___ you at home yesterday?"<br>
+            <select id="q10"><option value="">Select</option><option value="Was">Was</option><option value="Were">Were</option></select>
+        </div>
+        <div class="question">11. Complete: "___ the key on the table?"<br>
+            <select id="q11"><option value="">Select</option><option value="Was">Was</option><option value="Were">Were</option></select>
+        </div>
+        <div class="question">12. Complete: "___ we late yesterday?"<br>
+            <select id="q12"><option value="">Select</option><option value="Was">Was</option><option value="Were">Were</option></select>
+        </div>
+        <div class="question">13. What does "mirror" mean in Arabic?<br>
+            <input type="radio" name="q13" value="مرآة"> مرآة<br>
+            <input type="radio" name="q13" value="ساعة حائط"> ساعة حائط<br>
+            <input type="radio" name="q13" value="تلفاز"> تلفاز
+        </div>
+        <div class="question">14. What does "clock" mean in Arabic?<br>
+            <input type="radio" name="q14" value="تلفاز"> تلفاز<br>
+            <input type="radio" name="q14" value="هاتف"> هاتف<br>
+            <input type="radio" name="q14" value="ساعة حائط"> ساعة حائط
+        </div>
+        <div class="question">15. What does "television" mean in Arabic?<br>
+            <input type="radio" name="q15" value="نافذة"> نافذة<br>
+            <input type="radio" name="q15" value="تلفاز"> تلفاز<br>
+            <input type="radio" name="q15" value="هاتف"> هاتف
+        </div>
+        <div class="question">16. What does "telephone" mean in Arabic?<br>
+            <input type="radio" name="q16" value="هاتف"> هاتف<br>
+            <input type="radio" name="q16" value="نافذة"> نافذة<br>
+            <input type="radio" name="q16" value="مفتاح"> مفتاح
+        </div>
+        <div class="question">17. اكتب بالإنجليزية: «نافذة»<br>
+            <input type="text" id="q17" placeholder="Enter word">
+        </div>
+        <div class="question">18. اكتب بالإنجليزية: «مفتاح»<br>
+            <input type="text" id="q18" placeholder="Enter word">
+        </div>
+        <div class="question">19. Complete: "___ it cold last night?"<br>
+            <select id="q19"><option value="">Select</option><option value="Was">Was</option><option value="Were">Were</option></select>
+        </div>
+        <div class="question">20. Complete: "___ the windows open?"<br>
+            <select id="q20"><option value="">Select</option><option value="Was">Was</option><option value="Were">Were</option></select>
+        </div>
+    </div>
+    <button id="submitQuiz">Submit Quiz</button>
+    <div id="quizResult" class="result"></div>
+</div>
+<script>
+    document.getElementById('submitQuiz').onclick = () => {
+        let score = 0;
+        let q1 = document.querySelector('input[name="q1"]:checked'); if (q1 && q1.value === 'bedroom') score++;
+        let q2 = document.querySelector('input[name="q2"]:checked'); if (q2 && q2.value === 'bathroom') score++;
+        let q3 = document.querySelector('input[name="q3"]:checked'); if (q3 && q3.value === 'sofa') score++;
+        let q4 = document.querySelector('input[name="q4"]:checked'); if (q4 && q4.value === 'lamp') score++;
+        let q5 = document.querySelector('input[name="q5"]:checked'); if (q5 && q5.value === 'carpet') score++;
+        let q6 = document.querySelector('input[name="q6"]:checked'); if (q6 && q6.value === 'curtain') score++;
+        if (document.getElementById('q7').value === 'Was') score++;
+        if (document.getElementById('q8').value === 'Were') score++;
+        if (document.getElementById('q9').value === 'Was') score++;
+        if (document.getElementById('q10').value === 'Were') score++;
+        if (document.getElementById('q11').value === 'Was') score++;
+        if (document.getElementById('q12').value === 'Were') score++;
+        let q13 = document.querySelector('input[name="q13"]:checked'); if (q13 && q13.value === 'مرآة') score++;
+        let q14 = document.querySelector('input[name="q14"]:checked'); if (q14 && q14.value === 'ساعة حائط') score++;
+        let q15 = document.querySelector('input[name="q15"]:checked'); if (q15 && q15.value === 'تلفاز') score++;
+        let q16 = document.querySelector('input[name="q16"]:checked'); if (q16 && q16.value === 'هاتف') score++;
+        if (document.getElementById('q17').value.trim().toLowerCase() === 'window') score++;
+        if (document.getElementById('q18').value.trim().toLowerCase() === 'key') score++;
+        if (document.getElementById('q19').value === 'Was') score++;
+        if (document.getElementById('q20').value === 'Were') score++;
+        let percent = Math.round((score/20)*100);
+        let message = `You got ${score}/20 (${percent}%). `;
+        if (percent >= 80) message += "Excellent!";
+        else if (percent >= 60) message += "Good! Review your mistakes.";
+        else message += "Try again after studying the unit.";
+        message += "<br><strong>Correct answers:</strong> 1. bedroom, 2. bathroom, 3. sofa, 4. lamp, 5. carpet, 6. curtain, 7. Was, 8. Were, 9. Was, 10. Were, 11. Was, 12. Were, 13. مرآة, 14. ساعة حائط, 15. تلفاز, 16. هاتف, 17. window, 18. key, 19. Was, 20. Were";
+        document.getElementById('quizResult').innerHTML = message;
+    };
+</script>
+</body>
+</html>

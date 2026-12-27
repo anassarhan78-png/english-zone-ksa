@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Time 3 - Unit 4 Quiz</title>
+    <style>
+        body { background: linear-gradient(135deg, #1e5f8e, #0d3b55); margin: 0; padding: 20px; font-family: 'Segoe UI', sans-serif; }
+        .container { max-width: 800px; margin: auto; background: white; border-radius: 40px; padding: 30px; }
+        h1 { color: #ff8c42; text-align: center; }
+        .question { background: #fef7e0; padding: 15px; border-radius: 25px; margin: 15px 0; }
+        button { background: #ff8c42; border: none; color: white; padding: 10px 20px; border-radius: 40px; cursor: pointer; }
+        .result { background: #e9f0f5; padding: 15px; border-radius: 20px; margin-top: 20px; }
+        input, select { margin: 5px; padding: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📝 English Time 3 - Unit 4 Quiz - Around Town</h1>
+    <p>20 questions: 12 vocabulary + 8 grammar (How do they go ...? / by bus). Answers appear only after you submit.</p>
+    <div id="quizQuestions">
+        <div class="question">1. ما معنى «حافلة» بالإنجليزية؟<br>
+            <input type="radio" name="q1" value="bus"> bus<br>
+            <input type="radio" name="q1" value="train"> train<br>
+            <input type="radio" name="q1" value="boat"> boat
+        </div>
+        <div class="question">2. ما معنى «قطار» بالإنجليزية؟<br>
+            <input type="radio" name="q2" value="car"> car<br>
+            <input type="radio" name="q2" value="plane"> plane<br>
+            <input type="radio" name="q2" value="train"> train
+        </div>
+        <div class="question">3. ما معنى «سيارة» بالإنجليزية؟<br>
+            <input type="radio" name="q3" value="walk"> walk<br>
+            <input type="radio" name="q3" value="car"> car<br>
+            <input type="radio" name="q3" value="taxi"> taxi
+        </div>
+        <div class="question">4. ما معنى «سيارة أجرة» بالإنجليزية؟<br>
+            <input type="radio" name="q4" value="taxi"> taxi<br>
+            <input type="radio" name="q4" value="bicycle"> bicycle<br>
+            <input type="radio" name="q4" value="town"> town
+        </div>
+        <div class="question">5. ما معنى «دراجة» بالإنجليزية؟<br>
+            <input type="radio" name="q5" value="boat"> boat<br>
+            <input type="radio" name="q5" value="station"> station<br>
+            <input type="radio" name="q5" value="bicycle"> bicycle
+        </div>
+        <div class="question">6. ما معنى «قارب» بالإنجليزية؟<br>
+            <input type="radio" name="q6" value="airport"> airport<br>
+            <input type="radio" name="q6" value="boat"> boat<br>
+            <input type="radio" name="q6" value="plane"> plane
+        </div>
+        <div class="question">7. ما معنى «طائرة» بالإنجليزية؟<br>
+            <input type="radio" name="q7" value="plane"> plane<br>
+            <input type="radio" name="q7" value="walk"> walk<br>
+            <input type="radio" name="q7" value="street"> street
+        </div>
+        <div class="question">8. ما معنى «يمشي» بالإنجليزية؟<br>
+            <input type="radio" name="q8" value="town"> town<br>
+            <input type="radio" name="q8" value="bus"> bus<br>
+            <input type="radio" name="q8" value="walk"> walk
+        </div>
+        <div class="question">9. ما معنى «بلدة / مدينة» بالإنجليزية؟<br>
+            <input type="radio" name="q9" value="train"> train<br>
+            <input type="radio" name="q9" value="town"> town<br>
+            <input type="radio" name="q9" value="station"> station
+        </div>
+        <div class="question">10. ما معنى «محطة» بالإنجليزية؟<br>
+            <input type="radio" name="q10" value="station"> station<br>
+            <input type="radio" name="q10" value="airport"> airport<br>
+            <input type="radio" name="q10" value="car"> car
+        </div>
+        <div class="question">11. ما معنى «مطار» بالإنجليزية؟<br>
+            <input type="radio" name="q11" value="street"> street<br>
+            <input type="radio" name="q11" value="taxi"> taxi<br>
+            <input type="radio" name="q11" value="airport"> airport
+        </div>
+        <div class="question">12. ما معنى «شارع» بالإنجليزية؟<br>
+            <input type="radio" name="q12" value="bicycle"> bicycle<br>
+            <input type="radio" name="q12" value="street"> street<br>
+            <input type="radio" name="q12" value="bus"> bus
+        </div>
+        <div class="question">13. Complete: "How ____ they go to school?"<br>
+            <input type="radio" name="q13" value="do"> do<br>
+            <input type="radio" name="q13" value="does"> does<br>
+            <input type="radio" name="q13" value="is"> is
+        </div>
+        <div class="question">14. Complete: "They go ____ bus."<br>
+            <input type="radio" name="q14" value="on"> on<br>
+            <input type="radio" name="q14" value="in"> in<br>
+            <input type="radio" name="q14" value="by"> by
+        </div>
+        <div class="question">15. Complete: "How ____ she go to work?"<br>
+            <input type="radio" name="q15" value="are"> are<br>
+            <input type="radio" name="q15" value="do"> do<br>
+            <input type="radio" name="q15" value="does"> does
+        </div>
+        <div class="question">16. Complete: "She ____ by car."<br>
+            <input type="radio" name="q16" value="go"> go<br>
+            <input type="radio" name="q16" value="goes"> goes<br>
+            <input type="radio" name="q16" value="going"> going
+        </div>
+        <div class="question">17. Complete: "How do you go to the station? — I ____."<br>
+            <input type="radio" name="q17" value="walks"> walks<br>
+            <input type="radio" name="q17" value="by walk"> by walk<br>
+            <input type="radio" name="q17" value="walk"> walk
+        </div>
+        <div class="question">18. Complete: "He goes to school ____ foot."<br>
+            <input type="radio" name="q18" value="in"> in<br>
+            <input type="radio" name="q18" value="by"> by<br>
+            <input type="radio" name="q18" value="on"> on
+        </div>
+        <div class="question">19. Complete: "We ____ by train."<br>
+            <input type="radio" name="q19" value="go"> go<br>
+            <input type="radio" name="q19" value="goes"> goes<br>
+            <input type="radio" name="q19" value="going"> going
+        </div>
+        <div class="question">20. Complete: "How does Tom go to the airport? — ____ plane."<br>
+            <input type="radio" name="q20" value="On"> On<br>
+            <input type="radio" name="q20" value="In"> In<br>
+            <input type="radio" name="q20" value="By"> By
+        </div>
+    </div>
+    <button id="submitQuiz">Submit Quiz</button>
+    <div id="quizResult" class="result"></div>
+</div>
+<script>
+    const answers = ["bus", "train", "car", "taxi", "bicycle", "boat", "plane", "walk", "town", "station", "airport", "street", "do", "by", "does", "goes", "walk", "on", "go", "By"];
+    document.getElementById('submitQuiz').onclick = () => {
+        let score = 0; let details = "";
+        answers.forEach((a, i) => {
+            let sel = document.querySelector('input[name="q' + (i+1) + '"]:checked');
+            if (sel && sel.value === a) { score++; details += (i+1) + ". ✅<br>"; }
+            else details += (i+1) + ". ❌ Correct answer: " + a + "<br>";
+        });
+        let percent = Math.round((score/20)*100);
+        let message = `You got ${score}/20 (${percent}%). `;
+        if (percent >= 80) message += "Excellent!";
+        else if (percent >= 60) message += "Good! Review your mistakes.";
+        else message += "Try again after studying the unit.";
+        document.getElementById('quizResult').innerHTML = message + "<hr>" + details;
+    };
+</script>
+</body>
+</html>

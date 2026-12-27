@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Time 3 - Unit 3 Quiz</title>
+    <style>
+        body { background: linear-gradient(135deg, #1e5f8e, #0d3b55); margin: 0; padding: 20px; font-family: 'Segoe UI', sans-serif; }
+        .container { max-width: 800px; margin: auto; background: white; border-radius: 40px; padding: 30px; }
+        h1 { color: #ff8c42; text-align: center; }
+        .question { background: #fef7e0; padding: 15px; border-radius: 25px; margin: 15px 0; }
+        button { background: #ff8c42; border: none; color: white; padding: 10px 20px; border-radius: 40px; cursor: pointer; }
+        .result { background: #e9f0f5; padding: 15px; border-radius: 20px; margin-top: 20px; }
+        input, select { margin: 5px; padding: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📝 English Time 3 - Unit 3 Quiz - At Annie&#x27;s House</h1>
+    <p>20 questions: 12 vocabulary + 8 grammar (When do you ...? / present simple). Answers appear only after you submit.</p>
+    <div id="quizQuestions">
+        <div class="question">1. ما معنى «صباح» بالإنجليزية؟<br>
+            <input type="radio" name="q1" value="morning"> morning<br>
+            <input type="radio" name="q1" value="afternoon"> afternoon<br>
+            <input type="radio" name="q1" value="lunch"> lunch
+        </div>
+        <div class="question">2. ما معنى «بعد الظهر» بالإنجليزية؟<br>
+            <input type="radio" name="q2" value="evening"> evening<br>
+            <input type="radio" name="q2" value="dinner"> dinner<br>
+            <input type="radio" name="q2" value="afternoon"> afternoon
+        </div>
+        <div class="question">3. ما معنى «مساء» بالإنجليزية؟<br>
+            <input type="radio" name="q3" value="homework"> homework<br>
+            <input type="radio" name="q3" value="evening"> evening<br>
+            <input type="radio" name="q3" value="night"> night
+        </div>
+        <div class="question">4. ما معنى «ليل» بالإنجليزية؟<br>
+            <input type="radio" name="q4" value="night"> night<br>
+            <input type="radio" name="q4" value="breakfast"> breakfast<br>
+            <input type="radio" name="q4" value="school"> school
+        </div>
+        <div class="question">5. ما معنى «فطور» بالإنجليزية؟<br>
+            <input type="radio" name="q5" value="lunch"> lunch<br>
+            <input type="radio" name="q5" value="bed"> bed<br>
+            <input type="radio" name="q5" value="breakfast"> breakfast
+        </div>
+        <div class="question">6. ما معنى «غداء» بالإنجليزية؟<br>
+            <input type="radio" name="q6" value="teeth"> teeth<br>
+            <input type="radio" name="q6" value="lunch"> lunch<br>
+            <input type="radio" name="q6" value="dinner"> dinner
+        </div>
+        <div class="question">7. ما معنى «عشاء» بالإنجليزية؟<br>
+            <input type="radio" name="q7" value="dinner"> dinner<br>
+            <input type="radio" name="q7" value="homework"> homework<br>
+            <input type="radio" name="q7" value="shower"> shower
+        </div>
+        <div class="question">8. ما معنى «واجب منزلي» بالإنجليزية؟<br>
+            <input type="radio" name="q8" value="school"> school<br>
+            <input type="radio" name="q8" value="morning"> morning<br>
+            <input type="radio" name="q8" value="homework"> homework
+        </div>
+        <div class="question">9. ما معنى «مدرسة» بالإنجليزية؟<br>
+            <input type="radio" name="q9" value="afternoon"> afternoon<br>
+            <input type="radio" name="q9" value="school"> school<br>
+            <input type="radio" name="q9" value="bed"> bed
+        </div>
+        <div class="question">10. ما معنى «سرير» بالإنجليزية؟<br>
+            <input type="radio" name="q10" value="bed"> bed<br>
+            <input type="radio" name="q10" value="teeth"> teeth<br>
+            <input type="radio" name="q10" value="evening"> evening
+        </div>
+        <div class="question">11. ما معنى «أسنان» بالإنجليزية؟<br>
+            <input type="radio" name="q11" value="shower"> shower<br>
+            <input type="radio" name="q11" value="night"> night<br>
+            <input type="radio" name="q11" value="teeth"> teeth
+        </div>
+        <div class="question">12. ما معنى «استحمام / دش» بالإنجليزية؟<br>
+            <input type="radio" name="q12" value="breakfast"> breakfast<br>
+            <input type="radio" name="q12" value="shower"> shower<br>
+            <input type="radio" name="q12" value="morning"> morning
+        </div>
+        <div class="question">13. Complete: "When ____ you get up?"<br>
+            <input type="radio" name="q13" value="do"> do<br>
+            <input type="radio" name="q13" value="does"> does<br>
+            <input type="radio" name="q13" value="is"> is
+        </div>
+        <div class="question">14. Complete: "When ____ she eat lunch?"<br>
+            <input type="radio" name="q14" value="does"> does<br>
+            <input type="radio" name="q14" value="are"> are<br>
+            <input type="radio" name="q14" value="do"> do
+        </div>
+        <div class="question">15. Complete: "I ____ breakfast at seven."<br>
+            <input type="radio" name="q15" value="eating"> eating<br>
+            <input type="radio" name="q15" value="eat"> eat<br>
+            <input type="radio" name="q15" value="eats"> eats
+        </div>
+        <div class="question">16. Complete: "He ____ his teeth in the morning."<br>
+            <input type="radio" name="q16" value="brush"> brush<br>
+            <input type="radio" name="q16" value="brushes"> brushes<br>
+            <input type="radio" name="q16" value="brushing"> brushing
+        </div>
+        <div class="question">17. Complete: "When do they ____ to school?"<br>
+            <input type="radio" name="q17" value="goes"> goes<br>
+            <input type="radio" name="q17" value="going"> going<br>
+            <input type="radio" name="q17" value="go"> go
+        </div>
+        <div class="question">18. Complete: "She ____ to bed at nine."<br>
+            <input type="radio" name="q18" value="going"> going<br>
+            <input type="radio" name="q18" value="go"> go<br>
+            <input type="radio" name="q18" value="goes"> goes
+        </div>
+        <div class="question">19. Complete: "We ____ homework in the afternoon."<br>
+            <input type="radio" name="q19" value="do"> do<br>
+            <input type="radio" name="q19" value="does"> does<br>
+            <input type="radio" name="q19" value="doing"> doing
+        </div>
+        <div class="question">20. Complete: "When does Annie ____ dinner?"<br>
+            <input type="radio" name="q20" value="eats"> eats<br>
+            <input type="radio" name="q20" value="eating"> eating<br>
+            <input type="radio" name="q20" value="eat"> eat
+        </div>
+    </div>
+    <button id="submitQuiz">Submit Quiz</button>
+    <div id="quizResult" class="result"></div>
+</div>
+<script>
+    const answers = ["morning", "afternoon", "evening", "night", "breakfast", "lunch", "dinner", "homework", "school", "bed", "teeth", "shower", "do", "does", "eat", "brushes", "go", "goes", "do", "eat"];
+    document.getElementById('submitQuiz').onclick = () => {
+        let score = 0; let details = "";
+        answers.forEach((a, i) => {
+            let sel = document.querySelector('input[name="q' + (i+1) + '"]:checked');
+            if (sel && sel.value === a) { score++; details += (i+1) + ". ✅<br>"; }
+            else details += (i+1) + ". ❌ Correct answer: " + a + "<br>";
+        });
+        let percent = Math.round((score/20)*100);
+        let message = `You got ${score}/20 (${percent}%). `;
+        if (percent >= 80) message += "Excellent!";
+        else if (percent >= 60) message += "Good! Review your mistakes.";
+        else message += "Try again after studying the unit.";
+        document.getElementById('quizResult').innerHTML = message + "<hr>" + details;
+    };
+</script>
+</body>
+</html>

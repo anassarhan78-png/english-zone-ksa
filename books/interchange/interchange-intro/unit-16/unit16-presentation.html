@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Interchange Intro - Unit 16 Presentation</title>
+    <style>
+        body { background: linear-gradient(135deg, #2c3e50, #1a2632); margin: 0; padding: 20px; font-family: 'Segoe UI', 'OpenDyslexic', Arial, sans-serif; }
+        .container { max-width: 1000px; margin: auto; background: #fef9e8; border-radius: 40px; padding: 30px; }
+        h1 { color: #d35400; text-align: center; }
+        button { background: #d35400; border: none; color: white; padding: 10px 20px; border-radius: 40px; cursor: pointer; font-weight: bold; margin: 5px; }
+        button:hover { background: #a04000; }
+        button:disabled { opacity: .45; cursor: default; }
+        input, select, textarea { padding: 10px; border-radius: 20px; border: 1px solid #ccc; font-size: 1rem; font-family: inherit; }
+        .correct { background: #c8e6d9; border-left: 6px solid #2e7d64; padding: 8px; border-radius: 20px; margin-top: 10px; }
+        .wrong { background: #ffe0e0; border-left: 6px solid #d9534f; padding: 8px; border-radius: 20px; margin-top: 10px; }
+
+        .container { max-width: 900px; }
+        .timer { font-size: 4rem; text-align: center; font-family: monospace; background: #333; color: #0f0; padding: 10px; border-radius: 60px; width: 250px; margin: 20px auto; }
+        .speech-text { background: #fff5e6; padding: 20px; border-radius: 30px; margin: 20px 0; }
+        textarea { width: 100%; box-sizing: border-box; }
+        .feedback { margin-top: 20px; padding: 15px; border-radius: 20px; background: #e9ecef; }
+        .criteria label { display: block; margin: 10px 0; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🎤 Unit 16: Can I take a message? - Speaking Presentation</h1>
+    <p style="text-align:center;"><strong>Topic:</strong> Take a phone message and talk about your plans</p>
+    <div class="timer" id="timerDisplay">00:00</div>
+    <div><button id="startTimer">▶ Start (60 sec)</button><button id="resetTimer">🔄 Reset</button></div>
+    <div class="speech-text">
+        <h3>Suggested speech (60 seconds - you can edit):</h3>
+        <textarea id="speechScript" rows="7">Hello, good morning. Can I help you? I am sorry, Mrs. Sara is not available now. She is busy in a meeting. Can I take a message? Yes, of course. Could you tell me your name and number, please? Thank you. I will tell her to call you back this afternoon. Goodbye. Now, my plans for tomorrow: I am going to visit my family in the morning. In the afternoon, I am going to study English. In the evening, we are going to have dinner together. I think tomorrow is going to be a good day. Thank you for listening.</textarea>
+        <button id="speakScript">🔊 Read aloud</button>
+    </div>
+    <div>
+        <h3>Self evaluation (1-5 for each)</h3>
+        <div class="criteria">
+            <label><input type="checkbox" id="evalTime"> I spoke for about 60 seconds (no long pauses).</label>
+            <label><input type="checkbox" id="evalClear"> I spoke clearly and at a good pace.</label>
+            <label><input type="checkbox" id="evalGrammar"> I used can/could requests and be going to correctly.</label>
+            <label><input type="checkbox" id="evalContent"> I took a phone message and talked about future plans.</label>
+            <label><input type="checkbox" id="evalConfident"> I was confident and made eye contact (or recorded).</label>
+        </div>
+        <button id="submitEval">Submit Self Evaluation</button>
+    </div>
+    <div id="presentationFeedback" class="feedback"></div>
+</div>
+<script>
+
+    let timerInterval = null, seconds = 0;
+    const timerDisplay = document.getElementById('timerDisplay');
+    function updateTimerDisplay() {
+        timerDisplay.innerText = String(Math.floor(seconds/60)).padStart(2,'0') + ':' + String(seconds%60).padStart(2,'0');
+    }
+    document.getElementById('startTimer').onclick = () => {
+        if (timerInterval) clearInterval(timerInterval);
+        seconds = 0; updateTimerDisplay();
+        timerInterval = setInterval(() => {
+            seconds++; updateTimerDisplay();
+            if (seconds >= 60) { clearInterval(timerInterval); timerInterval = null; alert("Time's up! 60 seconds finished."); }
+        }, 1000);
+    };
+    document.getElementById('resetTimer').onclick = () => {
+        if (timerInterval) clearInterval(timerInterval);
+        seconds = 0; updateTimerDisplay(); timerInterval = null;
+    };
+    document.getElementById('speakScript').onclick = () => {
+        let utterance = new SpeechSynthesisUtterance(document.getElementById('speechScript').value);
+        utterance.lang = "en-US"; speechSynthesis.cancel(); speechSynthesis.speak(utterance);
+    };
+    document.getElementById('submitEval').onclick = () => {
+        let score = ['evalTime','evalClear','evalGrammar','evalContent','evalConfident']
+            .filter(id => document.getElementById(id).checked).length;
+        let feedback = 'You scored ' + score + '/5. ';
+        if (score === 5) feedback += "Excellent presentation! You're a confident and clear speaker.";
+        else if (score >= 4) feedback += "Very good! Keep practicing to reach full fluency.";
+        else if (score >= 3) feedback += "Good effort. Focus on timing and clarity next time.";
+        else feedback += "Try to prepare more. Practice speaking aloud and record yourself.";
+        document.getElementById('presentationFeedback').innerHTML = feedback;
+    };
+
+</script>
+</body>
+</html>
